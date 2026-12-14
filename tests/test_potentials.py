@@ -17,6 +17,7 @@ ALL_POTENTIALS = [
     so.Ramp1d(0.0, 1.0, 0.5, True),
     so.MovingRamp1d(0.0, 1.0, 0.5, True, "sin", 1.0, 1.0, 0.0),
     so.HarmOscPot(1.0),
+    so.LinearPotential1d(0.5, 1.0),
     so.InterpolatingPotential1d([(-10, 5), (0, 0), (10, 5)]),
     so.RandomPotential1d(lambda r: np.exp(-(r**2) / 2), x, 1.0, rng=0),
     so.ExpAbsorber1d(-1.0, -1.0, 2.0, 2.0, -10.0, 10.0),

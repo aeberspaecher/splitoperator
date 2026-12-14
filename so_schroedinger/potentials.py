@@ -15,6 +15,8 @@ __all__ = [
     "Potential1d",
     "PotentialSuperposition",
     "PotentialSuperposition1d",
+    "ScaledPotential",
+    "ShiftedPotential",
     "ConstantPotential",
     "BoxPotential",
     "SmoothedBoxPotential",
@@ -27,6 +29,7 @@ __all__ = [
     "Ramp1d",
     "MovingRamp1d",
     "HarmOscPot",
+    "LinearPotential1d",
     "InterpolatingPotential1d",
     "RandomPotential1d",
     "ExpAbsorber1d",
@@ -61,8 +64,56 @@ class Potential:
 
         raise NotImplementedError("Call V() in derived classes!")
 
+    # potential algebra: V1 + V2, V1 - V2, 2 * V, f(t) * V, V.shifted(dx)
     def __add__(self, other):
-        return PotentialSuperposition1d([self, other])
+        if not isinstance(other, Potential):
+            if np.isscalar(other):
+                other = ConstantPotential(other)
+            else:
+                return NotImplemented
+        return PotentialSuperposition([self, other])
+
+    def __radd__(self, other):
+        if np.isscalar(other) and other == 0:  # makes sum([V1, V2, ...]) work
+            return self
+        return self.__add__(other)
+
+    def __neg__(self):
+        return ScaledPotential(self, -1.0)
+
+    def __sub__(self, other):
+        if not isinstance(other, Potential):
+            if np.isscalar(other):
+                return self + (-other)
+            return NotImplemented
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return (-self) + other
+
+    def __mul__(self, factor):
+        if isinstance(factor, Potential):
+            return NotImplemented
+        return ScaledPotential(self, factor)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, divisor):
+        if callable(divisor) or isinstance(divisor, Potential):
+            return NotImplemented
+        return ScaledPotential(self, 1.0 / divisor)
+
+    def shifted(self, shift):
+        r"""This potential moved by ``shift``, $V(r - s(t))$.
+
+        Parameters
+        ----------
+        shift : float, tuple of float or callable
+            Displacement; a tuple ``(dx, dy)`` in 2d, or a function of time
+            ``shift(t)`` returning either for a moving potential.
+        """
+
+        return ShiftedPotential(self, shift)
 
 
 class Potential1d(Potential):
@@ -84,11 +135,76 @@ class PotentialSuperposition1d(Potential1d):
         self._pots = list(pots)
         self.is_time_dependent = any(pot.is_time_dependent for pot in self._pots)
 
+        # flatten nested sums, so V1 + V2 + V3 evaluates three potentials
+        flat = []
+        for pot in self._pots:
+            flat.extend(pot._pots if isinstance(pot, PotentialSuperposition1d) else [pot])
+        self._pots = flat
+
     def V(self, r, t):
         return sum(pot.V(r, t) for pot in self._pots) + 0.0j
 
 
 PotentialSuperposition = PotentialSuperposition1d  # works in any dimension
+
+
+class ScaledPotential(Potential):
+    r"""A potential times a constant or a function of time, $f(t)\,V(r, t)$.
+
+    Usually made with ``factor * V``, e.g. ``0.5 * V`` or, for a modulated
+    potential, ``(lambda t: np.cos(omega * t)) * V``.
+    """
+
+    def __init__(self, potential, factor):
+        """Create a scaled potential.
+
+        Parameters
+        ----------
+        potential : Potential
+            The potential to be scaled.
+        factor : complex or callable
+            Constant factor, or a function ``factor(t)`` of time.
+        """
+
+        if isinstance(potential, ScaledPotential) and not callable(factor) and not callable(potential._factor):
+            factor, potential = factor * potential._factor, potential._pot
+        self._pot = potential
+        self._factor = factor
+        self.is_time_dependent = callable(factor) or potential.is_time_dependent
+
+    def V(self, r, t):
+        f = self._factor(t) if callable(self._factor) else self._factor
+        return f * self._pot.V(r, t) + 0.0j
+
+
+class ShiftedPotential(Potential):
+    r"""A potential moved by a constant or time-dependent displacement,
+    $V(r - s(t), t)$. Usually made with ``V.shifted(s)``."""
+
+    def __init__(self, potential, shift):
+        """Create a shifted potential.
+
+        Parameters
+        ----------
+        potential : Potential
+            The potential to be shifted.
+        shift : float, tuple of float or callable
+            Displacement (a tuple ``(dx, dy)`` in 2d), or a function of time
+            ``shift(t)`` returning one.
+        """
+
+        self._pot = potential
+        self._shift = shift
+        self.is_time_dependent = callable(shift) or potential.is_time_dependent
+
+    def V(self, r, t):
+        s = self._shift(t) if callable(self._shift) else self._shift
+        if isinstance(r, tuple):
+            s = np.broadcast_to(s, (len(r),))
+            r = tuple(ri - si for ri, si in zip(r, s, strict=True))
+        else:
+            r = np.asarray(r) - s
+        return self._pot.V(r, t) + 0.0j
 
 
 class ConstantPotential(Potential1d):
@@ -426,6 +542,31 @@ class HarmOscPot(Potential1d):
 
     def V(self, x, t):
         return 0.5 * self._omega0**2 * (np.asarray(x) - self._x0) ** 2 + 0.0j
+
+
+class LinearPotential1d(Potential1d):
+    r"""Linear potential $V = F\,(x - x_0)$ of a constant force $-F$, e.g.
+    gravity, a static electric field or a tilted lattice. Times a function of
+    time, ``(lambda t: E(t)) * LinearPotential1d(1.0)`` is a laser field in
+    the dipole approximation (length gauge)."""
+
+    is_time_dependent = False
+
+    def __init__(self, F, x0=0.0):
+        """Create a linear potential.
+
+        Parameters
+        ----------
+        F : float
+            Slope; the force on the particle is -F.
+        x0 : float, optional
+            Position where the potential is zero.
+        """
+
+        self._F, self._x0 = float(F), float(x0)
+
+    def V(self, x, t):
+        return self._F * (np.asarray(x) - self._x0) + 0.0j
 
 
 class InterpolatingPotential1d(Potential1d):

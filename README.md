@@ -111,6 +111,55 @@ energies, states = so.lowest_eigenstates(grid, 5)  # 0.5, 1.5, 2.5, ...
 `grid.energy()` gives ⟨H⟩, split into `grid.expectation_kinetic()` and
 `grid.expectation_potential()`.
 
+## Building potentials
+
+Potentials add, subtract and scale, also with a function of time, and can be
+moved:
+
+```python
+lattice = so.HarmOscPot(0.1) + 0.5 * so.GaussBarrier1d(0.0, 2.0, 0.5)
+driven = lattice + (lambda t: 0.05 * np.sin(0.3 * t)) * so.LinearPotential1d(1.0)
+moving = so.GaussBarrier1d(0.0, 1.0, 0.5).shifted(lambda t: 0.2 * t)
+```
+
+`sum([...])` of potentials works too. In 2d, `shifted((dx, dy))` takes a
+displacement in both directions.
+
+## Units
+
+Everything is in atomic units. `so.units` holds the size of common units in
+atomic units, so multiplying converts to atomic units and dividing converts
+back:
+
+```python
+from so_schroedinger import units
+
+E = 1.5 * units.eV  # Hartree
+x = 2.0 * units.nm  # Bohr radii
+t_fs = grid.t / units.fs  # femtoseconds
+omega = units.omega_from_wavelength(800.0)  # photon energy of 800 nm light
+E0 = units.field_from_intensity(1e14)  # peak field at 1e14 W/cm²
+```
+
+## Saving and resuming runs
+
+`grid.save_state("run.npz")` saves ψ and t, and `grid.load_state("run.npz")`
+puts them back into a grid with the same bounds and points, e.g. to resume a
+long run. A `Recorder` keeps ψ(t) at every call, like an analyzer, and saves
+the whole recording:
+
+```python
+rec = so.Recorder(stride=2)  # every second point in each direction
+prop.propagate(grid, dt, n_steps, callback=rec, every=50)
+rec.save("frames.npz")
+
+rec = so.Recorder.load("frames.npz")
+rec.t, rec.frames  # times and wavefunctions
+```
+
+`rec.restore(grid, i)` loads frame `i` into a grid to continue from there
+(only for `stride=1`).
+
 ## Absorbing boundaries
 
 The grid is periodic, so a wave that leaves on one side comes back on the
