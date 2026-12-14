@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Potential algebra: `V1 + V2`, `V1 - V2`, `c * V`, `f(t) * V` for a
+  modulated potential (`ScaledPotential`), `V.shifted(s)` with a constant or
+  time-dependent displacement (`ShiftedPotential`), and `sum()` of
+  potentials.
+- `LinearPotential1d`: a constant force, e.g. gravity or a static field.
+- `so.units`: eV, nm, fs and other units in atomic units, and conversions
+  for laser wavelength, intensity and ponderomotive energy.
+- `grid.save_state()` / `grid.load_state()` to checkpoint and resume runs,
+  and a working `Recorder` that records ψ(t) as an analyzer, saves it to
+  `.npz` and loads it again (the former stub `RecorderFromData` is gone).
 - Phase space: `so.wigner()` and `so.husimi()` for 1d grids, the analyzers
   `Wigner` and `Husimi`, `so.plotting.plot_phase_space()`, and a phase space
   notebook comparing quantum and classical flow.

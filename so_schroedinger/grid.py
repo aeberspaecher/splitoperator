@@ -111,6 +111,52 @@ class Grid:
         log.info("Minimum potential (real) value on grid V_min = %s", np.min(np.real(self._pot)))
         log.info("Maximum kinetic energy supported by grid T_max = %s", np.max(self.k_squared / 2.0))
 
+    def _geometry(self):
+        """Lower grid bounds, extents and sample numbers, for checks on load."""
+
+        if self.dim == 1:
+            return {"lower": [self.x_vals[0]], "extent": [self.x_extent], "samples": [self.grid_samples]}
+        return {
+            "lower": [self.x_vals[0], self.y_vals[0]],
+            "extent": [self.x_extent, self.y_extent],
+            "samples": list(self.grid_samples),
+        }
+
+    def save_state(self, file):
+        r"""Save $\psi$ and $t$ with the grid geometry to a NumPy ``.npz`` file,
+        e.g. as a checkpoint of a long run.
+
+        The potential and the absorber are not saved: a run is resumed by
+        creating the grid as before and calling :meth:`load_state`.
+
+        Parameters
+        ----------
+        file : str, path or file object
+            Where to save; ``.npz`` is appended to a file name without it.
+        """
+
+        geo = self._geometry()
+        np.savez(file, psi=self._psi, t=np.asarray(self.t), dim=self.dim, **{k: np.asarray(v) for k, v in geo.items()})
+
+    def load_state(self, file):
+        r"""Load $\psi$ and $t$ saved with :meth:`save_state` into this grid.
+
+        The grid must have the same dimension, bounds and number of points as
+        the saved one; the potential is evaluated at the loaded time.
+
+        Parameters
+        ----------
+        file : str, path or file object
+            A file written by :meth:`save_state`.
+        """
+
+        with np.load(file) as data:
+            _check_geometry(self, data)
+            self.psi = data["psi"]
+            self.t = data["t"].item()
+        if self.update_pot:
+            self.update_potential(self.t)
+
     def suggest_time_step(self, safety=3.0):
         r"""Suggest a time step from the potential landscape elevation. The
         highest difference in total energy that is possible is $\Delta E =
@@ -132,6 +178,18 @@ class Grid:
         """
 
         return 2 * np.pi / (safety * (np.max(np.real(self.V)) - np.min(np.real(self.V))))
+
+
+def _check_geometry(grid, data):
+    """Raise ValueError if saved data does not fit the grid."""
+
+    geo = grid._geometry()
+    if int(data["dim"]) != grid.dim:
+        raise ValueError(f"saved state is {int(data['dim'])}d, the grid is {grid.dim}d")
+    if list(data["samples"]) != geo["samples"]:
+        raise ValueError(f"saved state has {list(data['samples'])} points, the grid has {geo['samples']}")
+    if not (np.allclose(data["lower"], geo["lower"]) and np.allclose(data["extent"], geo["extent"])):
+        raise ValueError("saved state and grid have different bounds")
 
 
 class Grid1d(Grid):
