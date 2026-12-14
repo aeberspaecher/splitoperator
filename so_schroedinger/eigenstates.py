@@ -195,19 +195,34 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
         raise ValueError("Eigenstates need a time-independent potential.")
     if grid.g != 0.0:
         raise ValueError("diagonalize needs a linear Hamiltonian (g = 0).")
-    V = np.real(grid._potential.V(grid._r, grid.t))
     shape = np.shape(grid.psi)
+    size = int(np.prod(shape))
     half_k2 = grid.k_squared / 2.0
+    axes = getattr(grid, "fft_axes", None)
+    if getattr(grid, "n_components", 1) > 1:
+        # matrix potential: complex Hermitian unless all entries are real
+        real = not np.any(np.imag(grid.V))
+        dtype = float if real else complex
+
+        def apply_v(v):
+            return grid.apply_potential(v).real if real else grid.apply_potential(v)
+    else:
+        V = np.real(grid._potential.V(grid._r, grid.t))
+        dtype = float
+
+        def apply_v(v):
+            return V * v
 
     def apply_h(v):
         v = v.reshape(shape)
-        return (scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, workers=-1), workers=-1).real + V * v).ravel()
+        kinetic = scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, axes=axes, workers=-1), axes=axes, workers=-1)
+        return ((kinetic.real if dtype is float else kinetic) + apply_v(v)).ravel()
 
-    op = LinearOperator((V.size, V.size), matvec=apply_h, dtype=float)
+    op = LinearOperator((size, size), matvec=apply_h, dtype=dtype)
     # Lanczos can miss copies of degenerate eigenvalues at the upper end of
     # the requested range, so ask for some more and drop them
     n = int(n_states)
-    k = min(n + max(10, n // 5), V.size - 2)
+    k = min(n + max(10, n // 5), size - 2)
     result = eigsh(op, k=k, which="SA", tol=tol, return_eigenvectors=return_states)
     if not return_states:
         return np.sort(result)[:n]

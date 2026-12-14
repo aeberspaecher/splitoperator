@@ -179,6 +179,9 @@ class SplitOperator(Propagator):
         space (where the position operator is diagonal).
         """
 
+        if getattr(grid, "n_components", 1) > 1:
+            grid.apply_potential_step(dt)
+            return
         if grid.g != 0.0:
             # Gross-Pitaevskii: |psi| does not change in this step, so the
             # nonlinear phase is exact; in imaginary time the density is
@@ -210,9 +213,10 @@ class SplitOperator(Propagator):
             self._kin_cache = (grid.k_squared, factors)
         if dt not in factors:
             factors[dt] = np.exp(-1j * grid.k_squared * dt / 2.0).astype(grid.dtype)
-        Psi = scipy.fft.fftn(grid.psi, workers=self.workers)
+        axes = getattr(grid, "fft_axes", None)  # spatial axes of a multi-component psi
+        Psi = scipy.fft.fftn(grid.psi, axes=axes, workers=self.workers)
         Psi *= factors[dt]
-        grid.psi = scipy.fft.ifftn(Psi, workers=self.workers, overwrite_x=True)
+        grid.psi = scipy.fft.ifftn(Psi, axes=axes, workers=self.workers, overwrite_x=True)
 
 
 def _triple_jump(order):

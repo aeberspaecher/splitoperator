@@ -239,6 +239,23 @@ so.SplitOperator().propagate(grid, 1e-3, 30_000)  # stable for dt < 2 pi / k_max
 `bec.BrightSoliton1d(x0, g, norm, p0, phase)` gives solitons of the
 attractive ($g < 0$) condensate.
 
+## Internal states and spin
+
+`so.multicomponent` handles wavefunctions with several components, e.g. a
+spin or the electronic states of a molecule, with a Hermitian matrix
+potential; the potential step applies $e^{-iV\Delta t}$ exactly at each point:
+
+```python
+mc = so.multicomponent
+crossing = mc.MatrixPotential([[so.LinearPotential1d(-0.01), 0.06], [None, so.LinearPotential1d(0.01)]])
+grid = mc.MultiGrid1d((-200, 200), 4096, crossing, [so.Gaussian1d(-30, 15, 1.0), None])
+so.SplitOperator().propagate(grid, 0.05, 1600)
+grid.populations()  # Landau-Zener: probability in each component
+spin = mc.MatrixPotential.spin_half((None, None, so.FunctionPotential(lambda r: 0.5 * r[0])))  # B . sigma
+```
+
+`so.ground_state`, `so.diagonalize` and `Observables` work on these grids too.
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -396,6 +413,7 @@ and the animation cells take a while.
 | `20_billiard_phase_space.ipynb` | the Poincaré–Birkhoff section of the mushroom billiard from classical rays next to boundary Husimi functions of regular and chaotic eigenstates; level spacing statistics of a quarter stadium (Wigner) and a rectangle (Poisson) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/20_billiard_phase_space.ipynb) |
 | `21_atom_in_laser_pulse.ipynb` | a soft-core Coulomb atom in an 800 nm laser pulse: Rabi oscillations, ionization versus intensity, high harmonic spectra with plateau and cutoff at Iₚ + 3.17 Uₚ, and a Gabor transform compared with the classical three step model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/21_atom_in_laser_pulse.ipynb) |
 | `22_bose_einstein_condensates.ipynb` | Gross–Pitaevskii ground states and the Thomas–Fermi limit, a dark soliton oscillating at ω/√2, bright soliton collisions in and out of phase, the 2D breathing mode at exactly 2ω, and the snake instability of a dark line into vortices | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/22_bose_einstein_condensates.ipynb) |
+| `23_internal_states.ipynb` | two-component wavefunctions: Landau–Zener transitions at an avoided crossing compared with the LZ formula, Stern–Gerlach splitting of a spin-1/2, and the geometric phase at a conical intersection, which puts a node where a plain Mexican hat has a maximum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/23_internal_states.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
@@ -418,6 +436,8 @@ start `jupyter lab notebooks/`.
   harmonic spectra
 - `so_schroedinger.bec`: Thomas–Fermi profiles, dark and bright solitons for
   the Gross–Pitaevskii equation
+- `so_schroedinger.multicomponent`: spinors and internal states with matrix
+  potentials
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum

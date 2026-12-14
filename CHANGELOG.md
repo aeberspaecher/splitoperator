@@ -39,6 +39,11 @@
   guess. `so.bec`: `thomas_fermi`, `healing_length`, `imprint_dark_soliton`
   and `BrightSoliton1d`; notebook with solitons, the breathing mode and
   vortices from the snake instability.
+- `so.multicomponent`: `MatrixPotential` (with `spin_half`), `MultiGrid1d`
+  and `MultiGrid2d` for wavefunctions with internal states, with component
+  and adiabatic populations; works with `SplitOperator`, `ground_state` and
+  `diagonalize`. Notebook with Landau–Zener transitions, Stern–Gerlach
+  splitting and the geometric phase at a conical intersection.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

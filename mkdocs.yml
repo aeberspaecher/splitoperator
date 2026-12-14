@@ -37,6 +37,7 @@ nav:
       - Two particles: api/twoparticles.md
       - Laser fields: api/laser.md
       - Condensates: api/bec.md
+      - Internal states: api/multicomponent.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
 
