@@ -36,6 +36,7 @@ nav:
       - Phase space: api/phasespace.md
       - Two particles: api/twoparticles.md
       - Laser fields: api/laser.md
+      - Condensates: api/bec.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
 

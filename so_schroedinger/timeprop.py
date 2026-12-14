@@ -56,6 +56,14 @@ class SplitOperator(Propagator):
 
     A time step with negative imaginary part, $\Delta t = -i\tau$, performs
     imaginary time evolution, which relaxes to the ground state.
+
+    On a grid with a nonlinearity $g$, the potential steps use
+    $V + g|\psi|^2$ (the Gross-Pitaevskii equation). Since the potential step
+    does not change $|\psi|$, this is exact within the step, and the
+    splitting keeps its order. The nonlinear split step is only stable for
+    $\Delta t \lesssim 2\pi/k_\mathrm{max}^2$, where $k_\mathrm{max}^2$ is the
+    largest $k^2$ on the grid (``grid.k_squared.max()``); larger steps let
+    high momenta grow and the energy blow up.
     """
 
     def __init__(self, renormalize_every=0, workers=-1, order=2):
@@ -171,6 +179,15 @@ class SplitOperator(Propagator):
         space (where the position operator is diagonal).
         """
 
+        if grid.g != 0.0:
+            # Gross-Pitaevskii: |psi| does not change in this step, so the
+            # nonlinear phase is exact; in imaginary time the density is
+            # taken normalized, as for the renormalized state
+            rho = np.abs(grid.psi) ** 2
+            if np.imag(dt) != 0.0:
+                rho /= np.sum(rho) * grid.dV
+            grid.psi *= np.exp(-1j * (grid.V + grid.g * rho) * dt).astype(grid.dtype, copy=False)
+            return
         V, factors = self._pot_cache
         if V is not grid.V:  # the grid creates a new array on each update
             factors = {}

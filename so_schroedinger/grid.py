@@ -17,8 +17,8 @@ class Grid:
     potential at a given time t. It also knows about the initial
     wavepacket."""
 
-    def __init__(self, dim, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a grid.
+    def __init__(self, dim, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a grid.
 
         Parameters
         ----------
@@ -32,6 +32,9 @@ class Grid:
             Absorbing boundary potential.
         dtype : {numpy.complex128, numpy.complex64}, optional
             Precision of the wavefunction and the potential.
+        g : float, optional
+            Strength of the nonlinear term $g|\psi|^2$ of the Gross-Pitaevskii
+            equation.
         """
 
         self.dtype = np.dtype(dtype)
@@ -43,6 +46,7 @@ class Grid:
         self._psi0 = psi0
         self.t = 0.0
         self.update_pot = potential.is_time_dependent
+        self.g = float(g)
 
     @property
     def psi(self):
@@ -80,9 +84,26 @@ class Grid:
         rho = self.density
         return np.sum(np.real(self._pot) * rho) / np.sum(rho)
 
+    def expectation_interaction(self):
+        r"""Mean field interaction energy $\frac{g}{2}\int|\psi|^4\,\mathrm{d}V$
+        of the Gross-Pitaevskii equation, for $\psi$ normalized to 1; zero
+        for $g = 0$."""
+        if self.g == 0.0:
+            return 0.0
+        rho = self.density
+        return 0.5 * self.g * np.sum(rho**2) * self.dV / (np.sum(rho) * self.dV) ** 2
+
     def energy(self):
-        r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$."""
-        return self.expectation_kinetic() + self.expectation_potential()
+        r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$, plus
+        the interaction energy for $g \ne 0$ (the Gross-Pitaevskii energy
+        functional)."""
+        return self.expectation_kinetic() + self.expectation_potential() + self.expectation_interaction()
+
+    def chemical_potential(self):
+        r"""Chemical potential $\mu = \langle T\rangle + \langle V\rangle +
+        g\int|\psi|^4\,\mathrm{d}V$, the eigenvalue of a stationary state of the
+        Gross-Pitaevskii equation; equal to the energy for $g = 0$."""
+        return self.energy() + self.expectation_interaction()
 
     def update_potential(self, t):
         """Update potential for time $t$."""
@@ -200,8 +221,8 @@ class Grid1d(Grid):
     included, as appropriate for the periodicity implied by the FFT.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a 1d grid.
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a 1d grid.
 
         Parameters
         ----------
@@ -219,9 +240,14 @@ class Grid1d(Grid):
             Precision of the wavefunction and the potential; complex64
             halves memory and is faster for large grids, at a relative
             accuracy of about 1e-6.
+        g : float, optional
+            Nonlinearity of the Gross-Pitaevskii equation, $i\partial_t\psi =
+            (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
+            to 1 (so $g$ includes the number of atoms); 0 for the linear
+            Schroedinger equation.
         """
 
-        super().__init__(1, potential, psi0, absorber, dtype)
+        super().__init__(1, potential, psi0, absorber, dtype, g)
         if np.ndim(grid_samples) > 0:
             grid_samples = grid_samples[0]
         self.grid_samples = int(grid_samples)
@@ -269,8 +295,8 @@ class Grid2d(Grid):
     with ``r = (X, Y)``, a tuple of coordinate arrays.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a 2d grid.
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a 2d grid.
 
         Parameters
         ----------
@@ -288,9 +314,14 @@ class Grid2d(Grid):
             Precision of the wavefunction and the potential; complex64
             halves memory and is faster for large grids, at a relative
             accuracy of about 1e-6.
+        g : float, optional
+            Nonlinearity of the Gross-Pitaevskii equation, $i\partial_t\psi =
+            (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
+            to 1 (so $g$ includes the number of atoms); 0 for the linear
+            Schroedinger equation.
         """
 
-        super().__init__(2, potential, psi0, absorber, dtype)
+        super().__init__(2, potential, psi0, absorber, dtype, g)
         if np.ndim(grid_samples) == 0:
             grid_samples = (grid_samples, grid_samples)
         self.grid_samples = (int(grid_samples[0]), int(grid_samples[1]))

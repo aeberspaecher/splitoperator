@@ -23,7 +23,9 @@ __all__ = ["ground_state", "lowest_eigenstates", "diagonalize"]
 log = logging.getLogger(__name__)
 
 
-def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, check_every=20, rng=None, projector=None):
+def lowest_eigenstates(
+    grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, check_every=20, rng=None, projector=None, start=None
+):
     r"""Find the lowest eigenstates by imaginary time evolution.
 
     Each state starts from random noise, which overlaps with every
@@ -63,6 +65,11 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
         fermions, or ``lambda psi: (psi - psi[::-1]) / 2`` for odd states on
         a grid symmetric about 0. It is applied to each start state and at
         every check, so only states of that symmetry are found.
+    start : array, optional
+        Start state for the ground state instead of random noise, e.g. a
+        guess such as the Thomas-Fermi profile of a condensate
+        (:func:`so_schroedinger.bec.thomas_fermi`), which speeds up the
+        convergence.
 
     Returns
     -------
@@ -74,6 +81,8 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
+    if grid.g != 0.0 and n_states > 1:
+        raise ValueError("With a nonlinearity g, only the ground state can be found (use ground_state).")
 
     rng = np.random.default_rng(rng)
     tol = max(tol, 10 * np.finfo(grid.psi.dtype).eps)
@@ -84,7 +93,10 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
     energies, states = [], []
 
     for n in range(int(n_states)):
-        grid.psi = rng.standard_normal(shape) + 1j * rng.standard_normal(shape)
+        if n == 0 and start is not None:
+            grid.psi = np.array(start, dtype=complex)
+        else:
+            grid.psi = rng.standard_normal(shape) + 1j * rng.standard_normal(shape)
         _project_out(grid, states, projector)
         E_last, steps = np.inf, 0
         while True:
@@ -107,10 +119,13 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
     return np.array(energies), states
 
 
-def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None, projector=None):
+def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None, projector=None, start=None):
     r"""Relax ``grid.psi`` to the ground state by imaginary time evolution.
 
-    See :func:`lowest_eigenstates` for the parameters.
+    See :func:`lowest_eigenstates` for the parameters. With a nonlinearity
+    $g$ on the grid, this is the ground state of the Gross-Pitaevskii
+    equation, and the returned energy is the value of the energy functional;
+    ``grid.chemical_potential()`` gives $\mu$.
 
     Returns
     -------
@@ -118,7 +133,9 @@ def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None, projecto
         Ground state energy; ``grid.psi`` holds the ground state.
     """
 
-    energies, _ = lowest_eigenstates(grid, 1, dt=dt, tol=tol, max_steps=max_steps, rng=rng, projector=projector)
+    energies, _ = lowest_eigenstates(
+        grid, 1, dt=dt, tol=tol, max_steps=max_steps, rng=rng, projector=projector, start=start
+    )
     return energies[0]
 
 
@@ -176,6 +193,8 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
+    if grid.g != 0.0:
+        raise ValueError("diagonalize needs a linear Hamiltonian (g = 0).")
     V = np.real(grid._potential.V(grid._r, grid.t))
     shape = np.shape(grid.psi)
     half_k2 = grid.k_squared / 2.0

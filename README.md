@@ -219,6 +219,26 @@ order, power = laser.harmonic_spectrum(response.t, response.acceleration, omega0
 pulse.cutoff(Ip=0.5) / pulse.omega  # the plateau ends near harmonic 21
 ```
 
+## Bose–Einstein condensates
+
+A grid with a nonlinearity `g` propagates the Gross–Pitaevskii equation,
+$i\partial_t\psi = (T + V + g|\psi|^2)\psi$, with $\psi$ normalized to 1.
+`so.ground_state` finds the condensate ground state, and `so.bec` has the
+Thomas–Fermi approximation and solitons:
+
+```python
+from so_schroedinger import bec
+
+grid = so.Grid1d((-12, 12), 512, so.HarmOscPot(1.0), psi0, g=200.0)
+mu_tf, psi_tf = bec.thomas_fermi(grid)
+so.ground_state(grid, start=psi_tf)  # grid.chemical_potential() is close to mu_tf
+bec.imprint_dark_soliton(grid, x0=2.0)  # oscillates at omega / sqrt(2)
+so.SplitOperator().propagate(grid, 1e-3, 30_000)  # stable for dt < 2 pi / k_max^2
+```
+
+`bec.BrightSoliton1d(x0, g, norm, p0, phase)` gives solitons of the
+attractive ($g < 0$) condensate.
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -375,6 +395,7 @@ and the animation cells take a while.
 | `19_billiard_shapes.ipynb` | billiards from `so.Shape`: Sinai, cardioid, mushroom, a star and a ψ drawn from an image; regular and chaotic orbits in the mushroom; the Loschmidt echo (fidelity) in a stadium and a rectangle, and a time-reversed wave that refocuses | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/19_billiard_shapes.ipynb) |
 | `20_billiard_phase_space.ipynb` | the Poincaré–Birkhoff section of the mushroom billiard from classical rays next to boundary Husimi functions of regular and chaotic eigenstates; level spacing statistics of a quarter stadium (Wigner) and a rectangle (Poisson) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/20_billiard_phase_space.ipynb) |
 | `21_atom_in_laser_pulse.ipynb` | a soft-core Coulomb atom in an 800 nm laser pulse: Rabi oscillations, ionization versus intensity, high harmonic spectra with plateau and cutoff at Iₚ + 3.17 Uₚ, and a Gabor transform compared with the classical three step model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/21_atom_in_laser_pulse.ipynb) |
+| `22_bose_einstein_condensates.ipynb` | Gross–Pitaevskii ground states and the Thomas–Fermi limit, a dark soliton oscillating at ω/√2, bright soliton collisions in and out of phase, the 2D breathing mode at exactly 2ω, and the snake instability of a dark line into vortices | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/22_bose_einstein_condensates.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
@@ -395,6 +416,8 @@ start `jupyter lab notebooks/`.
   eigenstates, time integrated density, flux, Wigner and Husimi snapshots
 - `so_schroedinger.laser`: laser pulses, dipole coupling, dipole response and
   harmonic spectra
+- `so_schroedinger.bec`: Thomas–Fermi profiles, dark and bright solitons for
+  the Gross–Pitaevskii equation
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum

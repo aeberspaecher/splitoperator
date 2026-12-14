@@ -33,6 +33,12 @@
   (dipole, velocity, acceleration) and `harmonic_spectrum`; `SoftCoulomb`
   model atom; notebook with Rabi oscillations, ionization and high harmonic
   generation.
+- Gross–Pitaevskii equation: grids take a nonlinearity `g`, propagated
+  exactly in the potential step; `grid.expectation_interaction()` and
+  `grid.chemical_potential()`; `ground_state(..., start=psi)` to start from a
+  guess. `so.bec`: `thomas_fermi`, `healing_length`, `imprint_dark_soliton`
+  and `BrightSoliton1d`; notebook with solitons, the breathing mode and
+  vortices from the snake instability.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza
