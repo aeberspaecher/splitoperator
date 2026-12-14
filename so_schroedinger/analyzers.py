@@ -34,6 +34,7 @@ __all__ = [
     "IntegratedDensity",
     "FarField",
     "Flux",
+    "TransmissionSpectrum",
     "Wigner",
     "Husimi",
 ]
@@ -506,6 +507,103 @@ class Flux(Analyzer):
     def cumulative(self):
         """Probability that has passed, at each sample time."""
         return cumulative_trapezoid(self.flux, self.t, initial=0.0)
+
+
+class TransmissionSpectrum(Analyzer):
+    r"""Transmission probability $T(E)$ for all energies from a single run
+    (1d).
+
+    A wavepacket $\psi_0(x) = (2\pi)^{-1/2}\int a(k) e^{ikx}\,\mathrm{d}k$
+    starts on one side of a scatterer, moving towards it. Behind the
+    scatterer, each of its plane wave components arrives multiplied by the
+    transmission amplitude $t(k)$. The Fourier transform of the wave at a
+    detector point $x_d$ there,
+    $\tilde\psi(E) = \int\psi(x_d, t)\,e^{iEt}\,\mathrm{d}t$, picks out
+    the component with $E = k^2/2$:
+
+    $$T(E) = |t(k)|^2 = \frac{k^2\,|\tilde\psi(E)|^2}{2\pi\,|a(k)|^2}.$$
+
+    This holds for every energy that the packet contains, so one packet that
+    is short in space gives the whole curve $T(E)$ instead of one point per
+    run. Requirements: the detector only sees waves moving away from the
+    scatterer (an absorber behind it swallows them), the packet has
+    no components moving the other way, and the run lasts until the wave at
+    the detector has died out, also for slow components and long-lived
+    resonances. Call the analyzer at every time step, from the start; the
+    first call takes $\psi_0$.
+
+    Parameters
+    ----------
+    x_detector : float
+        Detector position $x_d$; the nearest grid point is used.
+    direction : {+1, -1}, optional
+        Direction of motion of the packet, i.e. the sign of $k$.
+    """
+
+    def __init__(self, x_detector, direction=+1):
+        self.x_detector = float(x_detector)
+        self.direction = 1 if direction > 0 else -1
+        self._t = []
+        self._psi_d = []
+        self._psi0 = None
+
+    def add_data(self, grid):
+        if grid.dim != 1:
+            raise ValueError("TransmissionSpectrum works on 1d grids only")
+        if self._psi0 is None:
+            self._psi0 = (grid.x_vals.copy(), grid.psi.copy(), grid.dx, grid.t)
+        i = int(np.argmin(np.abs(grid.x_vals - self.x_detector)))
+        self._t.append(grid.t)
+        self._psi_d.append(grid.psi[i])
+
+    @property
+    def t(self):
+        """Sample times."""
+        return np.array(self._t)
+
+    @property
+    def signal(self):
+        r"""$\psi(x_d, t)$ at the sample times."""
+        return np.array(self._psi_d)
+
+    def momentum_amplitude(self, k):
+        r"""$a(k) = (2\pi)^{-1/2}\int\psi_0(x)\,e^{-ikx}\,\mathrm{d}x$ of the
+        initial packet."""
+
+        x, psi0, dx, _ = self._psi0
+        k = np.atleast_1d(k)
+        return np.exp(-1j * np.outer(k, x)) @ psi0 * dx / np.sqrt(2 * np.pi)
+
+    def spectrum(self, E, min_weight=1e-6):
+        r"""Transmission probability at the energies ``E``.
+
+        Parameters
+        ----------
+        E : array
+            Energies, > 0.
+        min_weight : float, optional
+            Energies at which the packet's momentum density $|a(k)|^2$ is
+            below this fraction of its maximum carry no information and are
+            returned as NaN.
+
+        Returns
+        -------
+        T : array
+            $T(E)$.
+        """
+
+        E = np.atleast_1d(np.asarray(E, dtype=float))
+        k = self.direction * np.sqrt(2 * E)
+        t = self.t - self._psi0[3]
+        weights = np.gradient(t) if len(t) > 1 else np.ones_like(t)  # trapezoid weights
+        if len(t) > 1:
+            weights[0], weights[-1] = (t[1] - t[0]) / 2, (t[-1] - t[-2]) / 2
+        psi_E = np.exp(1j * np.outer(E, t)) @ (weights * self.signal)
+        a2 = np.abs(self.momentum_amplitude(k)) ** 2
+        k_dense = self.direction * np.linspace(0.0, np.pi / self._psi0[2], 2048)
+        a2_max = np.max(np.abs(self.momentum_amplitude(k_dense)) ** 2)
+        T = k**2 * np.abs(psi_E) ** 2 / (2 * np.pi * np.maximum(a2, 1e-300))
+        return np.where(a2 > min_weight * a2_max, T, np.nan)
 
 
 class Wigner(Analyzer):

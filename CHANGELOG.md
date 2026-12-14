@@ -6,7 +6,15 @@
   modulated potential (`ScaledPotential`), `V.shifted(s)` with a constant or
   time-dependent displacement (`ShiftedPotential`), and `sum()` of
   potentials.
-- `LinearPotential1d`: a constant force, e.g. gravity or a static field.
+- `LinearPotential1d`: a constant force, e.g. gravity or a static field;
+  `CosinePotential1d`: a lattice; `FunctionPotential`: a potential from any
+  function, in any dimension.
+- `AiryPacket1d`: the non-spreading, self-accelerating Airy wavepacket.
+- `TransmissionSpectrum` analyzer: T(E) for all energies from one run.
+- New notebooks: transmission spectra from a single run with resonant
+  tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
+  tunneling; the quantum bouncer and Airy packets; the quantum Kapitza
+  pendulum.
 - `so.units`: eV, nm, fs and other units in atomic units, and conversions
   for laser wavelength, intensity and ponderomotive energy.
 - `grid.save_state()` / `grid.load_state()` to checkpoint and resume runs,

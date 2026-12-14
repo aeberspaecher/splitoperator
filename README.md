@@ -122,7 +122,10 @@ driven = lattice + (lambda t: 0.05 * np.sin(0.3 * t)) * so.LinearPotential1d(1.0
 moving = so.GaussBarrier1d(0.0, 1.0, 0.5).shifted(lambda t: 0.2 * t)
 ```
 
-`sum([...])` of potentials works too. In 2d, `shifted((dx, dy))` takes a
+`sum([...])` of potentials works too. `so.FunctionPotential(lambda x: ...)`
+turns any function into a potential (`time_dependent=True` for `f(r, t)`),
+and `CosinePotential1d` (a lattice) and `LinearPotential1d` (a constant
+force) cover common cases. In 2d, `shifted((dx, dy))` takes a
 displacement in both directions.
 
 ## Units
@@ -207,6 +210,8 @@ E, spectrum = corr.spectrum()  # peaks at the eigenenergies
 - `IntegratedDensity`: ∫|ψ|² dt
 - `Flux`: probability flux through a point (1d) or line (2d), and its time
   integral, e.g. the transmission through a barrier
+- `TransmissionSpectrum`: the transmission probability T(E) for all energies
+  of a wavepacket from a single run (1d)
 - `Wigner`, `Husimi`: snapshots of the phase space functions below (1d)
 
 ## Phase space
@@ -285,6 +290,10 @@ and the animation cells take a while.
 | `11_phase_space.ipynb` | Wigner and Husimi functions of coherent, squeezed, excited and cat states; in the harmonic oscillator the Wigner function moves like a classical ensemble, in a quartic oscillator it filaments, interferes and partly revives, unlike the classical one | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/11_phase_space.ipynb) |
 | `12_absorbers.ipynb` | reflection and transmission of absorbing boundaries versus energy: the transmission-free Manolopoulos absorber, quadratic and exponential absorbers, and a cos^(1/8) mask | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/12_absorbers.ipynb) |
 | `13_limacon_cavity.ipynb` | a dielectric microcavity shaped like a limaçon (ε = 0.43, n = 3.3) as a Schrödinger well: whispering gallery modes from the autocorrelation spectrum, their quality factors, and their directional far field measured with `FarField` and checked against a Hankel extrapolation | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/13_limacon_cavity.ipynb) |
+| `14_transmission_spectrum.ipynb` | transmission probability T(E) for all energies from one wavepacket run with `TransmissionSpectrum`, checked against the exact Pöschl–Teller result, and resonant tunneling through a double barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/14_transmission_spectrum.ipynb) |
+| `15_bloch_oscillations.ipynb` | Bloch oscillations in a tilted lattice: band structure, oscillation amplitude W/F, the quasimomentum sweeping the Brillouin zone, the Wannier–Stark ladder, and Landau–Zener tunneling between bands | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/15_bloch_oscillations.ipynb) |
+| `16_quantum_bouncer.ipynb` | a ball bouncing on a floor under gravity: Airy energies, collapse and revival of the bounces, an Airy packet that accelerates without a force and does not spread, and one that hovers in gravity | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/16_quantum_bouncer.ipynb) |
+| `17_kapitza_pendulum.ipynb` | the inverted pendulum stabilized by a shaken pivot: falling versus balancing, oscillation frequencies against the effective potential and a classical pendulum, and the micromotion of the stabilized state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/17_kapitza_pendulum.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
