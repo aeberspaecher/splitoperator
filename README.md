@@ -104,6 +104,17 @@ logo = so.Shape.from_image("logo.png", extent=(-3, 3, -3, 3))  # dark pixels ins
 pot = so.ShapePotential2d(sinai, V_out=600.0, w=0.04)
 ```
 
+`so.billiards` follows classical rays in a shape and compares them with
+the quantum states in the Poincaré–Birkhoff section:
+
+```python
+from so_schroedinger.billiards import Boundary, trace_rays
+
+boundary = Boundary(mushroom)
+s, p = boundary.birkhoff(*trace_rays(mushroom, (0.0, 1.0), 0.1, n_bounces=500))
+s, p, H = boundary.husimi(grid, states[n], k=np.sqrt(2 * energies[n]))  # boundary Husimi function
+```
+
 2d potentials: `ShapePotential2d`, `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
 `RandomPotential2d` (Gaussian random field with a given correlation
 function) and `BoundaryAbsorber2d`.
@@ -117,6 +128,14 @@ out the states found before gives the excited ones:
 grid = so.Grid1d((-15.0, 15.0), 2**9, so.HarmOscPot(1.0), psi0)
 E0 = so.ground_state(grid)  # grid.psi is now the ground state
 energies, states = so.lowest_eigenstates(grid, 5)  # 0.5, 1.5, 2.5, ...
+```
+
+For many states at once, e.g. hundreds of billiard levels, `so.diagonalize`
+finds the lowest eigenvalues of the grid Hamiltonian by the Lanczos method,
+in seconds:
+
+```python
+energies, states = so.diagonalize(grid, 200)
 ```
 
 `grid.energy()` gives ⟨H⟩, split into `grid.expectation_kinetic()` and
@@ -328,6 +347,7 @@ and the animation cells take a while.
 | `17_kapitza_pendulum.ipynb` | the inverted pendulum stabilized by a shaken pivot: falling versus balancing, oscillation frequencies against the effective potential and a classical pendulum, and the micromotion of the stabilized state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/17_kapitza_pendulum.ipynb) |
 | `18_two_particles.ipynb` | two particles as one wavefunction ψ(x₁, x₂): bosons with contact repulsion turn into fermions (checked against the relative coordinate and the Busch formula), pair correlations and entanglement, and Hong–Ou–Mandel bunching and antibunching at a 50/50 barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/18_two_particles.ipynb) |
 | `19_billiard_shapes.ipynb` | billiards from `so.Shape`: Sinai, cardioid, mushroom, a star and a ψ drawn from an image; regular and chaotic orbits in the mushroom; the Loschmidt echo (fidelity) in a stadium and a rectangle, and a time-reversed wave that refocuses | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/19_billiard_shapes.ipynb) |
+| `20_billiard_phase_space.ipynb` | the Poincaré–Birkhoff section of the mushroom billiard from classical rays next to boundary Husimi functions of regular and chaotic eigenstates; level spacing statistics of a quarter stadium (Wigner) and a rectangle (Poisson) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/20_billiard_phase_space.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
@@ -340,6 +360,10 @@ start `jupyter lab notebooks/`.
 - `so_schroedinger.wavepackets`: Gaussian wavepackets (1d, 2d) and coherent states
 - `so_schroedinger.timeprop`: the split operator propagator
 - `so_schroedinger.eigenstates`: ground and excited states from imaginary time
+  evolution, and many states at once by Lanczos diagonalization
+- `so_schroedinger.shapes`: billiards of any shape from signed distance functions
+- `so_schroedinger.billiards`: classical rays, Birkhoff coordinates and boundary
+  Husimi functions
 - `so_schroedinger.analyzers`: expectation values, autocorrelation spectra,
   eigenstates, time integrated density, flux, Wigner and Husimi snapshots
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d

@@ -22,6 +22,12 @@
   from circles, rectangles, polygons, polar curves, masks and images,
   combined with `|`, `&` and `-`; notebook with a billiard zoo, the mixed
   phase space of the mushroom and the Loschmidt echo.
+- `so.diagonalize()`: hundreds of eigenstates of the grid Hamiltonian at
+  once by the Lanczos method.
+- `so.billiards`: classical rays in a `Shape` (`trace_rays`), Birkhoff
+  coordinates and boundary Husimi functions (`Boundary`); notebook comparing
+  the Poincaré section of the mushroom with its eigenstates, and the level
+  statistics of chaotic and integrable billiards.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

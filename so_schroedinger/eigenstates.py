@@ -1,9 +1,14 @@
-r"""Eigenstates from imaginary time evolution.
+r"""Eigenstates from imaginary time evolution or direct diagonalization.
 
 Propagating in imaginary time, $\Delta t = -i\tau$, damps each eigenstate
 as $e^{-E_n\tau}$, so any start state relaxes to the ground state. Excited
 states follow by repeatedly projecting out the states found before
 (Gram-Schmidt), which leaves the lowest remaining state to survive.
+
+For many states at once, :func:`diagonalize` finds the lowest eigenvalues
+of the grid Hamiltonian (with the same spectral kinetic energy) by the
+Lanczos method of ``scipy.sparse.linalg.eigsh``, which needs only products of
+$H$ with vectors.
 """
 
 import logging
@@ -13,7 +18,7 @@ import numpy as np
 from .timeprop import SplitOperator
 
 # list of exported names:
-__all__ = ["ground_state", "lowest_eigenstates"]
+__all__ = ["ground_state", "lowest_eigenstates", "diagonalize"]
 
 log = logging.getLogger(__name__)
 
@@ -128,3 +133,66 @@ def _project_out(grid, states, projector=None):
             psi = psi - np.sum(np.conj(phi) * psi) * grid.dV * phi
     grid.psi = psi
     grid.renormalize_psi()
+
+
+def diagonalize(grid, n_states, tol=1e-10, return_states=True):
+    r"""The lowest eigenvalues and eigenstates of the grid Hamiltonian
+    $H = T + V$, with $T$ applied by FFT as in the propagation, from the
+    Lanczos method (``scipy.sparse.linalg.eigsh``).
+
+    This is much faster than imaginary time evolution when many states are
+    needed, e.g. hundreds of billiard levels for spectral statistics. The
+    potential must be real and time-independent; an absorber is ignored.
+
+    Lanczos may miss one copy of an exactly degenerate eigenvalue; for
+    symmetric systems, check the multiplicities or split the symmetry
+    classes (e.g. with an odd potential trick or a desymmetrized domain).
+
+    Note that the split operator propagator with a finite time step has
+    slightly different eigenvalues, by $O(\Delta t^2)$, which can be
+    noticeable for steep walls.
+
+    Parameters
+    ----------
+    grid : Grid object
+        Grid with a time-independent potential.
+    n_states : int
+        Number of states.
+    tol : float, optional
+        Relative accuracy of the eigenvalues, passed on to ``eigsh``.
+    return_states : bool, optional
+        Also return the eigenstates.
+
+    Returns
+    -------
+    energies : array
+        $E_0 \le E_1 \le \dots$
+    states : array, if ``return_states``
+        ``states[n]`` is the normalized, real eigenstate $n$ on the grid.
+    """
+
+    import scipy.fft
+    from scipy.sparse.linalg import LinearOperator, eigsh
+
+    if grid.update_pot:
+        raise ValueError("Eigenstates need a time-independent potential.")
+    V = np.real(grid._potential.V(grid._r, grid.t))
+    shape = np.shape(grid.psi)
+    half_k2 = grid.k_squared / 2.0
+
+    def apply_h(v):
+        v = v.reshape(shape)
+        return (scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, workers=-1), workers=-1).real + V * v).ravel()
+
+    op = LinearOperator((V.size, V.size), matvec=apply_h, dtype=float)
+    # Lanczos can miss copies of degenerate eigenvalues at the upper end of
+    # the requested range, so ask for some more and drop them
+    n = int(n_states)
+    k = min(n + max(10, n // 5), V.size - 2)
+    result = eigsh(op, k=k, which="SA", tol=tol, return_eigenvectors=return_states)
+    if not return_states:
+        return np.sort(result)[:n]
+    energies, vectors = result
+    order = np.argsort(energies)[:n]
+    states = vectors[:, order].T.reshape((len(order),) + shape) / np.sqrt(grid.dV)
+    return energies[order], states

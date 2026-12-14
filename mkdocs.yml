@@ -28,6 +28,7 @@ nav:
       - Eigenstates: api/eigenstates.md
       - Potentials: api/potentials.md
       - Shapes: api/shapes.md
+      - Billiards: api/billiards.md
       - Wavepackets: api/wavepackets.md
       - Analyzers: api/analyzers.md
       - Recorder: api/recorder.md
