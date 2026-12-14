@@ -4,6 +4,7 @@
 [![JupyterLite](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://aeberspaecher.github.io/splitoperator/lite/lab/index.html)
 [![Docs](https://img.shields.io/badge/docs-API-blue)](https://aeberspaecher.github.io/splitoperator/)
 
+<!-- docs:start -->
 Split operator time propagation for the time-dependent Schrödinger equation,
 written in pure Python on top of NumPy's FFT.
 
@@ -93,7 +94,39 @@ so.SplitOperator().propagate(grid, dt=0.004, n_steps=1000)
 anim = so.animate2d(grid, so.SplitOperator(), dt=0.004, n_frames=50, steps_per_frame=20)
 ```
 
-2d potentials: `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
+Billiards and cavities of any shape come from `so.Shape`, which combines
+circles, rectangles, polygons, polar curves, masks and images with `|`, `&`
+and `-`:
+
+```python
+sinai = so.Shape.rectangle(-2, 2, -2, 2) - so.Shape.circle(0.9)
+mushroom = (so.Shape.circle(2.2) & so.Shape.half_plane(0, 1)) | so.Shape.rectangle(-0.6, 0.6, -2.2, 0.5)
+logo = so.Shape.from_image("logo.png", extent=(-3, 3, -3, 3))  # dark pixels inside
+pot = so.ShapePotential2d(sinai, V_out=600.0, w=0.04)
+```
+
+`so.billiards` follows classical rays in a shape and compares them with
+the quantum states in the Poincaré–Birkhoff section:
+
+```python
+from so_schroedinger.billiards import Boundary, trace_rays
+
+boundary = Boundary(mushroom)
+s, p = boundary.birkhoff(*trace_rays(mushroom, (0.0, 1.0), 0.1, n_bounces=500))
+s, p, H = boundary.husimi(grid, states[n], k=np.sqrt(2 * energies[n]))  # boundary Husimi function
+```
+
+A uniform magnetic field or a rotating frame adds an $L_z$ term, which is
+split into two exactly solvable parts:
+
+```python
+dot = so.Grid2d(((-10, 10), (-10, 10)), 96, so.HarmOscPot2d(1.0), psi0, magnetic_field=2.0)
+so.diagonalize(dot, 8)  # Fock-Darwin levels
+stirred = so.Grid2d(((-10, 10), (-10, 10)), 128, so.HarmOscPot2d(1.0), psi0, g=1000.0, rotation=0.8)
+so.ground_state(stirred, start=...)  # a vortex lattice
+```
+
+2d potentials: `ShapePotential2d`, `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
 `RandomPotential2d` (Gaussian random field with a given correlation
 function) and `BoundaryAbsorber2d`.
 
@@ -106,6 +139,14 @@ out the states found before gives the excited ones:
 grid = so.Grid1d((-15.0, 15.0), 2**9, so.HarmOscPot(1.0), psi0)
 E0 = so.ground_state(grid)  # grid.psi is now the ground state
 energies, states = so.lowest_eigenstates(grid, 5)  # 0.5, 1.5, 2.5, ...
+```
+
+For many states at once, e.g. hundreds of billiard levels, `so.diagonalize`
+finds the lowest eigenvalues of the grid Hamiltonian by the Lanczos method,
+in seconds:
+
+```python
+energies, states = so.diagonalize(grid, 200)
 ```
 
 `grid.energy()` gives ⟨H⟩, split into `grid.expectation_kinetic()` and
@@ -162,6 +203,128 @@ rec.t, rec.frames  # times and wavefunctions
 
 `rec.restore(grid, i)` loads frame `i` into a grid to continue from there
 (only for `stride=1`).
+
+## Atoms in laser pulses
+
+`so.laser` has pulses with $\sin^2$, flat-top or Gaussian envelopes, the
+dipole coupling $V = E(t)\,x$, and an analyzer for the dipole acceleration
+that gives high harmonic spectra. `so.SoftCoulomb` is the usual model atom,
+with the ionization potential of hydrogen:
+
+```python
+from so_schroedinger import laser, units
+
+pulse = laser.Pulse(
+    units.field_from_intensity(1e14), units.omega_from_wavelength(800), n_cycles=10, envelope="trapezoid"
+)
+grid = so.Grid1d(
+    (-200, 200),
+    4096,
+    so.SoftCoulomb() + laser.LaserField(pulse),
+    psi0,
+    absorber=so.ManolopoulosAbsorber1d(0.02, -200, 200),
+)
+response = laser.DipoleResponse()
+so.SplitOperator().propagate(grid, 0.05, int(pulse.duration / 0.05), callback=response)
+order, power = laser.harmonic_spectrum(response.t, response.acceleration, omega0=pulse.omega)
+pulse.cutoff(Ip=0.5) / pulse.omega  # the plateau ends near harmonic 21
+```
+
+## Bose–Einstein condensates
+
+A grid with a nonlinearity `g` propagates the Gross–Pitaevskii equation,
+$i\partial_t\psi = (T + V + g|\psi|^2)\psi$, with $\psi$ normalized to 1.
+`so.ground_state` finds the condensate ground state, and `so.bec` has the
+Thomas–Fermi approximation and solitons:
+
+```python
+from so_schroedinger import bec
+
+grid = so.Grid1d((-12, 12), 512, so.HarmOscPot(1.0), psi0, g=200.0)
+mu_tf, psi_tf = bec.thomas_fermi(grid)
+so.ground_state(grid, start=psi_tf)  # grid.chemical_potential() is close to mu_tf
+bec.imprint_dark_soliton(grid, x0=2.0)  # oscillates at omega / sqrt(2)
+so.SplitOperator().propagate(grid, 1e-3, 30_000)  # stable for dt < 2 pi / k_max^2
+```
+
+`bec.BrightSoliton1d(x0, g, norm, p0, phase)` gives solitons of the
+attractive ($g < 0$) condensate.
+
+## Internal states and spin
+
+`so.multicomponent` handles wavefunctions with several components, e.g. a
+spin or the electronic states of a molecule, with a Hermitian matrix
+potential; the potential step applies $e^{-iV\Delta t}$ exactly at each point:
+
+```python
+mc = so.multicomponent
+crossing = mc.MatrixPotential([[so.LinearPotential1d(-0.01), 0.06], [None, so.LinearPotential1d(0.01)]])
+grid = mc.MultiGrid1d((-200, 200), 4096, crossing, [so.Gaussian1d(-30, 15, 1.0), None])
+so.SplitOperator().propagate(grid, 0.05, 1600)
+grid.populations()  # Landau-Zener: probability in each component
+spin = mc.MatrixPotential.spin_half((None, None, so.FunctionPotential(lambda r: 0.5 * r[0])))  # B . sigma
+```
+
+`so.ground_state`, `so.diagonalize` and `Observables` work on these grids too.
+
+## Measurement and decoherence
+
+`so.jumps` follows single runs of a watched or disturbed system as quantum
+jump trajectories (Monte Carlo wavefunctions), and solves the Lindblad
+master equation on 1d grids for comparison:
+
+```python
+monitor = so.jumps.RegionMeasurement.left_right(grid, rate=0.1, width=0.5)  # which side?
+clicks = so.jumps.trajectory(grid, monitor, dt, n_steps, rng=1, callback=obs)
+rho = so.jumps.master_equation(grid, so.jumps.Localization(rate=0.3, width=0.5), rho0, dt, n_steps)
+```
+
+## Three dimensions and GPUs
+
+`so.Grid3d` works like the 2d grid, with `r = (X, Y, Z)`, and
+`grid.to_device(cupy)` propagates on a GPU (any NumPy-like array module
+with `exp` and `fft` works; `grid.to_host()` brings the arrays back):
+
+```python
+grid = so.Grid3d(((-8, 8),) * 3, 64, so.HarmOscPot3d(1.0), so.Gaussian3d((1, 0, 0), 1.0), dtype=np.complex64)
+so.diagonalize(grid, 4)  # 1.5, 2.5, 2.5, 2.5
+```
+
+## Playground
+
+`so.Playground2d` is a sandbox for trying things out: drag in the window to
+launch a wavepacket (the drag sets its momentum), shift-drag or drag with the
+right button to draw a wall, `space` pauses, `c` clears the walls and `r` the
+wave. Run it in a script or with `%matplotlib widget` in Jupyter:
+
+```python
+pg = so.Playground2d()
+pg.add_wall((0, -5), (0, -0.6))
+pg.add_wall((0, 0.6), (0, 5))
+pg.launch((-3, 0), (6, 0))
+pg.show()
+```
+
+## Two particles
+
+Two particles on a line are one particle in the plane (x₁, x₂), so a square
+`Grid2d` propagates them exactly, interactions and correlations included.
+`so.twoparticles` provides the potential V(x₁) + V(x₂) + W(x₁ − x₂),
+product states, bosonic and fermionic symmetry, and the one-body density,
+pair correlation and entanglement entropy:
+
+```python
+from so_schroedinger import twoparticles as tp
+
+pot = tp.TwoParticlePotential(so.HarmOscPot(1.0), tp.contact(g=4.0, width=0.08))
+start = tp.ProductState(so.Gaussian1d(-1, 1, 0), so.Gaussian1d(1, 1, 0), exchange=+1)
+grid = so.Grid2d(((-6, 6), (-6, 6)), 128, pot, start)
+E0 = so.ground_state(grid, projector=tp.bosons)  # lowest symmetric state
+tp.one_body_density(grid), tp.entanglement_entropy(grid)
+```
+
+`projector=` works for any symmetry: imaginary time evolution then only
+finds states of that symmetry.
 
 ## Absorbing boundaries
 
@@ -262,6 +425,8 @@ animation is drawn instead. An interactive window (`plt.show()` in a script,
 in memory; such an animation can be drawn only once. See
 `examples/live_stadium.py`.
 
+<!-- docs:end -->
+
 ## Notebooks
 
 The `notebooks/` folder contains illustrated examples. They run in the
@@ -294,22 +459,46 @@ and the animation cells take a while.
 | `15_bloch_oscillations.ipynb` | Bloch oscillations in a tilted lattice: band structure, oscillation amplitude W/F, the quasimomentum sweeping the Brillouin zone, the Wannier–Stark ladder, and Landau–Zener tunneling between bands | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/15_bloch_oscillations.ipynb) |
 | `16_quantum_bouncer.ipynb` | a ball bouncing on a floor under gravity: Airy energies, collapse and revival of the bounces, an Airy packet that accelerates without a force and does not spread, and one that hovers in gravity | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/16_quantum_bouncer.ipynb) |
 | `17_kapitza_pendulum.ipynb` | the inverted pendulum stabilized by a shaken pivot: falling versus balancing, oscillation frequencies against the effective potential and a classical pendulum, and the micromotion of the stabilized state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/17_kapitza_pendulum.ipynb) |
+| `18_two_particles.ipynb` | two particles as one wavefunction ψ(x₁, x₂): bosons with contact repulsion turn into fermions (checked against the relative coordinate and the Busch formula), pair correlations and entanglement, and Hong–Ou–Mandel bunching and antibunching at a 50/50 barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/18_two_particles.ipynb) |
+| `19_billiard_shapes.ipynb` | billiards from `so.Shape`: Sinai, cardioid, mushroom, a star and a ψ drawn from an image; regular and chaotic orbits in the mushroom; the Loschmidt echo (fidelity) in a stadium and a rectangle, and a time-reversed wave that refocuses | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/19_billiard_shapes.ipynb) |
+| `20_billiard_phase_space.ipynb` | the Poincaré–Birkhoff section of the mushroom billiard from classical rays next to boundary Husimi functions of regular and chaotic eigenstates; level spacing statistics of a quarter stadium (Wigner) and a rectangle (Poisson) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/20_billiard_phase_space.ipynb) |
+| `21_atom_in_laser_pulse.ipynb` | a soft-core Coulomb atom in an 800 nm laser pulse: Rabi oscillations, ionization versus intensity, high harmonic spectra with plateau and cutoff at Iₚ + 3.17 Uₚ, and a Gabor transform compared with the classical three step model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/21_atom_in_laser_pulse.ipynb) |
+| `22_bose_einstein_condensates.ipynb` | Gross–Pitaevskii ground states and the Thomas–Fermi limit, a dark soliton oscillating at ω/√2, bright soliton collisions in and out of phase, the 2D breathing mode at exactly 2ω, and the snake instability of a dark line into vortices | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/22_bose_einstein_condensates.ipynb) |
+| `23_internal_states.ipynb` | two-component wavefunctions: Landau–Zener transitions at an avoided crossing compared with the LZ formula, Stern–Gerlach splitting of a spin-1/2, and the geometric phase at a conical intersection, which puts a node where a plain Mexican hat has a maximum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/23_internal_states.ipynb) |
+| `24_magnetic_fields_rotation.ipynb` | a charged particle in a magnetic field: cyclotron orbits, the Fock–Darwin spectrum turning into Landau levels, levels of a ring versus enclosed flux; vortex lattices in a rotating condensate compared with Feynman's rule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/24_magnetic_fields_rotation.ipynb) |
+| `25_quantum_jumps.ipynb` | quantum jump trajectories of a particle in a double well watched by a which-side detector, their average against the exact master equation, the quantum Zeno effect and its breakdown by measurement-induced heating; decoherence of a cat state by collisions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/25_quantum_jumps.ipynb) |
+| `26_three_dimensions.ipynb` | 3D grids: oscillator shells from diagonalization, the Poisson (Arago) spot in the shadow of a sphere, and the speed of single and double precision | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/26_three_dimensions.ipynb) |
+| `27_playground.ipynb` | An interactive sandbox: launch wavepackets with the mouse and draw walls | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/27_playground.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
-start `jupyter lab notebooks/`.
+start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
+of the documentation shows all of them, grouped by topic.
 
 ## Contents
 
-- `so_schroedinger.grid`: periodic 1d and 2d grids holding ψ and V
+- `so_schroedinger.grid`: periodic 1d, 2d and 3d grids holding ψ and V
 - `so_schroedinger.potentials`: barriers, wells, ramps, oscillators, random
   potentials with a prescribed correlation function, absorbing boundaries
 - `so_schroedinger.wavepackets`: Gaussian wavepackets (1d, 2d) and coherent states
 - `so_schroedinger.timeprop`: the split operator propagator
 - `so_schroedinger.eigenstates`: ground and excited states from imaginary time
+  evolution, and many states at once by Lanczos diagonalization
+- `so_schroedinger.shapes`: billiards of any shape from signed distance functions
+- `so_schroedinger.billiards`: classical rays, Birkhoff coordinates and boundary
+  Husimi functions
 - `so_schroedinger.analyzers`: expectation values, autocorrelation spectra,
   eigenstates, time integrated density, flux, Wigner and Husimi snapshots
+- `so_schroedinger.laser`: laser pulses, dipole coupling, dipole response and
+  harmonic spectra
+- `so_schroedinger.bec`: Thomas–Fermi profiles, dark and bright solitons for
+  the Gross–Pitaevskii equation
+- `so_schroedinger.multicomponent`: spinors and internal states with matrix
+  potentials
+- `so_schroedinger.jumps`: quantum jump trajectories and the Lindblad master
+  equation for measurement and decoherence
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
+- `so_schroedinger.playground`: an interactive 2d sandbox
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum
   distributions and eigenstates
 
@@ -325,11 +514,13 @@ the oscillator ground state energy from imaginary time evolution.
 
 ## Documentation
 
-The API documentation is built with MkDocs from the docstrings:
+The documentation is built with Sphinx and the Furo theme, with the API
+pages generated from the docstrings and the notebooks rendered with their
+stored outputs:
 
 ```bash
 pip install -e ".[docs]"
-mkdocs serve
+sphinx-build -b html docs docs/_build/html
 ```
 
 On every push to `main`, the `pages` workflow publishes it on GitHub Pages

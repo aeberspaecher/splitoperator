@@ -16,6 +16,7 @@ __all__ = [
     "CoherentState",
     "AiryPacket1d",
     "Gaussian2d",
+    "Gaussian3d",
 ]
 
 log = logging.getLogger(__name__)
@@ -214,3 +215,27 @@ class Gaussian2d(WavePacket):
     def psi(self, r):
         x, y = r
         return self.gx.psi(x) * self.gy.psi(y)
+
+
+class Gaussian3d(WavePacket):
+    """A Gaussian wavepacket in three dimensions, evaluated as ``psi((X, Y, Z))``."""
+
+    def __init__(self, r0, sigma, p0=(0.0, 0.0, 0.0)):
+        r"""Create a 3d Gaussian wavepacket, the product of three 1d Gaussians.
+
+        Parameters
+        ----------
+        r0 : tuple of float
+            Center position $(x_0, y_0, z_0)$.
+        sigma : float or tuple of float
+            Position space widths, one for all directions or one for each.
+        p0 : tuple of float, optional
+            Center momentum.
+        """
+
+        sigmas = np.broadcast_to(np.asarray(sigma, dtype=float), (3,))
+        self.factors = [Gaussian1d(c, s, p) for c, s, p in zip(r0, sigmas, p0, strict=True)]
+
+    def psi(self, r):
+        x, y, z = r
+        return self.factors[0].psi(x) * self.factors[1].psi(y) * self.factors[2].psi(z)

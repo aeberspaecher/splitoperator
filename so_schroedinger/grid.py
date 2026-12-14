@@ -5,7 +5,7 @@ import logging
 import numpy as np
 
 # list of exported names:
-__all__ = ["Grid", "Grid1d", "Grid2d"]
+__all__ = ["Grid", "Grid1d", "Grid2d", "Grid3d"]
 
 log = logging.getLogger(__name__)
 
@@ -17,8 +17,8 @@ class Grid:
     potential at a given time t. It also knows about the initial
     wavepacket."""
 
-    def __init__(self, dim, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a grid.
+    def __init__(self, dim, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a grid.
 
         Parameters
         ----------
@@ -32,6 +32,9 @@ class Grid:
             Absorbing boundary potential.
         dtype : {numpy.complex128, numpy.complex64}, optional
             Precision of the wavefunction and the potential.
+        g : float, optional
+            Strength of the nonlinear term $g|\psi|^2$ of the Gross-Pitaevskii
+            equation.
         """
 
         self.dtype = np.dtype(dtype)
@@ -43,6 +46,10 @@ class Grid:
         self._psi0 = psi0
         self.t = 0.0
         self.update_pot = potential.is_time_dependent
+        self.g = float(g)
+        self.lz_coefficient = 0.0  # H contains -lz_coefficient * L_z (2d rotation or magnetic field)
+        self._extra_potential = 0.0  # e.g. the diamagnetic term of a magnetic field
+        self.xp = np  # array module of psi and V: numpy, or e.g. cupy after to_device()
 
     @property
     def psi(self):
@@ -51,7 +58,7 @@ class Grid:
 
     @psi.setter
     def psi(self, value):
-        self._psi = np.asarray(value, dtype=self.dtype)
+        self._psi = self.xp.asarray(value, dtype=self.dtype)
 
     @property
     def V(self):
@@ -61,12 +68,59 @@ class Grid:
     @property
     def psi_norm(self):
         r"""Norm $\Vert\psi\Vert$."""
-        return np.sqrt(np.sum(np.abs(self._psi) ** 2) * self.dV)
+        return float(self.xp.sqrt(self.xp.sum(self.xp.abs(self._psi) ** 2) * self.dV))
 
     @property
     def density(self):
         r"""Probability density $\vert\psi\vert^2$."""
-        return np.abs(self._psi) ** 2
+        return self.xp.abs(self._psi) ** 2
+
+    def to_device(self, xp):
+        r"""Move $\psi$, $V$ and the kinetic energy to another array module,
+        e.g. ``import cupy; grid.to_device(cupy)`` to propagate on a GPU.
+
+        ``SplitOperator`` then works with the arrays of that module (its
+        ``exp`` and ``fft``), and ``grid.psi``, ``grid.V``, ``grid.density``
+        and ``grid.psi_norm`` stay on the device. Time-dependent potentials
+        are evaluated with NumPy and copied over at each step, which is slow.
+        Most analyzers, plots and eigenstate solvers need NumPy arrays: call
+        :meth:`to_host` first. Use ``dtype=numpy.complex64`` for the best
+        speed on GPUs.
+
+        Parameters
+        ----------
+        xp : module
+            A NumPy-compatible array module with ``asarray``, ``exp``,
+            ``abs``, ``sum``, ``sqrt`` and ``fft``.
+        """
+
+        self.xp = xp
+        self._psi = xp.asarray(self._psi)
+        self._pot = xp.asarray(self._pot)
+        self.k_squared = xp.asarray(self.k_squared)
+        if not np.isscalar(self._absorber0):
+            self._absorber0 = xp.asarray(self._absorber0)
+        if not np.isscalar(self._extra_potential):
+            self._extra_potential = xp.asarray(self._extra_potential)
+        return self
+
+    def to_host(self):
+        """Move all arrays back to NumPy (undoes :meth:`to_device`)."""
+
+        def host(a):
+            if hasattr(a, "get"):  # cupy
+                return a.get()
+            return np.asarray(a)
+
+        self.xp = np
+        self._psi = host(self._psi)
+        self._pot = host(self._pot)
+        self.k_squared = host(self.k_squared)
+        if not np.isscalar(self._absorber0):
+            self._absorber0 = host(self._absorber0)
+        if not np.isscalar(self._extra_potential):
+            self._extra_potential = host(self._extra_potential)
+        return self
 
     def expectation_kinetic(self):
         r"""Kinetic energy $\langle T\rangle = \langle k^2/2\rangle$, computed in
@@ -80,14 +134,36 @@ class Grid:
         rho = self.density
         return np.sum(np.real(self._pot) * rho) / np.sum(rho)
 
+    def expectation_interaction(self):
+        r"""Mean field interaction energy $\frac{g}{2}\int|\psi|^4\,\mathrm{d}V$
+        of the Gross-Pitaevskii equation, for $\psi$ normalized to 1; zero
+        for $g = 0$."""
+        if self.g == 0.0:
+            return 0.0
+        rho = self.density
+        return 0.5 * self.g * np.sum(rho**2) * self.dV / (np.sum(rho) * self.dV) ** 2
+
     def energy(self):
-        r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$."""
-        return self.expectation_kinetic() + self.expectation_potential()
+        r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$, plus
+        the interaction energy for $g \ne 0$ (the Gross-Pitaevskii energy
+        functional), and $-(\Omega + B/2)\langle L_z\rangle$ on a rotating 2d grid
+        or in a magnetic field (the energy in the rotating frame)."""
+        energy = self.expectation_kinetic() + self.expectation_potential() + self.expectation_interaction()
+        if self.lz_coefficient:
+            energy -= self.lz_coefficient * self.expectation_lz()
+        return energy
+
+    def chemical_potential(self):
+        r"""Chemical potential $\mu = \langle T\rangle + \langle V\rangle +
+        g\int|\psi|^4\,\mathrm{d}V$, the eigenvalue of a stationary state of the
+        Gross-Pitaevskii equation; equal to the energy for $g = 0$."""
+        return self.energy() + self.expectation_interaction()
 
     def update_potential(self, t):
         """Update potential for time $t$."""
 
-        self._pot = (np.asarray(self._potential.V(self._r, t), dtype=complex) + self._absorber0).astype(self.dtype)
+        V = self.xp.asarray(np.asarray(self._potential.V(self._r, t), dtype=complex)) + self._extra_potential
+        self._pot = (V + self._absorber0).astype(self.dtype)
         self._pot_t = t
 
     def renormalize_psi(self):
@@ -116,9 +192,15 @@ class Grid:
 
         if self.dim == 1:
             return {"lower": [self.x_vals[0]], "extent": [self.x_extent], "samples": [self.grid_samples]}
+        if self.dim == 2:
+            return {
+                "lower": [self.x_vals[0], self.y_vals[0]],
+                "extent": [self.x_extent, self.y_extent],
+                "samples": list(self.grid_samples),
+            }
         return {
-            "lower": [self.x_vals[0], self.y_vals[0]],
-            "extent": [self.x_extent, self.y_extent],
+            "lower": [self.x_vals[0], self.y_vals[0], self.z_vals[0]],
+            "extent": [self.x_extent, self.y_extent, self.z_extent],
             "samples": list(self.grid_samples),
         }
 
@@ -200,8 +282,8 @@ class Grid1d(Grid):
     included, as appropriate for the periodicity implied by the FFT.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a 1d grid.
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a 1d grid.
 
         Parameters
         ----------
@@ -219,9 +301,14 @@ class Grid1d(Grid):
             Precision of the wavefunction and the potential; complex64
             halves memory and is faster for large grids, at a relative
             accuracy of about 1e-6.
+        g : float, optional
+            Nonlinearity of the Gross-Pitaevskii equation, $i\partial_t\psi =
+            (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
+            to 1 (so $g$ includes the number of atoms); 0 for the linear
+            Schroedinger equation.
         """
 
-        super().__init__(1, potential, psi0, absorber, dtype)
+        super().__init__(1, potential, psi0, absorber, dtype, g)
         if np.ndim(grid_samples) > 0:
             grid_samples = grid_samples[0]
         self.grid_samples = int(grid_samples)
@@ -269,8 +356,19 @@ class Grid2d(Grid):
     with ``r = (X, Y)``, a tuple of coordinate arrays.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
-        """Create a 2d grid.
+    def __init__(
+        self,
+        size,
+        grid_samples,
+        potential,
+        psi0,
+        absorber=None,
+        dtype=np.complex128,
+        g=0.0,
+        rotation=0.0,
+        magnetic_field=0.0,
+    ):
+        r"""Create a 2d grid.
 
         Parameters
         ----------
@@ -288,9 +386,30 @@ class Grid2d(Grid):
             Precision of the wavefunction and the potential; complex64
             halves memory and is faster for large grids, at a relative
             accuracy of about 1e-6.
+        g : float, optional
+            Nonlinearity of the Gross-Pitaevskii equation, $i\partial_t\psi =
+            (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
+            to 1 (so $g$ includes the number of atoms); 0 for the linear
+            Schroedinger equation.
+        rotation : float, optional
+            Angular velocity $\Omega$ of a frame rotating about the origin:
+            adds $-\Omega L_z$ to the Hamiltonian, e.g. for a stirred
+            condensate.
+        magnetic_field : float, optional
+            Uniform magnetic field $B$ along $z$ for a particle of charge 1,
+            in the symmetric gauge $\mathbf{A} = \frac{B}{2}(-y, x)$ about the
+            origin: $H = \frac12(\mathbf{p} - \mathbf{A})^2 + V = T + V +
+            \frac{B^2}{8}r^2 - \frac{B}{2}L_z$. The diamagnetic term
+            $B^2 r^2/8$ is included in ``grid.V``. For an electron
+            (charge $-1$), use $-B$. Rotation and field use an alternating
+            splitting of the kinetic step, with exact steps for
+            $p_x^2/2 + w\,y\,p_x$ and $p_y^2/2 - w\,x\,p_y$, where
+            $w = \Omega + B/2$; the wave should vanish at the grid edges.
         """
 
-        super().__init__(2, potential, psi0, absorber, dtype)
+        super().__init__(2, potential, psi0, absorber, dtype, g)
+        self.rotation, self.magnetic_field = float(rotation), float(magnetic_field)
+        self.lz_coefficient = self.rotation + self.magnetic_field / 2
         if np.ndim(grid_samples) == 0:
             grid_samples = (grid_samples, grid_samples)
         self.grid_samples = (int(grid_samples[0]), int(grid_samples[1]))
@@ -306,6 +425,8 @@ class Grid2d(Grid):
         self.ky_vals = 2 * np.pi * np.fft.fftfreq(self.grid_samples[1], self.dy)
         self.k_squared = self.kx_vals[:, None] ** 2 + self.ky_vals[None, :] ** 2
         self._r = (self.X, self.Y)
+        if self.magnetic_field:
+            self._extra_potential = self.magnetic_field**2 / 8 * (self.X**2 + self.Y**2)
         self._initialize()
 
     @property
@@ -324,8 +445,99 @@ class Grid2d(Grid):
         x_mean, y_mean = np.sum(self.X * rho), np.sum(self.Y * rho)
         return np.sqrt(np.sum((self.X - x_mean) ** 2 * rho)), np.sqrt(np.sum((self.Y - y_mean) ** 2 * rho))
 
+    def apply_lz(self, psi=None):
+        r"""$L_z\psi = -i(x\partial_y - y\partial_x)\psi$ with spectral derivatives."""
+        psi = self._psi if psi is None else psi
+        d_x = np.fft.ifft(1j * self.kx_vals[:, None] * np.fft.fft(psi, axis=-2), axis=-2)
+        d_y = np.fft.ifft(1j * self.ky_vals[None, :] * np.fft.fft(psi, axis=-1), axis=-1)
+        return -1j * (self.X * d_y - self.Y * d_x)
+
+    def expectation_lz(self):
+        r"""Canonical angular momentum $\langle L_z\rangle$ about the origin."""
+        return np.real(np.sum(np.conj(self._psi) * self.apply_lz())) / np.sum(np.abs(self._psi) ** 2)
+
     def expectation_p(self):
         r"""Momentum expectation value $(\langle p_x\rangle, \langle p_y\rangle)$."""
         rho_k = np.abs(np.fft.fft2(self._psi)) ** 2
         norm = np.sum(rho_k)
         return np.sum(self.kx_vals[:, None] * rho_k) / norm, np.sum(self.ky_vals[None, :] * rho_k) / norm
+
+
+class Grid3d(Grid):
+    r"""Three dimensional periodic grid.
+
+    Arrays are indexed as ``psi[i, j, l]`` with $x_i$, $y_j$, $z_l$ along the
+    three axes (``indexing="ij"``); potentials and wavepackets are evaluated
+    with ``r = (X, Y, Z)``. A grid of $N^3$ points needs $16N^3$ bytes per
+    complex128 array (268 MB at $N = 256$), so ``dtype=numpy.complex64`` and
+    :meth:`~Grid.to_device` help for large grids.
+    """
+
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+        r"""Create a 3d grid.
+
+        Parameters
+        ----------
+        size : tuple
+            Grid boundaries ((x_min, x_max), (y_min, y_max), (z_min, z_max)).
+        grid_samples : int or tuple of int
+            Number of grid points (N_x, N_y, N_z); powers of two are fastest.
+        potential : Potential object
+            Evaluated as ``potential.V((X, Y, Z), t)``.
+        psi0 : WavePacket object
+            Evaluated as ``psi0.psi((X, Y, Z))``.
+        absorber : Potential object, optional
+            Absorbing boundary potential.
+        dtype : {numpy.complex128, numpy.complex64}, optional
+            Precision of the wavefunction and the potential.
+        g : float, optional
+            Nonlinearity of the Gross-Pitaevskii equation.
+        """
+
+        super().__init__(3, potential, psi0, absorber, dtype, g)
+        if np.ndim(grid_samples) == 0:
+            grid_samples = (grid_samples,) * 3
+        self.grid_samples = tuple(int(n) for n in grid_samples)
+        (x0, x1), (y0, y1), (z0, z1) = size
+        self.x_extent, self.y_extent = float(x1) - float(x0), float(y1) - float(y0)
+        self.z_extent = float(z1) - float(z0)
+        nx, ny, nz = self.grid_samples
+        self.x_vals = np.linspace(x0, x1, nx, endpoint=False)
+        self.y_vals = np.linspace(y0, y1, ny, endpoint=False)
+        self.z_vals = np.linspace(z0, z1, nz, endpoint=False)
+        self.dx, self.dy, self.dz = self.x_extent / nx, self.y_extent / ny, self.z_extent / nz
+        self.dV = self.dx * self.dy * self.dz
+        self.X, self.Y, self.Z = np.meshgrid(self.x_vals, self.y_vals, self.z_vals, indexing="ij", sparse=False)
+        self.kx_vals = 2 * np.pi * np.fft.fftfreq(nx, self.dx)
+        self.ky_vals = 2 * np.pi * np.fft.fftfreq(ny, self.dy)
+        self.kz_vals = 2 * np.pi * np.fft.fftfreq(nz, self.dz)
+        self.k_squared = (
+            self.kx_vals[:, None, None] ** 2 + self.ky_vals[None, :, None] ** 2 + self.kz_vals[None, None, :] ** 2
+        )
+        self._r = (self.X, self.Y, self.Z)
+        self._initialize()
+
+    def expectation_r(self):
+        r"""Position expectation value $(\langle x\rangle, \langle y\rangle, \langle z\rangle)$."""
+        rho = self.density
+        norm = np.sum(rho)
+        return tuple(float(np.sum(c * rho) / norm) for c in (self.X, self.Y, self.Z))
+
+    def width_r(self):
+        r"""Position uncertainties $(\Delta x, \Delta y, \Delta z)$."""
+        rho = self.density / np.sum(self.density)
+        widths = []
+        for c in (self.X, self.Y, self.Z):
+            mean = np.sum(c * rho)
+            widths.append(float(np.sqrt(np.sum((c - mean) ** 2 * rho))))
+        return tuple(widths)
+
+    def expectation_p(self):
+        r"""Momentum expectation value $(\langle p_x\rangle, \langle p_y\rangle, \langle p_z\rangle)$."""
+        rho_k = np.abs(np.fft.fftn(self._psi)) ** 2
+        norm = np.sum(rho_k)
+        return (
+            float(np.sum(self.kx_vals[:, None, None] * rho_k) / norm),
+            float(np.sum(self.ky_vals[None, :, None] * rho_k) / norm),
+            float(np.sum(self.kz_vals[None, None, :] * rho_k) / norm),
+        )

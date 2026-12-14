@@ -11,6 +11,60 @@
   function, in any dimension.
 - `AiryPacket1d`: the non-spreading, self-accelerating Airy wavepacket.
 - `TransmissionSpectrum` analyzer: T(E) for all energies from one run.
+- `so.twoparticles`: two particles in 1d on a `Grid2d`, with
+  `TwoParticlePotential`, `contact()`, `ProductState`, `bosons`/`fermions`
+  projectors, one-body density, pair correlation, Schmidt coefficients and
+  entanglement entropy; notebook with fermionization of hard-core bosons and
+  Hong–Ou–Mandel bunching.
+- `ground_state()` and `lowest_eigenstates()` take a `projector` to find
+  states of a given symmetry.
+- `so.Shape` and `ShapePotential2d`: billiards and cavities of any shape
+  from circles, rectangles, polygons, polar curves, masks and images,
+  combined with `|`, `&` and `-`; notebook with a billiard zoo, the mixed
+  phase space of the mushroom and the Loschmidt echo.
+- `so.diagonalize()`: hundreds of eigenstates of the grid Hamiltonian at
+  once by the Lanczos method.
+- `so.billiards`: classical rays in a `Shape` (`trace_rays`), Birkhoff
+  coordinates and boundary Husimi functions (`Boundary`); notebook comparing
+  the Poincaré section of the mushroom with its eigenstates, and the level
+  statistics of chaotic and integrable billiards.
+- `so.laser`: `Pulse` (sin², flat-top and Gaussian envelopes from a vector
+  potential), `LaserField` (dipole coupling in 1d and 2d), `DipoleResponse`
+  (dipole, velocity, acceleration) and `harmonic_spectrum`; `SoftCoulomb`
+  model atom; notebook with Rabi oscillations, ionization and high harmonic
+  generation.
+- Gross–Pitaevskii equation: grids take a nonlinearity `g`, propagated
+  exactly in the potential step; `grid.expectation_interaction()` and
+  `grid.chemical_potential()`; `ground_state(..., start=psi)` to start from a
+  guess. `so.bec`: `thomas_fermi`, `healing_length`, `imprint_dark_soliton`
+  and `BrightSoliton1d`; notebook with solitons, the breathing mode and
+  vortices from the snake instability.
+- `so.multicomponent`: `MatrixPotential` (with `spin_half`), `MultiGrid1d`
+  and `MultiGrid2d` for wavefunctions with internal states, with component
+  and adiabatic populations; works with `SplitOperator`, `ground_state` and
+  `diagonalize`. Notebook with Landau–Zener transitions, Stern–Gerlach
+  splitting and the geometric phase at a conical intersection.
+- `Grid2d(..., magnetic_field=B, rotation=Omega)`: a uniform magnetic field
+  (symmetric gauge) or a rotating frame, with an alternating x/y splitting
+  of the $L_z$ term; `grid.expectation_lz()` and `grid.apply_lz()`;
+  `diagonalize` and imaginary time support both. Notebook with cyclotron
+  orbits, Fock–Darwin and Landau levels, flux through a ring and vortex
+  lattices.
+- `so.jumps`: Monte Carlo wavefunction trajectories (`trajectory`) with
+  `RegionMeasurement`, `Localization` and `PositionMonitor`, and an exact
+  1d Lindblad solver (`master_equation`). Notebook with the quantum Zeno
+  effect in a double well and the decoherence of a cat state.
+- `Grid3d`, `Gaussian3d` and `HarmOscPot3d`; `SoftCoulomb` and
+  `LaserField` work in 3d. `grid.to_device(xp)` / `grid.to_host()` switch
+  the array module of the propagation, e.g. to CuPy for GPUs (not tested on
+  a GPU here). Notebook with oscillator shells and the Poisson spot.
+- `so.Playground2d`: an interactive 2d sandbox; drag to launch a wavepacket,
+  shift-drag to draw walls. Notebook 27 shows it in Jupyter (with ipympl,
+  also in JupyterLite).
+- Documentation moved from MkDocs to Sphinx with the Furo theme: the
+  notebooks are rendered as pages, grouped by topic on an examples page with
+  a card (thumbnail, summary, JupyterLite and Colab links) for each, and the
+  API reference has one page per module.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

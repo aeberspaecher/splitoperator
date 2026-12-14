@@ -56,6 +56,14 @@ class SplitOperator(Propagator):
 
     A time step with negative imaginary part, $\Delta t = -i\tau$, performs
     imaginary time evolution, which relaxes to the ground state.
+
+    On a grid with a nonlinearity $g$, the potential steps use
+    $V + g|\psi|^2$ (the Gross-Pitaevskii equation). Since the potential step
+    does not change $|\psi|$, this is exact within the step, and the
+    splitting keeps its order. The nonlinear split step is only stable for
+    $\Delta t \lesssim 2\pi/k_\mathrm{max}^2$, where $k_\mathrm{max}^2$ is the
+    largest $k^2$ on the grid (``grid.k_squared.max()``); larger steps let
+    high momenta grow and the energy blow up.
     """
 
     def __init__(self, renormalize_every=0, workers=-1, order=2):
@@ -171,12 +179,25 @@ class SplitOperator(Propagator):
         space (where the position operator is diagonal).
         """
 
+        if getattr(grid, "n_components", 1) > 1:
+            grid.apply_potential_step(dt)
+            return
+        if grid.g != 0.0:
+            # Gross-Pitaevskii: |psi| does not change in this step, so the
+            # nonlinear phase is exact; in imaginary time the density is
+            # taken normalized, as for the renormalized state
+            xp = grid.xp
+            rho = xp.abs(grid.psi) ** 2
+            if np.imag(dt) != 0.0:
+                rho /= xp.sum(rho) * grid.dV
+            grid.psi *= xp.exp(-1j * (grid.V + grid.g * rho) * dt).astype(grid.dtype, copy=False)
+            return
         V, factors = self._pot_cache
         if V is not grid.V:  # the grid creates a new array on each update
             factors = {}
             self._pot_cache = (grid.V, factors)
         if dt not in factors:
-            factors[dt] = np.exp(-1j * grid.V * dt).astype(grid.dtype, copy=False)
+            factors[dt] = grid.xp.exp(-1j * grid.V * dt).astype(grid.dtype, copy=False)
         grid.psi *= factors[dt]
 
     def _apply_kinetic_part(self, grid, dt):
@@ -187,15 +208,50 @@ class SplitOperator(Propagator):
         -> inverse Fourier transform.
         """
 
+        if getattr(grid, "lz_coefficient", 0.0):
+            self._apply_kinetic_lz(grid, dt)
+            return
         k_squared, factors = self._kin_cache
         if k_squared is not grid.k_squared:
             factors = {}
             self._kin_cache = (grid.k_squared, factors)
         if dt not in factors:
-            factors[dt] = np.exp(-1j * grid.k_squared * dt / 2.0).astype(grid.dtype)
-        Psi = scipy.fft.fftn(grid.psi, workers=self.workers)
+            factors[dt] = grid.xp.exp(-1j * grid.k_squared * dt / 2.0).astype(grid.dtype)
+        axes = getattr(grid, "fft_axes", None)  # spatial axes of a multi-component psi
+        if grid.xp is not np:  # e.g. cupy: its own FFT
+            Psi = grid.xp.fft.fftn(grid.psi, axes=axes)
+            Psi *= factors[dt]
+            grid.psi = grid.xp.fft.ifftn(Psi, axes=axes)
+            return
+        Psi = scipy.fft.fftn(grid.psi, axes=axes, workers=self.workers)
         Psi *= factors[dt]
-        grid.psi = scipy.fft.ifftn(Psi, workers=self.workers, overwrite_x=True)
+        grid.psi = scipy.fft.ifftn(Psi, axes=axes, workers=self.workers, overwrite_x=True)
+
+    def _apply_kinetic_lz(self, grid, dt):
+        r"""Kinetic step with the rotation term $-wL_z = w\,y\,p_x - w\,x\,p_y$:
+        $e^{-iA\Delta t/2}e^{-iB\Delta t}e^{-iA\Delta t/2}$ with
+        $A = p_x^2/2 + w\,y\,p_x$ (exact in the $(k_x, y)$ representation) and
+        $B = p_y^2/2 - w\,x\,p_y$ (exact in $(x, k_y)$)."""
+
+        if grid.xp is not np:
+            raise NotImplementedError("rotation and magnetic fields run with NumPy arrays only")
+        w = grid.lz_coefficient
+        key = (id(grid.X), w, dt)
+        cache = getattr(self, "_lz_cache", {})
+        if key not in cache:
+            kx, ky = grid.kx_vals[:, None], grid.ky_vals[None, :]
+            cache = {
+                key: (
+                    np.exp(-1j * (kx**2 / 2 + w * grid.Y * kx) * dt / 2).astype(grid.dtype),
+                    np.exp(-1j * (ky**2 / 2 - w * grid.X * ky) * dt).astype(grid.dtype),
+                )
+            }
+            self._lz_cache = cache
+        half_x, full_y = cache[key]
+        fft, ifft, workers = scipy.fft.fft, scipy.fft.ifft, self.workers
+        psi = ifft(half_x * fft(grid.psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
+        psi = ifft(full_y * fft(psi, axis=-1, workers=workers), axis=-1, workers=workers, overwrite_x=True)
+        grid.psi = ifft(half_x * fft(psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
 
 
 def _triple_jump(order):

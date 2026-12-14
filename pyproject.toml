@@ -28,8 +28,8 @@ Notebooks = "https://aeberspaecher.github.io/splitoperator/lite/lab/index.html"
 
 [project.optional-dependencies]
 test = ["pytest", "nbformat", "nbclient", "ipykernel"]
-notebooks = ["jupyterlab", "ipykernel", "ipywidgets"]
-docs = ["mkdocs-material", "mkdocstrings[python]"]
+notebooks = ["jupyterlab", "ipykernel", "ipywidgets", "ipympl"]
+docs = ["sphinx>=7", "furo", "numpydoc", "myst-nb", "sphinx-copybutton"]
 
 [tool.setuptools]
 packages = ["so_schroedinger"]
@@ -49,7 +49,7 @@ ignore = [
 
 [tool.ruff.lint.pep8-naming]
 # physics notation: potentials V, energies E, radii R, grids X, Y, phase space functions W, Q, ...
-ignore-names = ["F", "_F", "eV", "meV", "V_per_m", "V", "dV", "V*", "_V*", "E*", "_E*", "R", "_R", "X", "Y", "L*", "_L*", "A*", "_A*", "C", "N", "T*", "Psi*", "delta_E", "*_E", "W*", "_W", "Q", "X*", "P*", "dA"]
+ignore-names = ["F", "_F", "eV", "meV", "V_per_m", "V", "dV", "V*", "_V*", "E*", "_E*", "R", "_R", "X", "Y", "L*", "_L*", "A*", "_A*", "C", "N", "T*", "Psi*", "delta_E", "*_E", "W*", "_W", "Q", "X*", "P*", "dA", "H", "Ip", "Z", "K*", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "so_schroedinger/__init__.py" = ["F401", "F403"]  # re-exports

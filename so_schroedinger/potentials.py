@@ -18,6 +18,7 @@ __all__ = [
     "ScaledPotential",
     "ShiftedPotential",
     "FunctionPotential",
+    "SoftCoulomb",
     "ConstantPotential",
     "BoxPotential",
     "SmoothedBoxPotential",
@@ -41,6 +42,7 @@ __all__ = [
     "gaussian_random_field",
     "Potential2d",
     "HarmOscPot2d",
+    "HarmOscPot3d",
     "GaussBump2d",
     "StadiumPotential2d",
     "LimaconPotential2d",
@@ -278,7 +280,7 @@ class BoxPotential(Potential1d):
 
 class SmoothedBoxPotential(Potential1d):
     r"""A smoothed box potential of given position, width and height.
-    The potential is V = H*exp(-(|x_0 - x|/b)^N).
+    The potential is $V = H \exp(-(|x_0 - x|/b)^N)$.
     """
 
     is_time_dependent = False
@@ -597,6 +599,42 @@ class LinearPotential1d(Potential1d):
 
     def V(self, x, t):
         return self._F * (np.asarray(x) - self._x0) + 0.0j
+
+
+class SoftCoulomb(Potential):
+    r"""Soft-core Coulomb potential $V = -Z/\sqrt{|\mathbf{r} - \mathbf{r}_0|^2 + a^2}$
+    in 1d, 2d or 3d, the standard model atom for strong field physics.
+
+    In 1d with $Z = 1$ and $a^2 = 2$ the ground state energy is $-0.5$, the
+    ionization potential of hydrogen; in 2d, $a^2 = 0.64$ gives the same.
+    """
+
+    is_time_dependent = False
+
+    def __init__(self, Z=1.0, a=1.4142135623730951, center=0.0):
+        r"""Create a soft-core Coulomb potential.
+
+        Parameters
+        ----------
+        Z : float, optional
+            Charge of the core.
+        a : float, optional
+            Softening length, $\sqrt{2}$ by default.
+        center : float or tuple of float, optional
+            Position of the core; a tuple in 2d and 3d (a number means a
+            shift along $x$).
+        """
+
+        self.Z, self.a = float(Z), float(a)
+        self.center = center
+
+    def V(self, r, t):
+        if isinstance(r, tuple):
+            center = (self.center,) + (0.0,) * (len(r) - 1) if np.isscalar(self.center) else self.center
+            r2 = sum((ri - ci) ** 2 for ri, ci in zip(r, center, strict=True))
+        else:
+            r2 = (np.asarray(r) - self.center) ** 2
+        return -self.Z / np.sqrt(r2 + self.a**2) + 0.0j
 
 
 class CosinePotential1d(Potential1d):
@@ -938,6 +976,24 @@ class HarmOscPot2d(Potential2d):
     def V(self, r, t):
         x, y = r
         return 0.5 * (self._wx**2 * (x - self._x0) ** 2 + self._wy**2 * (y - self._y0) ** 2) + 0.0j
+
+
+class HarmOscPot3d(Potential):
+    r"""Anisotropic 3d harmonic oscillator
+    $V = \frac12(\omega_x^2 x^2 + \omega_y^2 y^2 + \omega_z^2 z^2)$ about ``center``."""
+
+    is_time_dependent = False
+
+    def __init__(self, omega_x, omega_y=None, omega_z=None, center=(0.0, 0.0, 0.0)):
+        self.omegas = (
+            float(omega_x),
+            float(omega_x if omega_y is None else omega_y),
+            float(omega_x if omega_z is None else omega_z),
+        )
+        self.center = tuple(float(c) for c in center)
+
+    def V(self, r, t):
+        return 0.5 * sum(w**2 * (ri - c) ** 2 for w, ri, c in zip(self.omegas, r, self.center, strict=True)) + 0.0j
 
 
 class GaussBump2d(Potential2d):
