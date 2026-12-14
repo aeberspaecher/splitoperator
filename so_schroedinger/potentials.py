@@ -17,6 +17,7 @@ __all__ = [
     "PotentialSuperposition1d",
     "ScaledPotential",
     "ShiftedPotential",
+    "FunctionPotential",
     "ConstantPotential",
     "BoxPotential",
     "SmoothedBoxPotential",
@@ -30,6 +31,7 @@ __all__ = [
     "MovingRamp1d",
     "HarmOscPot",
     "LinearPotential1d",
+    "CosinePotential1d",
     "InterpolatingPotential1d",
     "RandomPotential1d",
     "ExpAbsorber1d",
@@ -205,6 +207,34 @@ class ShiftedPotential(Potential):
         else:
             r = np.asarray(r) - s
         return self._pot.V(r, t) + 0.0j
+
+
+class FunctionPotential(Potential):
+    """A potential from a plain function, in any dimension.
+
+    >>> bouncer = so.FunctionPotential(lambda x: g * np.abs(x))
+    >>> trap = so.FunctionPotential(lambda r, t: (1 + 0.1 * np.sin(t)) * (r[0]**2 + r[1]**2) / 2, time_dependent=True)
+    """
+
+    def __init__(self, func, time_dependent=False):
+        """Create a potential from a function.
+
+        Parameters
+        ----------
+        func : callable
+            ``func(r)``, or ``func(r, t)`` if ``time_dependent``; ``r`` is an
+            array in 1d and a tuple ``(X, Y)`` in 2d.
+        time_dependent : bool, optional
+            Whether ``func`` takes the time as second argument.
+        """
+
+        self._func = func
+        self.is_time_dependent = bool(time_dependent)
+
+    def V(self, r, t):
+        if self.is_time_dependent:
+            return np.asarray(self._func(r, t)) + 0.0j
+        return np.asarray(self._func(r)) + 0.0j
 
 
 class ConstantPotential(Potential1d):
@@ -567,6 +597,31 @@ class LinearPotential1d(Potential1d):
 
     def V(self, x, t):
         return self._F * (np.asarray(x) - self._x0) + 0.0j
+
+
+class CosinePotential1d(Potential1d):
+    r"""Periodic potential $V = V_0 \cos(2\pi (x - x_0)/a)$, e.g. an optical
+    lattice or, on a grid over $[0, 2\pi)$ with $a = 2\pi$, a pendulum."""
+
+    is_time_dependent = False
+
+    def __init__(self, V0, a, x0=0.0):
+        """Create a cosine potential.
+
+        Parameters
+        ----------
+        V0 : float
+            Amplitude; the depth from maximum to minimum is 2 V0.
+        a : float
+            Period (lattice constant).
+        x0 : float, optional
+            Position of a maximum (a minimum for V0 < 0).
+        """
+
+        self._V0, self._a, self._x0 = float(V0), float(a), float(x0)
+
+    def V(self, x, t):
+        return self._V0 * np.cos(2 * np.pi * (np.asarray(x) - self._x0) / self._a) + 0.0j
 
 
 class InterpolatingPotential1d(Potential1d):

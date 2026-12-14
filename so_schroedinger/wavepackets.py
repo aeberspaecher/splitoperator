@@ -8,7 +8,15 @@ import logging
 
 import numpy as np
 
-__all__ = ["WavePacket", "WavepacketSuperposition", "Gaussian1d", "Gaussian1dEnergy", "CoherentState", "Gaussian2d"]
+__all__ = [
+    "WavePacket",
+    "WavepacketSuperposition",
+    "Gaussian1d",
+    "Gaussian1dEnergy",
+    "CoherentState",
+    "AiryPacket1d",
+    "Gaussian2d",
+]
 
 log = logging.getLogger(__name__)
 
@@ -139,6 +147,48 @@ class CoherentState(Gaussian1d):
 
         super().__init__(x0, np.sqrt(1 / float(omega)), p0)
         log.info("Created a coherent state for omega = %s", float(omega))
+
+
+class AiryPacket1d(WavePacket):
+    r"""An Airy wavepacket, $\psi(x) \propto \mathrm{Ai}((x - x_0)/s)\,
+    e^{a (x - x_0)/s}$.
+
+    Without the cutoff, $a = 0$, the Airy function solves the free
+    Schrödinger equation without spreading: its shape moves along the
+    parabola $x_0 + t^2/(4 s^3)$, although no force acts (Berry and Balazs,
+    Am. J. Phys. 47, 264 (1979)). A small $a > 0$ makes it normalizable;
+    the packet then keeps its shape for a time of order $s^2/a$.
+    """
+
+    def __init__(self, x0, s, a=0.05, p0=0.0):
+        r"""Create an Airy wavepacket.
+
+        Parameters
+        ----------
+        x0 : float
+            Position of the zero of the argument; the main lobe sits just to
+            its left at $x_0 - 1.02\,s$ and the tail extends to the left.
+        s : float
+            Length scale.
+        a : float, optional
+            Exponential cutoff of the tail, > 0.
+        p0 : float, optional
+            Mean momentum, multiplied in as $e^{i p_0 x}$.
+        """
+
+        if a <= 0:
+            raise ValueError("the cutoff a must be positive")
+        self.x0, self.s, self.a, self.p0 = float(x0), float(s), float(a), float(p0)
+        # norm of Ai(x) exp(a x): int Ai^2 e^{2ax} dx = exp(2a^3/3) / sqrt(8 pi a)
+        self.N = 1.0 / np.sqrt(self.s * np.exp(2 * self.a**3 / 3) / np.sqrt(8 * np.pi * self.a))
+
+    def psi(self, x):
+        from scipy.special import airy
+
+        u = (np.asarray(x) - self.x0) / self.s
+        # the exponential decay of Ai on the right is lost in the cutoff factor far out, so clip
+        u_c = np.minimum(u, 60.0)
+        return self.N * airy(u_c)[0] * np.exp(self.a * u_c) * np.exp(1j * self.p0 * np.asarray(x)) * (u < 60.0)
 
 
 class Gaussian2d(WavePacket):
