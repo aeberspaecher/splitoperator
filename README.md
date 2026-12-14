@@ -193,6 +193,32 @@ rec.t, rec.frames  # times and wavefunctions
 `rec.restore(grid, i)` loads frame `i` into a grid to continue from there
 (only for `stride=1`).
 
+## Atoms in laser pulses
+
+`so.laser` has pulses with $\sin^2$, flat-top or Gaussian envelopes, the
+dipole coupling $V = E(t)\,x$, and an analyzer for the dipole acceleration
+that gives high harmonic spectra. `so.SoftCoulomb` is the usual model atom,
+with the ionization potential of hydrogen:
+
+```python
+from so_schroedinger import laser, units
+
+pulse = laser.Pulse(
+    units.field_from_intensity(1e14), units.omega_from_wavelength(800), n_cycles=10, envelope="trapezoid"
+)
+grid = so.Grid1d(
+    (-200, 200),
+    4096,
+    so.SoftCoulomb() + laser.LaserField(pulse),
+    psi0,
+    absorber=so.ManolopoulosAbsorber1d(0.02, -200, 200),
+)
+response = laser.DipoleResponse()
+so.SplitOperator().propagate(grid, 0.05, int(pulse.duration / 0.05), callback=response)
+order, power = laser.harmonic_spectrum(response.t, response.acceleration, omega0=pulse.omega)
+pulse.cutoff(Ip=0.5) / pulse.omega  # the plateau ends near harmonic 21
+```
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -348,6 +374,7 @@ and the animation cells take a while.
 | `18_two_particles.ipynb` | two particles as one wavefunction ψ(x₁, x₂): bosons with contact repulsion turn into fermions (checked against the relative coordinate and the Busch formula), pair correlations and entanglement, and Hong–Ou–Mandel bunching and antibunching at a 50/50 barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/18_two_particles.ipynb) |
 | `19_billiard_shapes.ipynb` | billiards from `so.Shape`: Sinai, cardioid, mushroom, a star and a ψ drawn from an image; regular and chaotic orbits in the mushroom; the Loschmidt echo (fidelity) in a stadium and a rectangle, and a time-reversed wave that refocuses | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/19_billiard_shapes.ipynb) |
 | `20_billiard_phase_space.ipynb` | the Poincaré–Birkhoff section of the mushroom billiard from classical rays next to boundary Husimi functions of regular and chaotic eigenstates; level spacing statistics of a quarter stadium (Wigner) and a rectangle (Poisson) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/20_billiard_phase_space.ipynb) |
+| `21_atom_in_laser_pulse.ipynb` | a soft-core Coulomb atom in an 800 nm laser pulse: Rabi oscillations, ionization versus intensity, high harmonic spectra with plateau and cutoff at Iₚ + 3.17 Uₚ, and a Gabor transform compared with the classical three step model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/21_atom_in_laser_pulse.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
@@ -366,6 +393,8 @@ start `jupyter lab notebooks/`.
   Husimi functions
 - `so_schroedinger.analyzers`: expectation values, autocorrelation spectra,
   eigenstates, time integrated density, flux, Wigner and Husimi snapshots
+- `so_schroedinger.laser`: laser pulses, dipole coupling, dipole response and
+  harmonic spectra
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum

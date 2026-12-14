@@ -18,6 +18,7 @@ __all__ = [
     "ScaledPotential",
     "ShiftedPotential",
     "FunctionPotential",
+    "SoftCoulomb",
     "ConstantPotential",
     "BoxPotential",
     "SmoothedBoxPotential",
@@ -597,6 +598,41 @@ class LinearPotential1d(Potential1d):
 
     def V(self, x, t):
         return self._F * (np.asarray(x) - self._x0) + 0.0j
+
+
+class SoftCoulomb(Potential):
+    r"""Soft-core Coulomb potential $V = -Z/\sqrt{|\mathbf{r} - \mathbf{r}_0|^2 + a^2}$
+    in 1d or 2d, the standard model atom for strong field physics.
+
+    In 1d with $Z = 1$ and $a^2 = 2$ the ground state energy is $-0.5$, the
+    ionization potential of hydrogen; in 2d, $a^2 = 0.64$ gives the same.
+    """
+
+    is_time_dependent = False
+
+    def __init__(self, Z=1.0, a=1.4142135623730951, center=0.0):
+        r"""Create a soft-core Coulomb potential.
+
+        Parameters
+        ----------
+        Z : float, optional
+            Charge of the core.
+        a : float, optional
+            Softening length, $\sqrt{2}$ by default.
+        center : float or tuple of float, optional
+            Position of the core; a tuple in 2d.
+        """
+
+        self.Z, self.a = float(Z), float(a)
+        self.center = center
+
+    def V(self, r, t):
+        if isinstance(r, tuple):
+            x0, y0 = (self.center, 0.0) if np.isscalar(self.center) else self.center
+            r2 = (r[0] - x0) ** 2 + (r[1] - y0) ** 2
+        else:
+            r2 = (np.asarray(r) - self.center) ** 2
+        return -self.Z / np.sqrt(r2 + self.a**2) + 0.0j
 
 
 class CosinePotential1d(Potential1d):

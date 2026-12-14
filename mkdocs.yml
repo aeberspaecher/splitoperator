@@ -35,6 +35,7 @@ nav:
       - Units: api/units.md
       - Phase space: api/phasespace.md
       - Two particles: api/twoparticles.md
+      - Laser fields: api/laser.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
 

@@ -28,6 +28,11 @@
   coordinates and boundary Husimi functions (`Boundary`); notebook comparing
   the Poincaré section of the mushroom with its eigenstates, and the level
   statistics of chaotic and integrable billiards.
+- `so.laser`: `Pulse` (sin², flat-top and Gaussian envelopes from a vector
+  potential), `LaserField` (dipole coupling in 1d and 2d), `DipoleResponse`
+  (dipole, velocity, acceleration) and `harmonic_spectrum`; `SoftCoulomb`
+  model atom; notebook with Rabi oscillations, ionization and high harmonic
+  generation.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza
