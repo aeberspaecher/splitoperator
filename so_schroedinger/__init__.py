@@ -11,6 +11,7 @@ from .grid import *
 from .phasespace import *
 from .potentials import *
 from .recorder import *
+from .shapes import *
 from .timeprop import *
 from .wavepackets import *
 

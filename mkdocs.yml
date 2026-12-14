@@ -27,6 +27,7 @@ nav:
       - Propagation: api/timeprop.md
       - Eigenstates: api/eigenstates.md
       - Potentials: api/potentials.md
+      - Shapes: api/shapes.md
       - Wavepackets: api/wavepackets.md
       - Analyzers: api/analyzers.md
       - Recorder: api/recorder.md

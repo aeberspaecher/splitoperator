@@ -18,6 +18,10 @@
   Hong–Ou–Mandel bunching.
 - `ground_state()` and `lowest_eigenstates()` take a `projector` to find
   states of a given symmetry.
+- `so.Shape` and `ShapePotential2d`: billiards and cavities of any shape
+  from circles, rectangles, polygons, polar curves, masks and images,
+  combined with `|`, `&` and `-`; notebook with a billiard zoo, the mixed
+  phase space of the mushroom and the Loschmidt echo.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

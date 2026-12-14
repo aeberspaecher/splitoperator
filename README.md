@@ -93,7 +93,18 @@ so.SplitOperator().propagate(grid, dt=0.004, n_steps=1000)
 anim = so.animate2d(grid, so.SplitOperator(), dt=0.004, n_frames=50, steps_per_frame=20)
 ```
 
-2d potentials: `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
+Billiards and cavities of any shape come from `so.Shape`, which combines
+circles, rectangles, polygons, polar curves, masks and images with `|`, `&`
+and `-`:
+
+```python
+sinai = so.Shape.rectangle(-2, 2, -2, 2) - so.Shape.circle(0.9)
+mushroom = (so.Shape.circle(2.2) & so.Shape.half_plane(0, 1)) | so.Shape.rectangle(-0.6, 0.6, -2.2, 0.5)
+logo = so.Shape.from_image("logo.png", extent=(-3, 3, -3, 3))  # dark pixels inside
+pot = so.ShapePotential2d(sinai, V_out=600.0, w=0.04)
+```
+
+2d potentials: `ShapePotential2d`, `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
 `RandomPotential2d` (Gaussian random field with a given correlation
 function) and `BoundaryAbsorber2d`.
 
@@ -316,6 +327,7 @@ and the animation cells take a while.
 | `16_quantum_bouncer.ipynb` | a ball bouncing on a floor under gravity: Airy energies, collapse and revival of the bounces, an Airy packet that accelerates without a force and does not spread, and one that hovers in gravity | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/16_quantum_bouncer.ipynb) |
 | `17_kapitza_pendulum.ipynb` | the inverted pendulum stabilized by a shaken pivot: falling versus balancing, oscillation frequencies against the effective potential and a classical pendulum, and the micromotion of the stabilized state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/17_kapitza_pendulum.ipynb) |
 | `18_two_particles.ipynb` | two particles as one wavefunction ψ(x₁, x₂): bosons with contact repulsion turn into fermions (checked against the relative coordinate and the Busch formula), pair correlations and entanglement, and Hong–Ou–Mandel bunching and antibunching at a 50/50 barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/18_two_particles.ipynb) |
+| `19_billiard_shapes.ipynb` | billiards from `so.Shape`: Sinai, cardioid, mushroom, a star and a ψ drawn from an image; regular and chaotic orbits in the mushroom; the Loschmidt echo (fidelity) in a stadium and a rectangle, and a time-reversed wave that refocuses | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/19_billiard_shapes.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
