@@ -61,9 +61,10 @@
 - `so.Playground2d`: an interactive 2d sandbox; drag to launch a wavepacket,
   shift-drag to draw walls. Notebook 27 shows it in Jupyter (with ipympl,
   also in JupyterLite).
-- Notebook gallery in the documentation: a page of cards with a thumbnail,
-  summary and links to JupyterLite and Colab for every notebook, built by an
-  MkDocs hook.
+- Documentation moved from MkDocs to Sphinx with the Furo theme: the
+  notebooks are rendered as pages, grouped by topic on an examples page with
+  a card (thumbnail, summary, JupyterLite and Colab links) for each, and the
+  API reference has one page per module.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

@@ -1,0 +1,174 @@
+"""Sphinx extension: write the examples page from the notebooks.
+
+For each notebook in ``notebooks/`` it takes the title (first heading), the
+first paragraph and one figure (the one at index ``metadata["gallery"]["image"]``
+of the notebook's images, or the last one) and writes ``docs/examples.md``
+with a card per notebook, grouped by topic. Each card links to the rendered
+notebook, to JupyterLite and to Colab. The generated files are not tracked
+by git.
+"""
+
+import base64
+import html
+import io
+import json
+import re
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parents[1]
+ROOT = DOCS.parent
+COLAB = "https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/"
+LITE = "lite/lab/index.html?path="
+
+# (title, description, notebook numbers)
+GROUPS = [
+    (
+        "First steps",
+        "Free motion, tunneling and bound states, with the tools used throughout: phase space pictures and "
+        "absorbing boundaries.",
+        ["01", "02", "03", "06", "11", "12"],
+    ),
+    (
+        "One dimension",
+        "Transmission, lattices, gravity, double wells and driven systems.",
+        ["14", "15", "16", "17", "09", "10", "07"],
+    ),
+    (
+        "Two dimensions and billiards",
+        "Waves in random potentials, behind slits and in cavities of any shape, and how classical chaos shows "
+        "in eigenstates and spectra.",
+        ["04", "08", "05", "19", "20", "13"],
+    ),
+    (
+        "Interacting particles",
+        "Two particles in one dimension, and the mean field of a Bose–Einstein condensate.",
+        ["18", "22"],
+    ),
+    (
+        "Fields and internal states",
+        "Atoms in laser pulses, spin and level crossings, magnetic fields and rotating frames.",
+        ["21", "23", "24"],
+    ),
+    (
+        "Open systems, three dimensions and play",
+        "Measurement and decoherence, 3D grids and GPUs, and an interactive sandbox.",
+        ["25", "26", "27"],
+    ),
+]
+
+INTRO = """# Examples
+
+The example notebooks are shown here with their stored outputs. Every one of
+them also runs in the browser ([JupyterLite](lite/lab/index.html), nothing to
+install) or on Colab: use the links on its card.
+"""
+
+
+def _images(nb):
+    for cell in nb["cells"]:
+        for output in cell.get("outputs", []):
+            data = output.get("data", {})
+            if "image/png" in data:
+                yield data["image/png"]
+
+
+def _thumbnail(png_b64, path, width=480):
+    raw = base64.b64decode(png_b64)
+    try:
+        from PIL import Image
+
+        image = Image.open(io.BytesIO(raw))
+        if image.width > width:
+            image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+        image.save(path, optimize=True)
+    except ImportError:
+        path.write_bytes(raw)
+
+
+def _summary(nb):
+    for cell in nb["cells"]:
+        if cell["cell_type"] != "markdown":
+            continue
+        text = "".join(cell["source"])
+        title = re.search(r"^#\s+(.+)$", text, re.M)
+        if not title:
+            continue
+        body = text[title.end() :].strip().split("\n\n")[0]
+        body = re.sub(r"\s+", " ", body)
+        if len(body) > 260:
+            body = body[:257].rsplit(" ", 1)[0]
+            if body.count("$") % 2:  # do not cut a formula in half
+                body = body[: body.rindex("$")].rstrip()
+            body += " ..."
+        return title.group(1).strip(), body
+    return None, ""
+
+
+def _markdown(text):
+    """The bits of Markdown used in the summaries, as HTML: math, code, emphasis."""
+    parts = re.split(r"(\$[^$]+\$|`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if part.startswith("$") and len(part) > 1:
+            out.append(f'<span class="math notranslate nohighlight">\\({html.escape(part[1:-1])}\\)</span>')
+        elif part.startswith("`") and len(part) > 1:
+            out.append(f"<code>{html.escape(part[1:-1])}</code>")
+        else:
+            part = html.escape(part)
+            part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
+            part = re.sub(r"\*(.+?)\*", r"<em>\1</em>", part)
+            part = re.sub(r"\[(.+?)\]\((.+?)\)", r"\1", part)
+            out.append(part)
+    return "".join(out)
+
+
+def _card(path, thumbs):
+    nb = json.loads(path.read_text(encoding="utf-8"))
+    title, body = _summary(nb)
+    images = list(_images(nb))
+    page = f"notebooks/{path.stem}.html"
+    image_html = ""
+    if images:
+        index = nb.get("metadata", {}).get("gallery", {}).get("image", -1)
+        thumb = thumbs / f"{path.stem}.png"
+        _thumbnail(images[index], thumb)
+        image_html = f'<a href="{page}"><img src="_static/gallery/{thumb.name}" alt="" loading="lazy"></a>'
+    number = path.stem.split("_")[0]
+    return (
+        f'<div class="gallery-card">{image_html}'
+        f'<div class="gallery-text"><a class="gallery-title" href="{page}">{number} · {_markdown(title)}</a>'
+        f"<p>{_markdown(body)}</p>"
+        f'<p class="gallery-links"><a href="{LITE}{path.name}">Run in the browser</a> · '
+        f'<a href="{COLAB}{path.name}">Open in Colab</a></p></div></div>'
+    )
+
+
+def build_examples(app=None):
+    thumbs = DOCS / "_static" / "gallery"
+    thumbs.mkdir(parents=True, exist_ok=True)
+    notebooks = {p.stem.split("_")[0]: p for p in sorted((ROOT / "notebooks").glob("*.ipynb"))}
+    missing = sorted(set(notebooks) - {n for _, _, numbers in GROUPS for n in numbers})
+    groups = GROUPS + ([("More", "", missing)] if missing else [])
+    parts = [INTRO]
+    for title, description, numbers in groups:
+        paths = [notebooks[n] for n in numbers if n in notebooks]
+        cards = "\n".join(_card(p, thumbs) for p in paths)
+        toctree = "\n".join(f"notebooks/{p.stem}" for p in paths)
+        parts.append(
+            f"## {title}\n\n{description}\n\n"
+            f'```{{raw}} html\n<div class="gallery">\n{cards}\n</div>\n```\n\n'
+            f"```{{toctree}}\n:hidden:\n:caption: {title}\n\n{toctree}\n```\n"
+        )
+    (DOCS / "examples.md").write_text("\n".join(parts), encoding="utf-8")
+
+
+def _load_mathjax(app, pagename, templatename, context, doctree):
+    # the math in the cards is raw HTML, which Sphinx does not count as math
+    if pagename == "examples":
+        context["has_maths_elements"] = True
+
+
+def setup(app):
+    app.connect("builder-inited", build_examples)
+    app.connect("html-page-context", _load_mathjax, priority=400)
+    return {"parallel_read_safe": True}

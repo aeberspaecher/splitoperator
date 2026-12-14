@@ -1,0 +1,61 @@
+API reference
+=============
+
+All modules of so_schroedinger, grouped by topic. Each page starts with the
+module docstring, followed by summary tables and the full documentation of
+every public class and function. The main names are also available at the
+top level, e.g. ``so.Grid1d`` for ``so_schroedinger.grid.Grid1d``.
+
+Grids and propagation
+---------------------
+
+.. autosummary::
+   :toctree: generated
+
+   so_schroedinger.grid
+   so_schroedinger.timeprop
+   so_schroedinger.eigenstates
+   so_schroedinger.recorder
+   so_schroedinger.units
+
+Potentials and initial states
+-----------------------------
+
+.. autosummary::
+   :toctree: generated
+
+   so_schroedinger.potentials
+   so_schroedinger.shapes
+   so_schroedinger.wavepackets
+
+Analysis
+--------
+
+.. autosummary::
+   :toctree: generated
+
+   so_schroedinger.analyzers
+   so_schroedinger.phasespace
+   so_schroedinger.billiards
+
+Physics modules
+---------------
+
+.. autosummary::
+   :toctree: generated
+
+   so_schroedinger.twoparticles
+   so_schroedinger.laser
+   so_schroedinger.bec
+   so_schroedinger.multicomponent
+   so_schroedinger.jumps
+
+Plotting and interaction
+------------------------
+
+.. autosummary::
+   :toctree: generated
+
+   so_schroedinger.plotting
+   so_schroedinger.animation
+   so_schroedinger.playground

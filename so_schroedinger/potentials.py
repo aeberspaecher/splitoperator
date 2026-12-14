@@ -280,7 +280,7 @@ class BoxPotential(Potential1d):
 
 class SmoothedBoxPotential(Potential1d):
     r"""A smoothed box potential of given position, width and height.
-    The potential is V = H*exp(-(|x_0 - x|/b)^N).
+    The potential is $V = H \exp(-(|x_0 - x|/b)^N)$.
     """
 
     is_time_dependent = False

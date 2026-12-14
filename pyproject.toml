@@ -29,7 +29,7 @@ Notebooks = "https://aeberspaecher.github.io/splitoperator/lite/lab/index.html"
 [project.optional-dependencies]
 test = ["pytest", "nbformat", "nbclient", "ipykernel"]
 notebooks = ["jupyterlab", "ipykernel", "ipywidgets", "ipympl"]
-docs = ["mkdocs-material", "mkdocstrings[python]"]
+docs = ["sphinx>=7", "furo", "numpydoc", "myst-nb", "sphinx-copybutton"]
 
 [tool.setuptools]
 packages = ["so_schroedinger"]

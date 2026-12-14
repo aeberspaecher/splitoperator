@@ -250,7 +250,7 @@ class DipoleResponse(Analyzer):
 
     @property
     def population(self):
-        r"""Norm $\Vert\psi\Vert^2$; $1 - $ this is the ionization probability
+        r"""Norm $\Vert\psi\Vert^2$; one minus this is the ionization probability
         once the ionized part has reached the absorber."""
         return np.array(self._norm)
 

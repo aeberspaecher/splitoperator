@@ -180,13 +180,13 @@ class _Frames:
 
 
 def complex_to_rgb(psi, vmax=None):
-    """Color a complex array: hue shows the phase, brightness the modulus.
+    r"""Color a complex array: hue shows the phase, brightness the modulus.
 
     Parameters
     ----------
     psi : complex array
     vmax : float, optional
-        Modulus mapped to full brightness; defaults to max(|psi|).
+        Modulus mapped to full brightness; defaults to $\max|\psi|$.
     """
 
     amp = np.abs(psi)

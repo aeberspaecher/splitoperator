@@ -1,6 +1,6 @@
 name: pages
 
-# Builds the documentation (MkDocs, at the site root) and a JupyterLite site
+# Builds the documentation (Sphinx, at the site root) and a JupyterLite site
 # with the notebooks and the package under lite/, so the notebooks run fully
 # in the browser (Pyodide kernel), and deploys both to GitHub Pages.
 on:
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install build jupyterlite-core jupyterlite-pyodide-kernel jupyter-server jupyterlab_widgets ipympl ".[docs]"
-      - run: mkdocs build --strict --site-dir _site
+      - run: python -m sphinx -b html -W --keep-going docs _site
       - run: python -m build --wheel
       - run: jupyter lite build --contents notebooks --piplite-wheels dist/*.whl --output-dir _site/lite
       - uses: actions/upload-pages-artifact@v3

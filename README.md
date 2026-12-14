@@ -4,6 +4,7 @@
 [![JupyterLite](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://aeberspaecher.github.io/splitoperator/lite/lab/index.html)
 [![Docs](https://img.shields.io/badge/docs-API-blue)](https://aeberspaecher.github.io/splitoperator/)
 
+<!-- docs:start -->
 Split operator time propagation for the time-dependent Schrödinger equation,
 written in pure Python on top of NumPy's FFT.
 
@@ -424,6 +425,8 @@ animation is drawn instead. An interactive window (`plt.show()` in a script,
 in memory; such an animation can be drawn only once. See
 `examples/live_stadium.py`.
 
+<!-- docs:end -->
+
 ## Notebooks
 
 The `notebooks/` folder contains illustrated examples. They run in the
@@ -468,8 +471,8 @@ and the animation cells take a while.
 | `27_playground.ipynb` | An interactive sandbox: launch wavepackets with the mouse and draw walls | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/27_playground.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
-start `jupyter lab notebooks/`. The [notebook gallery](https://aeberspaecher.github.io/splitoperator/gallery/)
-shows all of them with a picture each.
+start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
+of the documentation shows all of them, grouped by topic.
 
 ## Contents
 
@@ -511,11 +514,13 @@ the oscillator ground state energy from imaginary time evolution.
 
 ## Documentation
 
-The API documentation is built with MkDocs from the docstrings:
+The documentation is built with Sphinx and the Furo theme, with the API
+pages generated from the docstrings and the notebooks rendered with their
+stored outputs:
 
 ```bash
 pip install -e ".[docs]"
-mkdocs serve
+sphinx-build -b html docs docs/_build/html
 ```
 
 On every push to `main`, the `pages` workflow publishes it on GitHub Pages
