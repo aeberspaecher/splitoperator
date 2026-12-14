@@ -28,7 +28,7 @@ Notebooks = "https://aeberspaecher.github.io/splitoperator/lite/lab/index.html"
 
 [project.optional-dependencies]
 test = ["pytest", "nbformat", "nbclient", "ipykernel"]
-notebooks = ["jupyterlab", "ipykernel", "ipywidgets"]
+notebooks = ["jupyterlab", "ipykernel", "ipywidgets", "ipympl"]
 docs = ["mkdocs-material", "mkdocstrings[python]"]
 
 [tool.setuptools]

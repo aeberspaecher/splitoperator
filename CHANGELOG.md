@@ -58,6 +58,12 @@
   `LaserField` work in 3d. `grid.to_device(xp)` / `grid.to_host()` switch
   the array module of the propagation, e.g. to CuPy for GPUs (not tested on
   a GPU here). Notebook with oscillator shells and the Poisson spot.
+- `so.Playground2d`: an interactive 2d sandbox; drag to launch a wavepacket,
+  shift-drag to draw walls. Notebook 27 shows it in Jupyter (with ipympl,
+  also in JupyterLite).
+- Notebook gallery in the documentation: a page of cards with a thumbnail,
+  summary and links to JupyterLite and Colab for every notebook, built by an
+  MkDocs hook.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

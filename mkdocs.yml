@@ -21,6 +21,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Notebook gallery: gallery.md
   - Notebooks in the browser: https://aeberspaecher.github.io/splitoperator/lite/lab/index.html
   - API:
       - Grids: api/grid.md
@@ -41,6 +42,7 @@ nav:
       - Quantum jumps: api/jumps.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
+      - Playground: api/playground.md
 
 plugins:
   - search
@@ -65,6 +67,12 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.snippets:
       check_paths: true
+
+hooks:
+  - docs/hooks/gallery.py
+
+extra_css:
+  - stylesheets/gallery.css
 
 extra_javascript:
   - javascripts/mathjax.js

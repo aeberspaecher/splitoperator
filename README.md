@@ -289,6 +289,21 @@ grid = so.Grid3d(((-8, 8),) * 3, 64, so.HarmOscPot3d(1.0), so.Gaussian3d((1, 0, 
 so.diagonalize(grid, 4)  # 1.5, 2.5, 2.5, 2.5
 ```
 
+## Playground
+
+`so.Playground2d` is a sandbox for trying things out: drag in the window to
+launch a wavepacket (the drag sets its momentum), shift-drag or drag with the
+right button to draw a wall, `space` pauses, `c` clears the walls and `r` the
+wave. Run it in a script or with `%matplotlib widget` in Jupyter:
+
+```python
+pg = so.Playground2d()
+pg.add_wall((0, -5), (0, -0.6))
+pg.add_wall((0, 0.6), (0, 5))
+pg.launch((-3, 0), (6, 0))
+pg.show()
+```
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -450,9 +465,11 @@ and the animation cells take a while.
 | `24_magnetic_fields_rotation.ipynb` | a charged particle in a magnetic field: cyclotron orbits, the Fock–Darwin spectrum turning into Landau levels, levels of a ring versus enclosed flux; vortex lattices in a rotating condensate compared with Feynman's rule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/24_magnetic_fields_rotation.ipynb) |
 | `25_quantum_jumps.ipynb` | quantum jump trajectories of a particle in a double well watched by a which-side detector, their average against the exact master equation, the quantum Zeno effect and its breakdown by measurement-induced heating; decoherence of a cat state by collisions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/25_quantum_jumps.ipynb) |
 | `26_three_dimensions.ipynb` | 3D grids: oscillator shells from diagonalization, the Poisson (Arago) spot in the shadow of a sphere, and the speed of single and double precision | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/26_three_dimensions.ipynb) |
+| `27_playground.ipynb` | An interactive sandbox: launch wavepackets with the mouse and draw walls | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/27_playground.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
-start `jupyter lab notebooks/`.
+start `jupyter lab notebooks/`. The [notebook gallery](https://aeberspaecher.github.io/splitoperator/gallery/)
+shows all of them with a picture each.
 
 ## Contents
 
@@ -478,6 +495,7 @@ start `jupyter lab notebooks/`.
   equation for measurement and decoherence
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
+- `so_schroedinger.playground`: an interactive 2d sandbox
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum
   distributions and eigenstates
 
