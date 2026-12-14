@@ -50,6 +50,10 @@
   `diagonalize` and imaginary time support both. Notebook with cyclotron
   orbits, Fock–Darwin and Landau levels, flux through a ring and vortex
   lattices.
+- `so.jumps`: Monte Carlo wavefunction trajectories (`trajectory`) with
+  `RegionMeasurement`, `Localization` and `PositionMonitor`, and an exact
+  1d Lindblad solver (`master_equation`). Notebook with the quantum Zeno
+  effect in a double well and the decoherence of a cat state.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

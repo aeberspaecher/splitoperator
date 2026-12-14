@@ -266,6 +266,18 @@ spin = mc.MatrixPotential.spin_half((None, None, so.FunctionPotential(lambda r: 
 
 `so.ground_state`, `so.diagonalize` and `Observables` work on these grids too.
 
+## Measurement and decoherence
+
+`so.jumps` follows single runs of a watched or disturbed system as quantum
+jump trajectories (Monte Carlo wavefunctions), and solves the Lindblad
+master equation on 1d grids for comparison:
+
+```python
+monitor = so.jumps.RegionMeasurement.left_right(grid, rate=0.1, width=0.5)  # which side?
+clicks = so.jumps.trajectory(grid, monitor, dt, n_steps, rng=1, callback=obs)
+rho = so.jumps.master_equation(grid, so.jumps.Localization(rate=0.3, width=0.5), rho0, dt, n_steps)
+```
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -425,6 +437,7 @@ and the animation cells take a while.
 | `22_bose_einstein_condensates.ipynb` | Gross–Pitaevskii ground states and the Thomas–Fermi limit, a dark soliton oscillating at ω/√2, bright soliton collisions in and out of phase, the 2D breathing mode at exactly 2ω, and the snake instability of a dark line into vortices | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/22_bose_einstein_condensates.ipynb) |
 | `23_internal_states.ipynb` | two-component wavefunctions: Landau–Zener transitions at an avoided crossing compared with the LZ formula, Stern–Gerlach splitting of a spin-1/2, and the geometric phase at a conical intersection, which puts a node where a plain Mexican hat has a maximum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/23_internal_states.ipynb) |
 | `24_magnetic_fields_rotation.ipynb` | a charged particle in a magnetic field: cyclotron orbits, the Fock–Darwin spectrum turning into Landau levels, levels of a ring versus enclosed flux; vortex lattices in a rotating condensate compared with Feynman's rule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/24_magnetic_fields_rotation.ipynb) |
+| `25_quantum_jumps.ipynb` | quantum jump trajectories of a particle in a double well watched by a which-side detector, their average against the exact master equation, the quantum Zeno effect and its breakdown by measurement-induced heating; decoherence of a cat state by collisions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/25_quantum_jumps.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
@@ -449,6 +462,8 @@ start `jupyter lab notebooks/`.
   the Gross–Pitaevskii equation
 - `so_schroedinger.multicomponent`: spinors and internal states with matrix
   potentials
+- `so_schroedinger.jumps`: quantum jump trajectories and the Lindblad master
+  equation for measurement and decoherence
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
 - `so_schroedinger.plotting`: one-line plots of wavefunctions, momentum

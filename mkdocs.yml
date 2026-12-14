@@ -38,6 +38,7 @@ nav:
       - Laser fields: api/laser.md
       - Condensates: api/bec.md
       - Internal states: api/multicomponent.md
+      - Quantum jumps: api/jumps.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
 
