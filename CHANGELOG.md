@@ -54,6 +54,10 @@
   `RegionMeasurement`, `Localization` and `PositionMonitor`, and an exact
   1d Lindblad solver (`master_equation`). Notebook with the quantum Zeno
   effect in a double well and the decoherence of a cat state.
+- `Grid3d`, `Gaussian3d` and `HarmOscPot3d`; `SoftCoulomb` and
+  `LaserField` work in 3d. `grid.to_device(xp)` / `grid.to_host()` switch
+  the array module of the propagation, e.g. to CuPy for GPUs (not tested on
+  a GPU here). Notebook with oscillator shells and the Poisson spot.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

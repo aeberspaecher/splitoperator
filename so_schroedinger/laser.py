@@ -144,15 +144,15 @@ class Pulse:
 
 class LaserField(Potential):
     r"""A laser pulse in the dipole approximation and length gauge,
-    $V(\mathbf{r}, t) = E(t)\, \hat{\mathbf{e}}\cdot\mathbf{r}$, in 1d or 2d.
+    $V(\mathbf{r}, t) = E(t)\, \hat{\mathbf{e}}\cdot\mathbf{r}$, in 1d, 2d or 3d.
 
     Parameters
     ----------
     field : Pulse or callable
         The field $E(t)$, a :class:`Pulse` or any function of time.
     polarization : tuple of float, optional
-        Polarization direction $\hat{\mathbf{e}}$ in 2d (normalized here);
-        ignored in 1d. Defaults to $x$.
+        Polarization direction $\hat{\mathbf{e}}$ in 2d or 3d (normalized
+        here); ignored in 1d. Defaults to $x$.
     """
 
     is_time_dependent = True
@@ -165,8 +165,9 @@ class LaserField(Potential):
     def V(self, r, t):
         E = float(self.field(t))
         if isinstance(r, tuple):
-            ex, ey = self.polarization
-            return E * (ex * r[0] + ey * r[1]) + 0.0j
+            e = np.zeros(len(r))
+            e[: min(len(r), len(self.polarization))] = self.polarization[: len(r)]
+            return E * sum(ei * ri for ei, ri in zip(e, r, strict=True)) + 0.0j
         return E * np.asarray(r) + 0.0j
 
 

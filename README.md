@@ -278,6 +278,17 @@ clicks = so.jumps.trajectory(grid, monitor, dt, n_steps, rng=1, callback=obs)
 rho = so.jumps.master_equation(grid, so.jumps.Localization(rate=0.3, width=0.5), rho0, dt, n_steps)
 ```
 
+## Three dimensions and GPUs
+
+`so.Grid3d` works like the 2d grid, with `r = (X, Y, Z)`, and
+`grid.to_device(cupy)` propagates on a GPU (any NumPy-like array module
+with `exp` and `fft` works; `grid.to_host()` brings the arrays back):
+
+```python
+grid = so.Grid3d(((-8, 8),) * 3, 64, so.HarmOscPot3d(1.0), so.Gaussian3d((1, 0, 0), 1.0), dtype=np.complex64)
+so.diagonalize(grid, 4)  # 1.5, 2.5, 2.5, 2.5
+```
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -438,13 +449,14 @@ and the animation cells take a while.
 | `23_internal_states.ipynb` | two-component wavefunctions: Landau–Zener transitions at an avoided crossing compared with the LZ formula, Stern–Gerlach splitting of a spin-1/2, and the geometric phase at a conical intersection, which puts a node where a plain Mexican hat has a maximum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/23_internal_states.ipynb) |
 | `24_magnetic_fields_rotation.ipynb` | a charged particle in a magnetic field: cyclotron orbits, the Fock–Darwin spectrum turning into Landau levels, levels of a ring versus enclosed flux; vortex lattices in a rotating condensate compared with Feynman's rule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/24_magnetic_fields_rotation.ipynb) |
 | `25_quantum_jumps.ipynb` | quantum jump trajectories of a particle in a double well watched by a which-side detector, their average against the exact master equation, the quantum Zeno effect and its breakdown by measurement-induced heating; decoherence of a cat state by collisions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/25_quantum_jumps.ipynb) |
+| `26_three_dimensions.ipynb` | 3D grids: oscillator shells from diagonalization, the Poisson (Arago) spot in the shadow of a sphere, and the speed of single and double precision | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/26_three_dimensions.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.
 
 ## Contents
 
-- `so_schroedinger.grid`: periodic 1d and 2d grids holding ψ and V
+- `so_schroedinger.grid`: periodic 1d, 2d and 3d grids holding ψ and V
 - `so_schroedinger.potentials`: barriers, wells, ramps, oscillators, random
   potentials with a prescribed correlation function, absorbing boundaries
 - `so_schroedinger.wavepackets`: Gaussian wavepackets (1d, 2d) and coherent states

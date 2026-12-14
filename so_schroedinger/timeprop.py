@@ -186,17 +186,18 @@ class SplitOperator(Propagator):
             # Gross-Pitaevskii: |psi| does not change in this step, so the
             # nonlinear phase is exact; in imaginary time the density is
             # taken normalized, as for the renormalized state
-            rho = np.abs(grid.psi) ** 2
+            xp = grid.xp
+            rho = xp.abs(grid.psi) ** 2
             if np.imag(dt) != 0.0:
-                rho /= np.sum(rho) * grid.dV
-            grid.psi *= np.exp(-1j * (grid.V + grid.g * rho) * dt).astype(grid.dtype, copy=False)
+                rho /= xp.sum(rho) * grid.dV
+            grid.psi *= xp.exp(-1j * (grid.V + grid.g * rho) * dt).astype(grid.dtype, copy=False)
             return
         V, factors = self._pot_cache
         if V is not grid.V:  # the grid creates a new array on each update
             factors = {}
             self._pot_cache = (grid.V, factors)
         if dt not in factors:
-            factors[dt] = np.exp(-1j * grid.V * dt).astype(grid.dtype, copy=False)
+            factors[dt] = grid.xp.exp(-1j * grid.V * dt).astype(grid.dtype, copy=False)
         grid.psi *= factors[dt]
 
     def _apply_kinetic_part(self, grid, dt):
@@ -215,8 +216,13 @@ class SplitOperator(Propagator):
             factors = {}
             self._kin_cache = (grid.k_squared, factors)
         if dt not in factors:
-            factors[dt] = np.exp(-1j * grid.k_squared * dt / 2.0).astype(grid.dtype)
+            factors[dt] = grid.xp.exp(-1j * grid.k_squared * dt / 2.0).astype(grid.dtype)
         axes = getattr(grid, "fft_axes", None)  # spatial axes of a multi-component psi
+        if grid.xp is not np:  # e.g. cupy: its own FFT
+            Psi = grid.xp.fft.fftn(grid.psi, axes=axes)
+            Psi *= factors[dt]
+            grid.psi = grid.xp.fft.ifftn(Psi, axes=axes)
+            return
         Psi = scipy.fft.fftn(grid.psi, axes=axes, workers=self.workers)
         Psi *= factors[dt]
         grid.psi = scipy.fft.ifftn(Psi, axes=axes, workers=self.workers, overwrite_x=True)
@@ -227,6 +233,8 @@ class SplitOperator(Propagator):
         $A = p_x^2/2 + w\,y\,p_x$ (exact in the $(k_x, y)$ representation) and
         $B = p_y^2/2 - w\,x\,p_y$ (exact in $(x, k_y)$)."""
 
+        if grid.xp is not np:
+            raise NotImplementedError("rotation and magnetic fields run with NumPy arrays only")
         w = grid.lz_coefficient
         key = (id(grid.X), w, dt)
         cache = getattr(self, "_lz_cache", {})
