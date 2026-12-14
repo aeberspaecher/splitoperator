@@ -32,6 +32,7 @@ nav:
       - Recorder: api/recorder.md
       - Units: api/units.md
       - Phase space: api/phasespace.md
+      - Two particles: api/twoparticles.md
       - Plotting: api/plotting.md
       - Animation: api/animation.md
 

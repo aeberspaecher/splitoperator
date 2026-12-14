@@ -163,6 +163,27 @@ rec.t, rec.frames  # times and wavefunctions
 `rec.restore(grid, i)` loads frame `i` into a grid to continue from there
 (only for `stride=1`).
 
+## Two particles
+
+Two particles on a line are one particle in the plane (x₁, x₂), so a square
+`Grid2d` propagates them exactly, interactions and correlations included.
+`so.twoparticles` provides the potential V(x₁) + V(x₂) + W(x₁ − x₂),
+product states, bosonic and fermionic symmetry, and the one-body density,
+pair correlation and entanglement entropy:
+
+```python
+from so_schroedinger import twoparticles as tp
+
+pot = tp.TwoParticlePotential(so.HarmOscPot(1.0), tp.contact(g=4.0, width=0.08))
+start = tp.ProductState(so.Gaussian1d(-1, 1, 0), so.Gaussian1d(1, 1, 0), exchange=+1)
+grid = so.Grid2d(((-6, 6), (-6, 6)), 128, pot, start)
+E0 = so.ground_state(grid, projector=tp.bosons)  # lowest symmetric state
+tp.one_body_density(grid), tp.entanglement_entropy(grid)
+```
+
+`projector=` works for any symmetry: imaginary time evolution then only
+finds states of that symmetry.
+
 ## Absorbing boundaries
 
 The grid is periodic, so a wave that leaves on one side comes back on the
@@ -294,6 +315,7 @@ and the animation cells take a while.
 | `15_bloch_oscillations.ipynb` | Bloch oscillations in a tilted lattice: band structure, oscillation amplitude W/F, the quasimomentum sweeping the Brillouin zone, the Wannier–Stark ladder, and Landau–Zener tunneling between bands | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/15_bloch_oscillations.ipynb) |
 | `16_quantum_bouncer.ipynb` | a ball bouncing on a floor under gravity: Airy energies, collapse and revival of the bounces, an Airy packet that accelerates without a force and does not spread, and one that hovers in gravity | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/16_quantum_bouncer.ipynb) |
 | `17_kapitza_pendulum.ipynb` | the inverted pendulum stabilized by a shaken pivot: falling versus balancing, oscillation frequencies against the effective potential and a classical pendulum, and the micromotion of the stabilized state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/17_kapitza_pendulum.ipynb) |
+| `18_two_particles.ipynb` | two particles as one wavefunction ψ(x₁, x₂): bosons with contact repulsion turn into fermions (checked against the relative coordinate and the Busch formula), pair correlations and entanglement, and Hong–Ou–Mandel bunching and antibunching at a 50/50 barrier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/18_two_particles.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.

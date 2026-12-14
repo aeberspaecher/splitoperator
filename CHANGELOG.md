@@ -11,6 +11,13 @@
   function, in any dimension.
 - `AiryPacket1d`: the non-spreading, self-accelerating Airy wavepacket.
 - `TransmissionSpectrum` analyzer: T(E) for all energies from one run.
+- `so.twoparticles`: two particles in 1d on a `Grid2d`, with
+  `TwoParticlePotential`, `contact()`, `ProductState`, `bosons`/`fermions`
+  projectors, one-body density, pair correlation, Schmidt coefficients and
+  entanglement entropy; notebook with fermionization of hard-core bosons and
+  Hong–Ou–Mandel bunching.
+- `ground_state()` and `lowest_eigenstates()` take a `projector` to find
+  states of a given symmetry.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

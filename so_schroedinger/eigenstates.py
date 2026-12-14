@@ -18,7 +18,7 @@ __all__ = ["ground_state", "lowest_eigenstates"]
 log = logging.getLogger(__name__)
 
 
-def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, check_every=20, rng=None):
+def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, check_every=20, rng=None, projector=None):
     r"""Find the lowest eigenstates by imaginary time evolution.
 
     Each state starts from random noise, which overlaps with every
@@ -52,6 +52,12 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
         Steps between projections and convergence checks.
     rng : numpy.random.Generator or int, optional
         Random generator or seed for the start states.
+    projector : callable, optional
+        ``projector(psi)`` returns the part of ``psi`` in a symmetry sector,
+        e.g. :func:`so_schroedinger.twoparticles.symmetrize` for bosons or
+        fermions, or ``lambda psi: (psi - psi[::-1]) / 2`` for odd states on
+        a grid symmetric about 0. It is applied to each start state and at
+        every check, so only states of that symmetry are found.
 
     Returns
     -------
@@ -74,12 +80,12 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
 
     for n in range(int(n_states)):
         grid.psi = rng.standard_normal(shape) + 1j * rng.standard_normal(shape)
-        _project_out(grid, states)
+        _project_out(grid, states, projector)
         E_last, steps = np.inf, 0
         while True:
             prop.propagate(grid, tau, check_every)
             steps += check_every
-            _project_out(grid, states)
+            _project_out(grid, states, projector)
             E = grid.energy()
             if abs(E - E_last) < tol * max(1.0, abs(E)):
                 break
@@ -96,7 +102,7 @@ def lowest_eigenstates(grid, n_states, dt=0.01, tol=1e-10, max_steps=100_000, ch
     return np.array(energies), states
 
 
-def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None):
+def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None, projector=None):
     r"""Relax ``grid.psi`` to the ground state by imaginary time evolution.
 
     See :func:`lowest_eigenstates` for the parameters.
@@ -107,15 +113,16 @@ def ground_state(grid, dt=0.01, tol=1e-10, max_steps=100_000, rng=None):
         Ground state energy; ``grid.psi`` holds the ground state.
     """
 
-    energies, _ = lowest_eigenstates(grid, 1, dt=dt, tol=tol, max_steps=max_steps, rng=rng)
+    energies, _ = lowest_eigenstates(grid, 1, dt=dt, tol=tol, max_steps=max_steps, rng=rng, projector=projector)
     return energies[0]
 
 
-def _project_out(grid, states):
-    """Remove the components along ``states`` from ``grid.psi`` and
-    renormalize (Gram-Schmidt, done twice for numerical stability)."""
+def _project_out(grid, states, projector=None):
+    """Remove the components along ``states`` from ``grid.psi`` (and those
+    outside the symmetry sector of ``projector``) and renormalize
+    (Gram-Schmidt, done twice for numerical stability)."""
 
-    psi = grid.psi
+    psi = grid.psi if projector is None else projector(grid.psi)
     for _ in range(2):
         for phi in states:
             psi = psi - np.sum(np.conj(phi) * psi) * grid.dV * phi
