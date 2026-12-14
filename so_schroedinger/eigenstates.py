@@ -185,7 +185,9 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
     energies : array
         $E_0 \le E_1 \le \dots$
     states : array, if ``return_states``
-        ``states[n]`` is the normalized, real eigenstate $n$ on the grid.
+        ``states[n]`` is the normalized eigenstate $n$ on the grid (real,
+        unless the Hamiltonian is complex, as with a rotation, a magnetic
+        field or a complex matrix potential).
     """
 
     import scipy.fft
@@ -207,16 +209,23 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
         def apply_v(v):
             return grid.apply_potential(v).real if real else grid.apply_potential(v)
     else:
-        V = np.real(grid._potential.V(grid._r, grid.t))
+        V = np.real(np.asarray(grid.V) - grid._absorber0)
         dtype = float
 
         def apply_v(v):
             return V * v
 
+    lz = getattr(grid, "lz_coefficient", 0.0)
+    if lz:
+        dtype = complex  # -w L_z is imaginary in position space
+
     def apply_h(v):
         v = v.reshape(shape)
         kinetic = scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, axes=axes, workers=-1), axes=axes, workers=-1)
-        return ((kinetic.real if dtype is float else kinetic) + apply_v(v)).ravel()
+        hv = (kinetic.real if dtype is float else kinetic) + apply_v(v)
+        if lz:
+            hv = hv - lz * grid.apply_lz(v)
+        return hv.ravel()
 
     op = LinearOperator((size, size), matvec=apply_h, dtype=dtype)
     # Lanczos can miss copies of degenerate eigenvalues at the upper end of

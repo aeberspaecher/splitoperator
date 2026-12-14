@@ -44,6 +44,12 @@
   and adiabatic populations; works with `SplitOperator`, `ground_state` and
   `diagonalize`. Notebook with Landau–Zener transitions, Stern–Gerlach
   splitting and the geometric phase at a conical intersection.
+- `Grid2d(..., magnetic_field=B, rotation=Omega)`: a uniform magnetic field
+  (symmetric gauge) or a rotating frame, with an alternating x/y splitting
+  of the $L_z$ term; `grid.expectation_lz()` and `grid.apply_lz()`;
+  `diagonalize` and imaginary time support both. Notebook with cyclotron
+  orbits, Fock–Darwin and Landau levels, flux through a ring and vortex
+  lattices.
 - New notebooks: transmission spectra from a single run with resonant
   tunneling; Bloch oscillations, Wannier–Stark ladder and Landau–Zener
   tunneling; the quantum bouncer and Airy packets; the quantum Kapitza

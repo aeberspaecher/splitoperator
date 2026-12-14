@@ -115,6 +115,16 @@ s, p = boundary.birkhoff(*trace_rays(mushroom, (0.0, 1.0), 0.1, n_bounces=500))
 s, p, H = boundary.husimi(grid, states[n], k=np.sqrt(2 * energies[n]))  # boundary Husimi function
 ```
 
+A uniform magnetic field or a rotating frame adds an $L_z$ term, which is
+split into two exactly solvable parts:
+
+```python
+dot = so.Grid2d(((-10, 10), (-10, 10)), 96, so.HarmOscPot2d(1.0), psi0, magnetic_field=2.0)
+so.diagonalize(dot, 8)  # Fock-Darwin levels
+stirred = so.Grid2d(((-10, 10), (-10, 10)), 128, so.HarmOscPot2d(1.0), psi0, g=1000.0, rotation=0.8)
+so.ground_state(stirred, start=...)  # a vortex lattice
+```
+
 2d potentials: `ShapePotential2d`, `HarmOscPot2d`, `GaussBump2d`, `StadiumPotential2d`,
 `RandomPotential2d` (Gaussian random field with a given correlation
 function) and `BoundaryAbsorber2d`.
@@ -414,6 +424,7 @@ and the animation cells take a while.
 | `21_atom_in_laser_pulse.ipynb` | a soft-core Coulomb atom in an 800 nm laser pulse: Rabi oscillations, ionization versus intensity, high harmonic spectra with plateau and cutoff at Iₚ + 3.17 Uₚ, and a Gabor transform compared with the classical three step model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/21_atom_in_laser_pulse.ipynb) |
 | `22_bose_einstein_condensates.ipynb` | Gross–Pitaevskii ground states and the Thomas–Fermi limit, a dark soliton oscillating at ω/√2, bright soliton collisions in and out of phase, the 2D breathing mode at exactly 2ω, and the snake instability of a dark line into vortices | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/22_bose_einstein_condensates.ipynb) |
 | `23_internal_states.ipynb` | two-component wavefunctions: Landau–Zener transitions at an avoided crossing compared with the LZ formula, Stern–Gerlach splitting of a spin-1/2, and the geometric phase at a conical intersection, which puts a node where a plain Mexican hat has a maximum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/23_internal_states.ipynb) |
+| `24_magnetic_fields_rotation.ipynb` | a charged particle in a magnetic field: cyclotron orbits, the Fock–Darwin spectrum turning into Landau levels, levels of a ring versus enclosed flux; vortex lattices in a rotating condensate compared with Feynman's rule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/24_magnetic_fields_rotation.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`.

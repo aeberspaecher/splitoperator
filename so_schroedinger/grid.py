@@ -47,6 +47,8 @@ class Grid:
         self.t = 0.0
         self.update_pot = potential.is_time_dependent
         self.g = float(g)
+        self.lz_coefficient = 0.0  # H contains -lz_coefficient * L_z (2d rotation or magnetic field)
+        self._extra_potential = 0.0  # e.g. the diamagnetic term of a magnetic field
 
     @property
     def psi(self):
@@ -96,8 +98,12 @@ class Grid:
     def energy(self):
         r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$, plus
         the interaction energy for $g \ne 0$ (the Gross-Pitaevskii energy
-        functional)."""
-        return self.expectation_kinetic() + self.expectation_potential() + self.expectation_interaction()
+        functional), and $-(\Omega + B/2)\langle L_z\rangle$ on a rotating 2d grid
+        or in a magnetic field (the energy in the rotating frame)."""
+        energy = self.expectation_kinetic() + self.expectation_potential() + self.expectation_interaction()
+        if self.lz_coefficient:
+            energy -= self.lz_coefficient * self.expectation_lz()
+        return energy
 
     def chemical_potential(self):
         r"""Chemical potential $\mu = \langle T\rangle + \langle V\rangle +
@@ -108,7 +114,8 @@ class Grid:
     def update_potential(self, t):
         """Update potential for time $t$."""
 
-        self._pot = (np.asarray(self._potential.V(self._r, t), dtype=complex) + self._absorber0).astype(self.dtype)
+        V = np.asarray(self._potential.V(self._r, t), dtype=complex) + self._extra_potential
+        self._pot = (V + self._absorber0).astype(self.dtype)
         self._pot_t = t
 
     def renormalize_psi(self):
@@ -295,7 +302,18 @@ class Grid2d(Grid):
     with ``r = (X, Y)``, a tuple of coordinate arrays.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+    def __init__(
+        self,
+        size,
+        grid_samples,
+        potential,
+        psi0,
+        absorber=None,
+        dtype=np.complex128,
+        g=0.0,
+        rotation=0.0,
+        magnetic_field=0.0,
+    ):
         r"""Create a 2d grid.
 
         Parameters
@@ -319,9 +337,25 @@ class Grid2d(Grid):
             (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
             to 1 (so $g$ includes the number of atoms); 0 for the linear
             Schroedinger equation.
+        rotation : float, optional
+            Angular velocity $\Omega$ of a frame rotating about the origin:
+            adds $-\Omega L_z$ to the Hamiltonian, e.g. for a stirred
+            condensate.
+        magnetic_field : float, optional
+            Uniform magnetic field $B$ along $z$ for a particle of charge 1,
+            in the symmetric gauge $\mathbf{A} = \frac{B}{2}(-y, x)$ about the
+            origin: $H = \frac12(\mathbf{p} - \mathbf{A})^2 + V = T + V +
+            \frac{B^2}{8}r^2 - \frac{B}{2}L_z$. The diamagnetic term
+            $B^2 r^2/8$ is included in ``grid.V``. For an electron
+            (charge $-1$), use $-B$. Rotation and field use an alternating
+            splitting of the kinetic step, with exact steps for
+            $p_x^2/2 + w\,y\,p_x$ and $p_y^2/2 - w\,x\,p_y$, where
+            $w = \Omega + B/2$; the wave should vanish at the grid edges.
         """
 
         super().__init__(2, potential, psi0, absorber, dtype, g)
+        self.rotation, self.magnetic_field = float(rotation), float(magnetic_field)
+        self.lz_coefficient = self.rotation + self.magnetic_field / 2
         if np.ndim(grid_samples) == 0:
             grid_samples = (grid_samples, grid_samples)
         self.grid_samples = (int(grid_samples[0]), int(grid_samples[1]))
@@ -337,6 +371,8 @@ class Grid2d(Grid):
         self.ky_vals = 2 * np.pi * np.fft.fftfreq(self.grid_samples[1], self.dy)
         self.k_squared = self.kx_vals[:, None] ** 2 + self.ky_vals[None, :] ** 2
         self._r = (self.X, self.Y)
+        if self.magnetic_field:
+            self._extra_potential = self.magnetic_field**2 / 8 * (self.X**2 + self.Y**2)
         self._initialize()
 
     @property
@@ -354,6 +390,17 @@ class Grid2d(Grid):
         rho = self.density / np.sum(self.density)
         x_mean, y_mean = np.sum(self.X * rho), np.sum(self.Y * rho)
         return np.sqrt(np.sum((self.X - x_mean) ** 2 * rho)), np.sqrt(np.sum((self.Y - y_mean) ** 2 * rho))
+
+    def apply_lz(self, psi=None):
+        r"""$L_z\psi = -i(x\partial_y - y\partial_x)\psi$ with spectral derivatives."""
+        psi = self._psi if psi is None else psi
+        d_x = np.fft.ifft(1j * self.kx_vals[:, None] * np.fft.fft(psi, axis=-2), axis=-2)
+        d_y = np.fft.ifft(1j * self.ky_vals[None, :] * np.fft.fft(psi, axis=-1), axis=-1)
+        return -1j * (self.X * d_y - self.Y * d_x)
+
+    def expectation_lz(self):
+        r"""Canonical angular momentum $\langle L_z\rangle$ about the origin."""
+        return np.real(np.sum(np.conj(self._psi) * self.apply_lz())) / np.sum(np.abs(self._psi) ** 2)
 
     def expectation_p(self):
         r"""Momentum expectation value $(\langle p_x\rangle, \langle p_y\rangle)$."""

@@ -207,6 +207,9 @@ class SplitOperator(Propagator):
         -> inverse Fourier transform.
         """
 
+        if getattr(grid, "lz_coefficient", 0.0):
+            self._apply_kinetic_lz(grid, dt)
+            return
         k_squared, factors = self._kin_cache
         if k_squared is not grid.k_squared:
             factors = {}
@@ -217,6 +220,30 @@ class SplitOperator(Propagator):
         Psi = scipy.fft.fftn(grid.psi, axes=axes, workers=self.workers)
         Psi *= factors[dt]
         grid.psi = scipy.fft.ifftn(Psi, axes=axes, workers=self.workers, overwrite_x=True)
+
+    def _apply_kinetic_lz(self, grid, dt):
+        r"""Kinetic step with the rotation term $-wL_z = w\,y\,p_x - w\,x\,p_y$:
+        $e^{-iA\Delta t/2}e^{-iB\Delta t}e^{-iA\Delta t/2}$ with
+        $A = p_x^2/2 + w\,y\,p_x$ (exact in the $(k_x, y)$ representation) and
+        $B = p_y^2/2 - w\,x\,p_y$ (exact in $(x, k_y)$)."""
+
+        w = grid.lz_coefficient
+        key = (id(grid.X), w, dt)
+        cache = getattr(self, "_lz_cache", {})
+        if key not in cache:
+            kx, ky = grid.kx_vals[:, None], grid.ky_vals[None, :]
+            cache = {
+                key: (
+                    np.exp(-1j * (kx**2 / 2 + w * grid.Y * kx) * dt / 2).astype(grid.dtype),
+                    np.exp(-1j * (ky**2 / 2 - w * grid.X * ky) * dt).astype(grid.dtype),
+                )
+            }
+            self._lz_cache = cache
+        half_x, full_y = cache[key]
+        fft, ifft, workers = scipy.fft.fft, scipy.fft.ifft, self.workers
+        psi = ifft(half_x * fft(grid.psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
+        psi = ifft(full_y * fft(psi, axis=-1, workers=workers), axis=-1, workers=workers, overwrite_x=True)
+        grid.psi = ifft(half_x * fft(psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
 
 
 def _triple_jump(order):
