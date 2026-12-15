@@ -60,9 +60,9 @@ def test_collinear_geometry():
     r_ab, r_bc = reaction.bond_lengths(X, Y)
     assert r_ab == pytest.approx([1.4, 2.0])
     # the two valleys are mirror images about the Y axis
-    Xp, Yp = reaction.to_grid(7.0, 1.4, "product")
-    Xr, Yr = reaction.to_grid(7.0, 1.4, "reactant")
-    assert (Xp, Yp) == pytest.approx((-Xr, Yr))
+    xp, yp = reaction.to_grid(7.0, 1.4, "product")
+    xr, yr = reaction.to_grid(7.0, 1.4, "reactant")
+    assert (xp, yp) == pytest.approx((-xr, yr))
     leps = sc.LEPSPotential(reaction, 4.7466 * units.eV, 1.942 / units.angstrom, 0.7416 * units.angstrom, 0.14)
     r = np.linspace(1.2, 2.5, 500)
     assert leps.of_bonds(r, r).min() / units.eV == pytest.approx(0.40, abs=0.01)  # barrier height

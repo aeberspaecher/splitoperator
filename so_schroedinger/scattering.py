@@ -142,8 +142,8 @@ class CrossCorrelation(Analyzer):
         weight = np.abs(a_in * b_out)
         ok = (weight > 1e-8 * np.nanmax(weight)) & np.isfinite(k_in) & np.isfinite(k_out)
         denominator = np.where(ok, 2 * np.pi * np.conj(b_out) * a_in, 1.0)
-        S = np.sqrt(np.abs(k_in * k_out)) * self.transform(E)[:, index] / denominator
-        return np.where(ok, S, np.nan)
+        s = np.sqrt(np.abs(k_in * k_out)) * self.transform(E)[:, index] / denominator
+        return np.where(ok, s, np.nan)
 
 
 def _channel_momentum(E, threshold, sign):
@@ -225,8 +225,8 @@ class CollinearReaction:
         else:
             r_ab, r_bc = r, R - self.m_a / (self.m_a + self.m_b) * r
         mu_trans, mu_vib = self.mu["reactant"]
-        R_react = r_ab + self.m_c / (self.m_b + self.m_c) * r_bc
-        return self._from_reactant_scaled(np.sqrt(mu_trans) * R_react, np.sqrt(mu_vib) * r_bc)
+        r_jacobi = r_ab + self.m_c / (self.m_b + self.m_c) * r_bc
+        return self._from_reactant_scaled(np.sqrt(mu_trans) * r_jacobi, np.sqrt(mu_vib) * r_bc)
 
     def vibrational_states(self, diatomic, n_states, channel="reactant", r_range=(0.4, 6.0), n_points=300):
         r"""Vibrational levels and a function for the states of the
