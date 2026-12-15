@@ -64,10 +64,20 @@ class SplitOperator(Propagator):
     $\Delta t \lesssim 2\pi/k_\mathrm{max}^2$, where $k_\mathrm{max}^2$ is the
     largest $k^2$ on the grid (``grid.k_squared.max()``); larger steps let
     high momenta grow and the energy blow up.
+
+    With ``damping=gamma > 0``, every step uses the complex step
+    $(1 - i\gamma)\Delta t$ for a real $\Delta t$, and the wavefunction is
+    put back to its norm after each run of steps. This is the dissipative
+    Gross-Pitaevskii equation $i\partial_t\psi = (1 - i\gamma)(H - \mu)\psi$
+    with $\mu(t)$ chosen to keep the norm fixed (Choi, Morgan and Bigelow,
+    Phys. Rev. A 57, 4057 (1998); Tsubota, Kasamatsu and Ueda, Phys. Rev. A
+    65, 023603 (2002)): real-time dynamics that slowly relaxes towards a
+    stationary state, a model of the thermal cloud that damps a stirred
+    condensate. ``grid.t`` advances by the real $\Delta t$.
     """
 
-    def __init__(self, renormalize_every=0, workers=-1, order=2):
-        """Create a split operator propagator.
+    def __init__(self, renormalize_every=0, workers=-1, order=2, damping=0.0):
+        r"""Create a split operator propagator.
 
         Parameters
         ----------
@@ -80,10 +90,19 @@ class SplitOperator(Propagator):
             Number of threads for the FFTs, passed on to ``scipy.fft``; -1
             uses all CPU cores. Other FFT libraries can be plugged in with
             ``scipy.fft.set_backend()``, e.g. ``pyfftw.interfaces.scipy_fft``.
+        damping : float, optional
+            Dimensionless damping $\gamma \ge 0$ of the dissipative
+            Gross-Pitaevskii equation (see the class description); typical
+            values are 0.01 to 0.1. Needs ``order=2`` and a real time step.
         """
 
         if order not in (2, 4, 6):
             raise ValueError("order must be 2, 4 or 6")
+        if damping < 0.0:
+            raise ValueError("damping must not be negative")
+        if damping and order != 2:
+            raise ValueError("damping needs order=2")
+        self.damping = float(damping)
         self.order = order
         self._coeffs = _triple_jump(order)
         self._stepcount = 0
@@ -135,6 +154,8 @@ class SplitOperator(Propagator):
                 n = min(n, every - done % every)
             if self._renormalize_every:
                 n = min(n, self._renormalize_every - self._stepcount % self._renormalize_every)
+            if self.damping:
+                n = min(n, 64)  # restore the norm before it decays too far
             self._steps(grid, dt, n)
             done += n
             if callbacks and done % every == 0:
@@ -146,6 +167,11 @@ class SplitOperator(Propagator):
 
         if self.order > 2 and np.imag(dt) != 0.0:
             raise ValueError(f"order={self.order} needs a real time step")
+        if self.damping and np.imag(dt) != 0.0:
+            raise ValueError("damping needs a real time step")
+        t_step = np.abs(dt)  # the abs() call is needed for imaginary time evolution
+        if self.damping:
+            dt = np.real(dt) * (1.0 - 1j * self.damping)
         norm_before = grid.psi_norm
         if grid.update_pot and grid._pot_t != grid.t:
             grid.update_potential(grid.t)
@@ -156,8 +182,10 @@ class SplitOperator(Propagator):
         self._apply_potential_part(grid, coeffs[0] * dt / 2.0)
         for i in range(n * m):
             c = coeffs[i % m]
+            if getattr(grid, "time_dependent_lz", False):
+                grid.set_lz_time(grid.t + c * t_step / 2)  # midpoint value keeps the splitting second order
             self._apply_kinetic_part(grid, c * dt)
-            grid.t = grid.t + c * np.abs(dt)  # the abs() call is needed for imaginary time evolution
+            grid.t = grid.t + c * t_step
             if grid.update_pot:
                 grid.update_potential(grid.t)
             c_next = coeffs[(i + 1) % m] if i < n * m - 1 else 0.0
@@ -168,7 +196,9 @@ class SplitOperator(Propagator):
         # once the evolution has converged to the ground state, one step
         # multiplies psi by exp(-E_0 tau), cmp. Koeberle, Dissertation (2011),
         # p. 36
-        if np.imag(dt) < 0.0:
+        if self.damping:
+            grid._psi *= norm_before / grid.psi_norm
+        elif np.imag(dt) < 0.0:
             self.ground_state_energy = np.log(grid.psi_norm / norm_before) / (n * np.imag(dt))
             log.debug("Current ground state energy estimate E_0 = %s", self.ground_state_energy)
 
