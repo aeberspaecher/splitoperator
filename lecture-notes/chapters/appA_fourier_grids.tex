@@ -1,1 +1,83 @@
-\chapter{appA_fourier_grids}\label{ch:fourier_grids}
+\chapter{Fourier transforms and grids}\label{ch:fourier_grids}
+
+This appendix collects the conventions for Fourier transforms used in
+the notes and the relations between a continuous wavefunction and its
+samples on a grid that underlie \cref{ch:numerics}.
+
+\section{Continuous transforms}
+
+The momentum representation of a wavefunction is
+\begin{equation}
+  \tilde\psi(p) = \frac{1}{\sqrt{2\pi}}\int\psi(x)\,\ee^{-\ii px}\,\dd x ,
+  \qquad
+  \psi(x) = \frac{1}{\sqrt{2\pi}}\int\tilde\psi(p)\,\ee^{\ii px}\,\dd p ,
+  \label{eq:ft_momentum}
+\end{equation}
+a unitary transform, so that $\int\abs{\tilde\psi}^2\dd p = \int\abs\psi^2\dd
+x$ (Parseval). A derivative becomes a multiplication, $\partial_x \to
+\ii p$, which is the reason why the kinetic energy is diagonal in
+momentum. Shifts and phases are exchanged: $\psi(x - a) \to
+\ee^{-\ii pa}\tilde\psi(p)$, and $\ee^{\ii qx}\psi(x) \to \tilde\psi(p - q)$. A
+Gaussian transforms into a Gaussian,
+\begin{equation}
+  \ee^{-x^2/(2\sigma^2)} \;\to\; \sigma\,\ee^{-\sigma^2p^2/2} ,
+\end{equation}
+and the product of the widths is fixed, the uncertainty relation.
+
+Time signals, such as autocorrelation functions, are transformed with the
+opposite sign, $\tilde f(E) = \int f(t)\,\ee^{+\ii Et}\,\dd t$, so that
+$\ee^{-\ii E_nt}$ produces a peak at $E = E_n$ (\cref{ch:spectra}).
+
+\section{Sampling and the discrete transform}
+
+A function sampled at $x_j = x_\mathrm{min} + j\dx$, $j = 0, \dots, N - 1$,
+is represented exactly by its samples if it is \emph{band-limited},
+$\tilde\psi(p) = 0$ for $\abs p \ge \pi/\dx$ (the sampling theorem), and
+periodic with period $L = N\dx$. The discrete Fourier transform
+\eqref{eq:dft} then gives the samples of $\tilde\psi$ at $p_m = 2\pi m/L$,
+up to the factor $\dx/\sqrt{2\pi}$ and a phase $\ee^{-\ii p_mx_\mathrm{min}}$
+from the origin of the grid. The FFT orders the momenta as $0, \Delta p,
+\dots, (N/2 - 1)\Delta p, -N\Delta p/2, \dots, -\Delta p$; the function
+\ttt{numpy.fft.fftfreq} returns them in this order.
+
+If the function is not band-limited, the components beyond $\pi/\dx$
+are folded back into the band (aliasing): $\ee^{\ii(p + 2\pi/\dx)x_j} =
+\ee^{\ii px_j}$ on the grid. If it is not periodic, its copies overlap
+(wrap-around). The phase-space picture makes both conditions one: the
+state must fit into the rectangle $L\times2\pi/\dx$, with margins for
+the tails, during the whole calculation.
+
+\section{Choosing a grid}
+
+A practical recipe for a one-dimensional problem:
+\begin{enumerate}
+  \item Estimate the largest momentum that the state will reach, $p_\mathrm{max}$,
+    from energy conservation or classical trajectories, and add a margin of
+    a few momentum widths. Choose $\dx \le \pi/p_\mathrm{max}$; in practice
+    $\dx \approx 0.5$--$0.7\,\pi/p_\mathrm{max}$.
+  \item Estimate the region the state will explore, and add a margin of a
+    few widths, or absorbing layers of the length of the longest wavelength
+    that must be absorbed (\cref{sec:absorbers}).
+  \item Round $N = L/\dx$ up to a power of two, or to a product of small
+    primes, for which the FFT is fastest.
+  \item Choose $\dt$ such that $\dt\,\Delta E \ll 1$ for the energy spread of the
+    state, and check convergence by halving $\dt$ and $\dx$.
+\end{enumerate}
+In two dimensions the same holds in each direction. Absorbing layers, the
+energy (which should stay constant in a time-independent potential) and
+the norm in the absorbers are useful diagnostics. The function
+\ttt{Grid.suggest\_time\_step} gives a step from the spectral range of the
+grid.
+
+\section{Windows}
+
+The finite length $T$ of a time signal convolves its spectrum with the
+transform of the window. Common windows on $[-T, T]$ are
+\begin{equation}
+  w(t) = 1 \quad\text{(rectangle)} ,\qquad
+  w(t) = \cos^2\frac{\pi t}{2T} \quad\text{(Hann)} ,
+\end{equation}
+whose transforms have main lobes of half-widths $\pi/T$ and $2\pi/T$ and
+sidelobes that fall as $1/E$ and $1/E^3$. The Hann window is a good
+default; the rectangle resolves the closest lines when the sidelobes do not
+matter.

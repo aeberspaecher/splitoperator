@@ -28,6 +28,7 @@ tex/notebooks.tex: scripts/make_notebook_names.py $(wildcard ../notebooks/*.ipyn
 	$(PY) scripts/make_notebook_names.py
 
 qm-in-motion.pdf: book.tex tex/*.tex tex/*.sty frontmatter/*.tex chapters/*.tex bib/*.bib $(FIG_STAMP) tex/notebooks.tex
+	mkdir -p build/chapters build/frontmatter
 	TEXINPUTS=./tex//: $(LATEXMK) -outdir=build book.tex
 	cp build/book.pdf qm-in-motion.pdf
 
