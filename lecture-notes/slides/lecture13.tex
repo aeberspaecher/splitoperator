@@ -1,0 +1,105 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{13}{Two particles}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Two particles on a line = one particle in a plane
+    \item Bosons, fermions and fermionization
+    \item Hong--Ou--Mandel interference
+    \item Schmidt decomposition and entanglement entropy
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 13. Lab: notebook \nb{18}.}
+\end{frame}
+
+\begin{frame}{Two particles on a line}
+  \[
+    \Ham = -\frac12\partial_{x_1}^2 - \frac12\partial_{x_2}^2
+    + V(x_1) + V(x_2) + W(x_1 - x_2)
+  \]
+  \begin{itemize}
+    \item a single particle in the $(x_1, x_2)$ plane: the 2D split operator applies unchanged
+    \item $W = 0$: product states stay products
+    \item contact interaction $g\,\delta(x_1 - x_2)$ is a potential on the diagonal;
+      on the grid, $g/\dx$ on the diagonal points
+    \item cost grows as $N^d$ per particle: the exponential wall
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Identical particles}
+  \[
+    \psi(x_2, x_1) = \pm\psi(x_1, x_2),\qquad
+    \psi_\pm = \tfrac1{\sqrt2}\left[a(x_1)b(x_2) \pm b(x_1)a(x_2)\right]
+  \]
+  \begin{itemize}
+    \item bosons bunch, fermions avoid the diagonal (Pauli)
+    \item symmetry is conserved by $\Ham$: impose it once in the initial state
+      (or project during imaginary-time propagation)
+    \item hard-core bosons in 1D: $\psi_\mathrm B = \abs{\psi_\mathrm F}$
+      \parencite{Girardeau1960} --- same density, energies
+    \item two atoms in a trap: exact solution \parencite{Busch1998};
+      Tonks gas observed \parencite{Kinoshita2004,Paredes2004}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Fermionization}
+  \centering
+  \includegraphics[width=\linewidth]{ch13_two_particles}
+  \medskip
+  {\small Joint density $\abs{\psi(x_1, x_2)}^2$ of the trap ground state:
+    (a) free bosons, (b) bosons with $g = 20$, (c) free fermions.
+    Repulsion empties the diagonal.}
+\end{frame}
+
+\begin{frame}{Hong--Ou--Mandel interference}
+  \parencite{HongOuMandel1987}
+  \begin{itemize}
+    \item two identical particles hit a 50:50 beam splitter from opposite sides
+    \item both transmitted and both reflected lead to the same final state
+    \item reflection phase $\pi/2$ each: the amplitudes cancel for bosons
+    \item bosons always leave together; fermions never do
+    \item dip width set by the overlap of the packets (delay vs coherence time)
+    \item atoms: tweezers \parencite{Kaufman2014}, free space \parencite{Lopes2015}
+  \end{itemize}
+  In the $(x_1, x_2)$ plane: a cross-shaped barrier; two of four quadrants stay empty.
+\end{frame}
+
+\begin{frame}{Correlations and entanglement}
+  Schmidt decomposition = SVD of the matrix $\psi(x_{1i}, x_{2j})$:
+  \[
+    \psi(x_1, x_2) = \sum_k\sqrt{\lambda_k}\,u_k(x_1)v_k(x_2),\qquad
+    S = -\sum_k\lambda_k\ln\lambda_k,\qquad K = \frac1{\sum_k\lambda_k^2}
+  \]
+  \begin{itemize}
+    \item $\lambda_k$: eigenvalues of the reduced density matrix \parencite{Law2000}
+    \item interactions create entanglement: collisions, trap ground states
+    \item fermions: $S \ge \ln 2$ from antisymmetry alone --- not a resource
+      \parencite{Ghirardi2002}
+    \item 1D two-electron models for double ionization \parencite{Lein2000}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{18}: two particles in a trap and a double well;
+        boson and fermion symmetry; fermionization; pair correlations and
+        entanglement; Hong--Ou--Mandel bunching and antibunching
+    \end{itemize}
+    Try: delay one packet. How does the coincidence probability depend on the delay?
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Busch1998}
+    \item \fullcite{HongOuMandel1987}
+    \item \fullcite{Horodecki2009}
+    \item \fullcite{Cazalilla2011}
+  \end{itemize}
+\end{frame}
+\end{document}

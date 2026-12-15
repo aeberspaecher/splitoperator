@@ -1,0 +1,128 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{12}{Open quantum systems}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Mixed states and the density operator
+    \item The Lindblad master equation
+    \item Quantum trajectories: jumps and no-jump evolution
+    \item The quantum Zeno effect
+    \item Decoherence of a Schrödinger cat
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 12. Lab: notebook \nb{25}.}
+\end{frame}
+
+\begin{frame}{The density operator}
+  \[
+    \dens = \sum_kp_k\ket{\psi_k}\bra{\psi_k},\qquad \avg{\op A} = \tr(\dens\op A)
+  \]
+  \begin{itemize}
+    \item $\tr\dens = 1$, $\dens \ge 0$; pure iff $\tr\dens^2 = 1$
+    \item reduced state of a system entangled with an environment is mixed
+    \item which-path record:
+      $(a\ket0 + b\ket1)\ket E \to a\ket0\ket{E_0} + b\ket1\ket{E_1}$
+      \[
+        \rho_{01} \to \rho_{01}\braket{E_1}{E_0}
+      \]
+      coherence lost as the environment learns the state \parencite{Zurek2003,Schlosshauer2007}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Lindblad equation}
+  \[
+    \firstderiv{\dens}{t} = -\ii\commutator{\Ham}{\dens}
+    + \sum_k\left(\op L_k\dens\op L_k^\dagger
+    - \frac12\anticomm{\op L_k^\dagger\op L_k}{\dens}\right)
+  \]
+  \begin{itemize}
+    \item most general Markovian, trace preserving, completely positive
+      generator \parencite{Lindblad1976,GKS1976}
+    \item spontaneous emission: $\op L = \sqrt\Gamma\,\sigma_-$
+    \item position measurement by scattering:
+      $\partial_t\rho(x, x') = \dots - \frac\Lambda2(x - x')^2\rho(x, x')$
+      \parencite{JoosZeh1985}
+    \item on a grid of $N$ points, $\dens$ has $N^2$ entries: costly
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quantum trajectories}
+  \parencite{Dalibard1992,Dum1992,Carmichael1993}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      Per step $\dt$:
+      \begin{enumerate}\small
+        \item evolve with $\Ham_\mathrm{eff} = \Ham - \frac\ii2\sum_k\op L_k^\dagger\op L_k$
+        \item norm loss $\delta p = \dt\sum_k\norm{\op L_k\psi}^2$
+        \item with probability $\delta p$: jump $\psi \to \op L_k\psi$
+        \item renormalize
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\small
+        \item average over trajectories $\to$ Lindblad
+        \item memory $N$ instead of $N^2$
+        \item split operator works with a complex potential
+        \item each trajectory = one run of a monitored experiment \parencite{Plenio1998}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Jumps and the Zeno effect}
+  \centering
+  \includegraphics[width=0.92\linewidth]{ch12_jumps}
+  {\small (a) driven atom, $\Gamma = \Omega/5$: single trajectories and the average of 500 vs Lindblad.
+    (b) survival after $n$ measurements during a $\pi$ pulse.}
+\end{frame}
+
+\begin{frame}{The quantum Zeno effect}
+  Short-time survival is quadratic: $P(t) \approx 1 - (\Delta E)^2t^2$. Measure $n$ times:
+  \[
+    P_n(t) = \left[1 - (\Delta E)^2\frac{t^2}{n^2}\right]^n
+    \approx \ee^{-(\Delta E)^2t^2/n} \to 1
+  \]
+  \begin{itemize}
+    \item frequent observation freezes evolution \parencite{MisraSudarshan1977}
+    \item ions: driven transition inhibited by probe pulses \parencite{Itano1990}
+    \item continuous strong measurement = strong dephasing; anti-Zeno for intermediate rates
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Decoherence of a cat}
+  Superposition of two packets a distance $\Delta x$ apart, scattering rate $\Lambda$:
+  \[
+    \rho(x, x') \propto \ee^{-\Lambda(\Delta x)^2t/2}
+  \]
+  \begin{itemize}
+    \item dust grain in air: $\sim\SI{e-30}{s}$; even in intergalactic space
+      the CMB decoheres it in about a second \parencite{JoosZeh1985,Joos2003}
+    \item controlled cats: photons in a cavity \parencite{Brune1996,HarocheRaimond},
+      C$_{70}$ interference with thermal emission \parencite{Hornberger2003}
+    \item the Wigner function loses its fringes; the two blobs remain
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{25}: Monte Carlo wavefunctions vs the Lindblad equation;
+        a decaying driven atom, the Zeno effect, a decohering cat on the grid
+    \end{itemize}
+    Try: how many trajectories do you need for 1\% accuracy in $\avg{\sigma_z}$?
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{BreuerPetruccione}
+    \item \fullcite{Plenio1998}
+    \item \fullcite{Zurek2003}
+    \item \fullcite{Schlosshauer2007}
+  \end{itemize}
+\end{frame}
+\end{document}

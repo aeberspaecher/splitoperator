@@ -1,0 +1,126 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{5}{Interference, revivals and carpets}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item The double slit for matter waves, and which-path information
+    \item Self-imaging: the Talbot effect and quantum carpets
+    \item The quantum bouncer and the non-spreading Airy packet
+    \item Light as a Schrödinger wave: paraxial optics
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 5. Lab: \notebook{08}, \notebook{06}, \notebook{16}, \notebook{37}.}
+\end{frame}
+
+\begin{frame}{The double slit}
+  After a free flight of duration $t$ (time of flight):
+  \[
+    \abs{\psi(x, t)}^2 \propto \cos^2\left(\frac{xd}{2t}\right)\times\text{envelope},
+    \qquad\text{spacing } \frac{ht}{md} = \frac{\lambda_\mathrm{dB}L}{d}
+  \]
+  \begin{itemize}
+    \item electrons one at a time \parencite{Tonomura1989}; C$_{60}$ \parencite{Arndt1999};
+      molecules of $>2000$ atoms
+    \item which-path marker $\ket a, \ket b$: visibility $= \abs{\braket ab}$
+    \item $V^2 + D^2 \le 1$ \parencite{Englert1996}
+    \item the limit is decoherence (Lecture 12)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Talbot effect}
+  Grating of period $d$, plane waves $k_n = 2\pi n/d$, paraxial phases $\ee^{-\ii\pi\lambda n^2z/d^2}$:
+  \[
+    z_\mathrm T = \frac{2d^2}{\lambda}\quad\text{(all phases multiples of $2\pi$)}
+  \]
+  Same in time on a ring of length $L$: $E_n = 2\pi^2n^2/L^2$, exactly quadratic
+  \[
+    T_\mathrm{rev} = \frac{4\pi}{E''} = \frac{L^2}{\pi}\qquad\text{(box: } 4L^2/\pi\text{)}
+  \]
+  \begin{itemize}
+    \item rational $p/q$: $q$ copies (fractional revivals)
+    \item irrational times: fractal density \parencite{Berry1996,BerryKlein1996}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A quantum carpet}
+  \centering
+  \includegraphics[width=0.85\linewidth]{ch05_talbot}
+  \raggedright
+  \small Lines of slope $(E_n - E_m)/(k_n - k_m) = (k_n + k_m)/2$: interference of pairs of modes
+  \parencite{Berry2001}.
+\end{frame}
+
+\begin{frame}{The quantum bouncer and Airy packets}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      $V = mgx$ above a mirror:
+      \[
+        \phi_n \propto \Ai\!\left(\frac x\ell - a_n\right),\quad
+        \ell = \left(\frac{\hbar^2}{2m^2g}\right)^{1/3}
+      \]
+      \begin{itemize}\small
+        \item neutrons: $\ell \approx \SI{6}{\micro m}$, quantized states observed
+          \parencite{Nesvizhevsky2002}
+        \item $E_n \propto n^{2/3}$: revivals depend on $\bar n$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Free Airy packet \parencite{BerryBalazs1979}:
+      \[
+        \abs{\psi(x, t)}^2 = \abs{\Ai\big(B(x - \tfrac14B^3t^2)\big)}^2
+      \]
+      \begin{itemize}\small
+        \item no spreading, accelerates without force
+        \item infinite energy; truncated versions last long
+        \item Airy beams of light bend \parencite{Siviloglou2007}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Light obeys a Schrödinger equation}
+  \[
+    \ii\,\partial_zE = -\frac{1}{2k}\nabla_\perp^2E - k\frac{\delta n}{n_0}E
+  \]
+  \begin{center}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    quantum mechanics & paraxial optics \\
+    \midrule
+    time $t$ & propagation distance $z$ \\
+    mass $m$ & wavenumber $k$ \\
+    potential $V$ & $-k\,\delta n/n_0$ \\
+    split operator & beam propagation method \parencite{Fleck1976} \\
+    lattice, disorder & waveguide arrays: Bloch oscillations, Anderson localization \\
+    GPE & Kerr medium, fibre solitons \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{08}: double slit in 2d and its far field
+      \item \Notebook{06}: carpets in a box and on a ring; identify the fractional revivals
+      \item \Notebook{16}: bouncer, Airy states, free Airy packet
+      \item \Notebook{37}: Gaussian beams, waveguide arrays, fibre solitons
+      \item Replace the Gaussian of the carpet by a box: which features become sharper?
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Berry2001}
+    \item \fullcite{Robinett2004}
+    \item \fullcite{Cronin2009}
+    \item \fullcite{Hornberger2012}
+    \item \fullcite{Longhi2009}
+  \end{itemize}
+\end{frame}
+\end{document}

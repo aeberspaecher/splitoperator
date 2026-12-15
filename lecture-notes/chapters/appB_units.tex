@@ -1,0 +1,73 @@
+\chapter{Atomic and other units}\label{ch:units}
+
+The notes use units in which $\hbar = 1$ and the mass of the particle is
+one. For electrons this is the system of \emph{atomic units}, with
+$\hbar = m_\mathrm e = e = 4\pi\eps_0 = 1$; for cold atoms and other systems,
+natural units are set by the trap or the lattice. This appendix lists the
+conversions.
+
+\section{Atomic units}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Atomic unit & SI value \\
+\midrule
+length & Bohr radius $a_0 = \hbar^2/(m_\mathrm ee^2)$ & \SI{5.29177e-11}{m} \\
+energy & Hartree $E_\mathrm h = e^2/a_0$ & \SI{4.35974e-18}{J} = \SI{27.2114}{eV} \\
+time & $\hbar/E_\mathrm h$ & \SI{2.41888e-17}{s} \\
+velocity & $a_0E_\mathrm h/\hbar = \alpha c$ & \SI{2.18769e6}{m/s} \\
+momentum & $\hbar/a_0$ & \SI{1.99285e-24}{kg.m/s} \\
+electric field & $E_\mathrm h/(ea_0)$ & \SI{5.14221e11}{V/m} \\
+intensity & $\frac12\eps_0c\,(E_\mathrm h/ea_0)^2$ & \SI{3.50945e16}{W/cm^2} \\
+frequency & $E_\mathrm h/\hbar$ & \SI{4.13414e16}{s^{-1}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In atomic units, the speed of light is $c = 1/\alpha \approx 137.036$,
+the ground state of hydrogen has $E = -\frac12$, and a photon of wavelength
+$\lambda$ (in nm) has $\omega = 45.5634/\lambda$; \SI{800}{nm} light has
+$\omega = 0.0570$ and a period of \SI{110}{\au} = \SI{2.67}{fs}. The module
+\ttt{so\_schroedinger.units} converts wavelengths, fields and intensities.
+
+\section{Units of a harmonic trap}
+
+For a particle of mass $m$ in a trap of frequency $\omega$, the natural
+units are the oscillator length $a_\mathrm{ho} = \sqrt{\hbar/(m\omega)}$, the
+energy $\hbar\omega$ and the time $1/\omega$. For $^{87}$Rb in a trap of
+$\omega = 2\pi\times\SI{100}{Hz}$, $a_\mathrm{ho} = \SI{1.08}{\micro m}$ and $1/\omega
+= \SI{1.6}{ms}$. In these units the Hamiltonian of the oscillator is
+$\frac12(p^2 + x^2)$, as in the notes.
+
+The coupling constant of a three-dimensional condensate is $g_\mathrm{3D}
+= 4\pi\hbar^2a/m$ with the scattering length $a$ ($\approx 5.3$\,nm for
+$^{87}$Rb). In a waveguide with transverse frequency $\omega_\perp$, the
+one-dimensional coupling is $g_\mathrm{1D} = 2\hbar\omega_\perp a$, and in
+a pancake with axial frequency $\omega_z$, $g_\mathrm{2D} =
+\sqrt{8\pi}\,\hbar^2a/(ma_z)$ with $a_z = \sqrt{\hbar/(m\omega_z)}$, as long as
+the scattering length is small compared with the transverse size
+\parencite{Olshanii1998,PitaevskiiStringari}. In the dimensionless
+Gross--Pitaevskii equation of the notes, with $\psi$ normalized to one,
+the coupling is $g = N g_\mathrm{1D}/(\hbar\omega a_\mathrm{ho})$ in one
+dimension.
+
+\section{Units of an optical lattice}
+
+A lattice $V_0\sin^2(k_\mathrm Lx)$ made by light of wavelength
+$\lambda_\mathrm L = 2\pi/k_\mathrm L$ has the period $d = \lambda_\mathrm L/2$ and
+the natural energy scale of the \emph{recoil energy} $E_\mathrm R =
+\hbar^2k_\mathrm L^2/(2m)$. For $^{87}$Rb in light of \SI{1064}{nm},
+$E_\mathrm R/h = \SI{2.0}{kHz}$. Lattice depths are quoted as $s = V_0/E_\mathrm R$;
+for $s \gtrsim 5$, the lowest band is well described by a tight-binding
+model with tunneling $J \approx (4/\sqrt\pi)\,E_\mathrm Rs^{3/4}\ee^{-2\sqrt s}$
+\parencite{Bloch2008}.
+
+\section{Paraxial optics}
+
+In the paraxial equation \eqref{eq:paraxial}, the propagation distance $z$
+plays the role of time and the wavenumber $k = 2\pi n_0/\lambda$ that of
+the mass. In units of a transverse length $w$, the natural unit of $z$ is
+the diffraction length $kw^2$, which is twice the Rayleigh range of a
+Gaussian beam of waist $w$.

@@ -1,0 +1,119 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{14}{Nonlinear waves: Bose--Einstein condensates}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item The Gross--Pitaevskii equation
+    \item Ground states and the Thomas--Fermi limit
+    \item Dark and bright solitons
+    \item Vortices and rotation
+    \item Mixtures, Josephson junctions, dipolar condensates
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 14. Lab: notebooks \nb{22}, \nb{24}, \nb{35}, \nb{39}, \nb{41}.}
+\end{frame}
+
+\begin{frame}{The Gross--Pitaevskii equation}
+  \parencite{Gross1961,Pitaevskii1961,Dalfovo1999}
+  \[
+    \ii\hbar\,\partial_t\psi = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec r, t)
+    + g\abs{\psi}^2\right]\psi,\qquad g = \frac{4\pi\hbar^2a_s}{m}
+  \]
+  \begin{itemize}
+    \item mean field of $N$ bosons in one orbital; $\int\abs\psi^2 = N$
+    \item healing length $\xi = \hbar/\sqrt{2mgn}$
+    \item Bogoliubov: $\eps(k) = \sqrt{\frac{\hbar^2k^2}{2m}\left(\frac{\hbar^2k^2}{2m} + 2gn\right)}$,
+      phonons with $c = \sqrt{gn/m}$
+    \item split operator: $g\abs\psi^2$ in the potential step
+      \parencite{Bao2003}; stable for $\dt \lesssim 2\pi/k_\mathrm{max}^2$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ground states and solitons}
+  \centering
+  \includegraphics[width=0.92\linewidth]{ch14_bec}
+  {\small (a) Imaginary-time ground states vs Thomas--Fermi $n = (\mu - V)/g$ (dashed).
+    (b) A dark soliton oscillates at $\omega/\sqrt2$ \parencite{BuschAnglin2000}.}
+\end{frame}
+
+\begin{frame}{Solitons}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \alert{Dark} ($g > 0$):
+      \[
+        \psi = \sqrt n\tanh\!\left(\frac{x}{\sqrt2\,\xi}\right)
+      \]
+      \begin{itemize}\small
+        \item $\pi$ phase jump; moving ones are grey
+        \item phase imprinting \parencite{Burger1999,Denschlag2000}
+        \item in 3D: snake instability, vortex rings
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \alert{Bright} ($g < 0$, $\hbar = m = 1$):
+      \[
+        \psi = \frac{N\sqrt{\abs g}}{2}\sech\!\left(\frac{N\abs gx}{2}\right)
+      \]
+      \begin{itemize}\small
+        \item dispersion balanced by attraction
+        \item lithium \parencite{Khaykovich2002,Strecker2002}
+        \item review \parencite{Frantzeskakis2010}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Vortices and rotation}
+  \[
+    \oint\vec v\cdot\dd\vec l = \frac{2\pi\hbar}{m}\,\ell,\qquad \ell \in \Integers
+  \]
+  \begin{itemize}
+    \item superfluid flow is irrotational except at vortex cores of size $\xi$
+    \item a rotating condensate nucleates vortices above a critical frequency
+      \parencite{Madison2000}, which order into an Abrikosov lattice \parencite{AboShaeer2001}
+    \item rotating frame: $-\Omega L_z$, split into shears along $x$ and $y$
+    \item vortices need a seed: weak damping $\ii \to \ii - \gamma$ lets a stirred
+      condensate shed them \parencite{Tsubota2002}
+    \item review \parencite{Fetter2009}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mixtures, junctions, dipoles}
+  \[
+    \ii\partial_t\psi_j = \left[-\tfrac12\nabla^2 + V_j + g_{jj}\abs{\psi_j}^2
+    + g_{12}\abs{\psi_{3-j}}^2\right]\psi_j + \tfrac{\Omega}{2}\psi_{3-j}
+  \]
+  \begin{itemize}
+    \item miscible if $g_{12}^2 < g_{11}g_{22}$, else phase separation
+    \item double well: Josephson oscillations and \alert{self-trapping}
+      \parencite{Smerzi1997,Albiez2005}
+    \item dipolar condensates: nonlocal interaction, rotons, quantum droplets and supersolids
+      \parencite{Lahaye2009,Kadau2016,Chomaz2018,Chomaz2023}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{22}: Thomas--Fermi ground states, solitons, vortices, snake instability
+      \item \Notebook{24}, \notebook{35}: vortex lattice in a rotating trap; stirring with a laser beam
+      \item \Notebook{39}: mixtures, domains, internal Josephson junction
+      \item \Notebook{41}: dipolar condensates, rotons, droplets
+    \end{itemize}
+    Try: drag a narrow barrier through a 1D condensate below and above the sound speed.
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Dalfovo1999}
+    \item \fullcite{PethickSmith}
+    \item \fullcite{Fetter2009}
+    \item \fullcite{Frantzeskakis2010}
+  \end{itemize}
+\end{frame}
+\end{document}

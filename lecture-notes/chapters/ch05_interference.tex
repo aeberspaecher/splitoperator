@@ -1,0 +1,209 @@
+\chapter{Interference, revivals and carpets}\label{ch:interference}
+
+Feynman called the double-slit experiment the phenomenon that ``has in it
+the heart of quantum mechanics'' \parencite[Vol.~III, Chapter~1]{FeynmanLectures}.
+It is a phenomenon of dynamics: a wave leaves two openings and spreads,
+and where the two parts overlap they interfere. This lecture treats
+interference in time and space as the main theme of free and nearly free
+motion. It begins with the double slit for matter waves, continues with
+the remarkable self-imaging of waves in a box or behind a grating, the
+Talbot effect and its quantum carpets, and with the bouncing of a
+particle on a mirror, and ends with the optical analogue that makes the
+paraxial propagation of light a Schrödinger equation.
+
+\section{The double slit}\label{sec:double_slit}
+
+A wavepacket that passes two slits at $x = \pm d/2$ leaves them as two
+packets. After a free flight of duration $t$, by \eqref{eq:time_of_flight},
+the density is the momentum distribution of the state just behind the
+slits. For two narrow slits this is
+\begin{equation}
+  \abs{\psi(x, t)}^2 \propto \cos^2\left(\frac{x\,d}{2t}\right)
+  \times\text{(single-slit envelope)} ,
+  \label{eq:double_slit}
+\end{equation}
+fringes of spacing $2\pi t/d$, in SI units $ht/(md)$. With $t = L/v$ for
+a screen at distance $L$, this is $\lambda L/d$ with the de Broglie
+wavelength $\lambda = h/(mv)$, the formula of optics.
+
+Double-slit experiments with matter have grown with the mass of the
+particles. Jönsson observed fringes of electrons in 1961, and Tonomura
+and colleagues recorded the pattern one electron at a time, so that each
+electron arrived at a point and the fringes emerged only from the
+accumulation of many \parencite{Tonomura1989}. Neutrons, atoms and
+molecules followed; fullerenes \parencite{Arndt1999} and molecules of more
+than \num{2000} atoms have since shown interference. Each of these
+experiments asks the same question: how large and how warm can an object
+be and still interfere? The answer depends on decoherence, the leaking of
+which-path information to the environment, which is the subject of
+\cref{ch:open}.
+
+Interference requires that the two paths be indistinguishable. If a
+marker, such as the polarization of light or an internal state of an
+atom, records which slit was taken, the cross term of
+\eqref{eq:double_slit} is multiplied by the overlap of the two marker
+states, and the visibility of the fringes falls with it. Fringe
+visibility and which-path knowledge obey a complementarity relation
+$V^2 + D^2 \le 1$, where $D$ is the distinguishability of the paths
+\parencite{Englert1996}.
+
+\section{The Talbot effect and quantum carpets}\label{sec:talbot}
+
+In 1836 Talbot noticed that the image of a grating lit by sunlight
+reappears behind it at regular distances \parencite{Talbot1836}. Rayleigh
+explained it in 1881: a periodic field of period $d$ is a sum of plane
+waves with transverse wavenumbers $2\pi n/d$, which acquire the phases
+$\exp(-\ii\pi\lambda n^2z/d^2)$ in the paraxial approximation. At the
+\emph{Talbot distance} $z_\mathrm T = 2d^2/\lambda$ all these phases are
+multiples of $2\pi$, and the field is restored.
+
+The same happens in time for a particle in a box or on a ring. On a ring
+of length $L$, the states $\ee^{\ii k_nx}$ with $k_n = 2\pi n/L$ have
+energies $E_n = 2\pi^2n^2/L^2$, quadratic in $n$, and any state returns to
+itself after the revival time of \eqref{eq:revival_time},
+\begin{equation}
+  T_\mathrm{rev} = \frac{4\pi}{E''} = \frac{L^2}{\pi} .
+  \label{eq:ring_revival}
+\end{equation}
+In a box of width $L$ with hard walls, $E_n = \pi^2n^2/(2L^2)$ and
+$T_\mathrm{rev} = 4L^2/\pi$. Because the spectrum is exactly quadratic,
+the revival is exact, unlike the approximate revivals of the Morse
+oscillator.
+
+At rational times $t = (p/q)\,T_\mathrm{rev}$ the state is a superposition of
+$q$ (or $q/2$) translated copies of the initial packet with phases given
+by Gauss sums: the \emph{fractional revivals}. Plotted as a function of
+position and time, the density forms an intricate pattern of straight
+lines, the \emph{quantum carpet} (\cref{fig:talbot}). The lines are the
+loci where pairs of components interfere constructively, the
+interference terms $\cos[(k_n - k_m)x - (E_n - E_m)t]$ being constant along
+lines of slope $(E_n - E_m)/(k_n - k_m) = (k_n + k_m)/2$
+\parencite{Berry2001}. At irrational times the density is a fractal
+curve, and Berry showed that the carpet as a whole has fractal dimension
+\parencite{Berry1996,BerryKlein1996}. Talbot carpets have been observed
+with light, with atoms behind gratings and with the electronic wavepackets
+of Rydberg atoms, and the Talbot--Lau interferometer, which uses the near
+field of gratings, is the standard instrument for the interference of
+large molecules.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch05_talbot}
+  \caption{A quantum carpet. A Gaussian of width $\sigma = L/40$ on a ring
+    of length $L$ evolves freely. (a) The density $\abs{\psi(x, t)}^2$
+    over one revival time $T_\mathrm{rev} = L^2/\pi$; the packet is
+    restored at $T_\mathrm{rev}$, and appears as two copies at
+    $T_\mathrm{rev}/4$ and as a shifted copy at $T_\mathrm{rev}/2$. (b)
+    The density at $t = T_\mathrm{rev}/2$, $T_\mathrm{rev}/3$ and
+    $T_\mathrm{rev}/4$.}
+  \label{fig:talbot}
+\end{figure}
+
+\section{The quantum bouncer}\label{sec:bouncer}
+
+A particle in a uniform gravitational field above a mirror, $V = mgx$ for
+$x > 0$ and a hard wall at $x = 0$, is the \emph{quantum bouncer}. The
+Schrödinger equation in a linear potential is solved by the Airy function,
+and the eigenstates are $\phi_n(x) \propto \Ai(x/\ell - a_n)$, where
+$-a_n$ are the zeros of $\Ai$ and $\ell = (\hbar^2/2m^2g)^{1/3}$ the
+gravitational length. The energies $E_n = mg\ell\,a_n$ grow as
+$n^{2/3}$, so the spectrum is not quadratic but has revivals at a time
+that depends on $\bar n$ \parencite{GeaBanacloche1999}. For neutrons, $\ell
+\approx \SI{6}{\micro m}$, and \textcite{Nesvizhevsky2002} observed the
+lowest quantized states of neutrons bouncing on a mirror, a quantum
+effect of gravity.
+
+Without the mirror, the linear potential has another surprise. The
+\emph{Airy wavepacket} $\psi(x, 0) = \Ai(Bx)$ propagates without
+spreading and accelerates, even in the absence of a force: in free space,
+\begin{equation}
+  \abs{\psi(x, t)}^2 = \abs{\Ai\left(B\left(x - \tfrac14B^3t^2\right)\right)}^2 ,
+\end{equation}
+which moves on a parabola with the acceleration $B^3/2$
+\parencite{BerryBalazs1979}. It has infinite energy; truncated
+versions stay coherent for a long time. Its optical counterpart, the Airy
+beam, bends sideways as it propagates \parencite{Siviloglou2007}.
+
+\section{The optical analogue}\label{sec:paraxial}
+
+A monochromatic beam of light $E(x, y, z)\,\ee^{\ii(kz - \omega t)}$ with a
+slowly varying envelope propagating along $z$ in a medium with a weakly
+varying index $n_0 + \delta n(x, y)$ obeys the \emph{paraxial wave
+equation}
+\begin{equation}
+  \ii\,\partial_zE = -\frac{1}{2k}\nabla_\perp^2E - k\frac{\delta n}{n_0}E ,
+  \label{eq:paraxial}
+\end{equation}
+which is the Schrödinger equation with $z$ in the role of time, $k$ in
+the role of mass (with $\hbar = 1$), and $-k\,\delta n/n_0$ as the
+potential. A region of higher index attracts light, a lens is a harmonic
+potential applied for a short time, and diffraction is the spreading of a
+wavepacket. The split-operator method is the \emph{beam propagation
+method} of optics, which Fleck, Morris and Feit introduced for laser beams
+in the atmosphere before it was used for the Schrödinger equation
+\parencite{Fleck1976}.
+
+Everything in this course therefore has an optical analogue, and many
+effects were first seen with light. In \emph{waveguide arrays}, coupled
+single-mode waveguides written into glass, light hops from guide to
+guide like an electron in a tight-binding lattice: the beam spreads into
+two lobes (discrete diffraction), stops spreading in a linear index
+gradient and oscillates (Bloch oscillations, \cref{sec:bloch}), and
+localizes in a disordered array (Anderson localization,
+\cref{sec:anderson}) \parencite{Christodoulides2003}. In a Kerr medium,
+$\delta n = n_2I$, and \eqref{eq:paraxial} becomes the nonlinear
+Schrödinger equation; in an optical fibre, where time plays the role of
+the transverse coordinate, its bright solitons are the pulses of
+soliton transmission \parencite{Agrawal}. The Gross--Pitaevskii equation
+of \cref{ch:nonlinear} is the same equation for matter waves.
+
+\begin{computebox}
+  \Notebook{08} sends a packet through a double slit in two dimensions
+  and records the far field. \Notebook{06} computes the carpet of
+  \cref{fig:talbot} in a box and on a ring and identifies the fractional
+  revivals. \Notebook{16} bounces a packet on a mirror, finds the Airy
+  states and follows a free Airy packet. \Notebook{37} propagates
+  Gaussian beams, waveguide arrays and fibre solitons with the same
+  solver. Try changing the initial packet of the carpet from a Gaussian
+  to a box: which features of the carpet are sharper, and why?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{Berry2001} give a beautiful short account of quantum carpets,
+\textcite{Robinett2004} a comprehensive review of revivals.
+\textcite{Cronin2009} review atom interferometry, \textcite{Hornberger2012}
+the interference of large molecules. The optical side is treated by
+\textcite{SalehTeich}, and \textcite{Longhi2009} reviews quantum-optical
+analogies in photonic structures.
+
+\begin{problems}
+\item \emph{Double-slit fringes.} Derive \eqref{eq:double_slit} for two
+  Gaussian slits of width $\sigma$ at $\pm d/2$, including the envelope.
+  For C$_{60}$ molecules at \SI{200}{m/s}, slits \SI{100}{nm} apart and a
+  screen \SI{1.25}{m} away, what is the fringe spacing?
+
+\item \emph{Which path.} The two paths of an interferometer are marked by
+  internal states $\ket{a}$ and $\ket{b}$. Show that the fringe visibility
+  is $\abs{\braket ab}$.
+
+\item\label{prob:carpet} \emph{Revivals in a box.} Show that a state in
+  a box of width $L$ with hard walls returns exactly at $T_\mathrm{rev} =
+  4L^2/\pi$, and that at $T_\mathrm{rev}/2$ it is mirrored about the centre.
+  What happens at $T_\mathrm{rev}/4$?
+
+\item \emph{Lines in the carpet.} Show that the interference term of the
+  components $n$ and $m$ of a state on a ring is constant along lines of
+  slope $\dd x/\dd t = (k_n + k_m)/2$. Which lines are most prominent in
+  \cref{fig:talbot}?
+
+\item \emph{The gravitational length.} Compute $\ell$ and the lowest
+  energy of a neutron above a mirror, in peV and as a height. How long
+  must the mirror be for a neutron at \SI{10}{m/s} to sample the lowest
+  states?
+
+\item \emph{Paraxial optics.} Derive \eqref{eq:paraxial} from the
+  Helmholtz equation. What is the analogue of the time-of-flight relation
+  \eqref{eq:time_of_flight} in optics? Show that a thin lens of focal
+  length $f$ applies the phase $-kr^2/(2f)$.
+\end{problems}

@@ -1,0 +1,249 @@
+\chapter{Phase space and the classical limit}\label{ch:phase_space}
+
+A classical particle is a point in phase space, and a classical ensemble
+is a density there that flows along the trajectories of Hamilton's
+equations. A quantum state cannot be a point in phase space, since the
+uncertainty relation forbids it, but it can be represented by a function
+on phase space, and the comparison of that function with a classical
+density is the most direct way to see where quantum and classical
+dynamics agree and where they part. This lecture introduces the two
+phase-space functions in common use, the Wigner and Husimi functions,
+follows them in time, and uses them to define the Ehrenfest time. It
+then turns to a different way of drawing trajectories into quantum
+mechanics, the hydrodynamic picture of Madelung and the trajectories of
+de Broglie and Bohm.
+
+\section{The Wigner function}\label{sec:wigner}
+
+The \emph{Wigner function} of a pure state is
+\begin{equation}
+  \Wig(x, p) = \frac{1}{2\pi}\int\psi\cc\!\left(x + \frac y2\right)
+  \psi\!\left(x - \frac y2\right)\ee^{\ii py}\,\dd y ,
+  \label{eq:wigner}
+\end{equation}
+and for a mixed state $\dens$ the same with $\psi\cc\psi$ replaced by the
+matrix element $\matrixel{x - y/2}{\dens}{x + y/2}$ \parencite{Wigner1932}.
+It is real, normalized, and its marginals are the position and momentum
+distributions,
+\begin{equation}
+  \int\Wig(x, p)\,\dd p = \abs{\psi(x)}^2 , \qquad
+  \int\Wig(x, p)\,\dd x = \abs{\tilde\psi(p)}^2 .
+\end{equation}
+Expectation values of symmetrized (Weyl-ordered) operators are phase-space
+averages, $\avg{A} = \iint A_\mathrm W(x, p)\,\Wig(x, p)\,\dd x\,\dd p$,
+exactly as in classical statistical mechanics. In one respect it differs:
+$\Wig$ can be \emph{negative}. A Gaussian has a positive Wigner function,
+itself a Gaussian in phase space; by Hudson's theorem, Gaussians are the
+only pure states with this property. Any other pure state has regions of
+negative $\Wig$, and the negativity is a signature of interference.
+
+The clearest example is a superposition of two Gaussians at $\pm x_0$, a
+``cat state''. Its Wigner function has the two positive Gaussian peaks at
+$\pm x_0$, and between them, at $x = 0$, an oscillating term
+\begin{equation}
+  \Wig_\mathrm{int}(x, p) \propto \ee^{-x^2/\sigma^2 - \sigma^2p^2}\cos(2px_0) ,
+\end{equation}
+with fringes in $p$ of period $\pi/x_0$, finer the further apart the two
+components (\cref{fig:wigner}). The fringes average to zero in the
+position marginal, which shows two separate peaks, but they produce the
+interference fringes of the momentum distribution, and later, after free
+evolution, of the position distribution. Their fineness is why a
+superposition of macroscopically distinct states is so fragile: any
+coupling to an environment that is sensitive to momenta on the scale of
+$1/x_0$ washes them out (\cref{ch:open}).
+
+\subsection{The Moyal equation}
+
+The equation of motion for $\Wig$ follows from the Schrödinger equation,
+\begin{equation}
+  \partial_t\Wig = -p\,\partial_x\Wig + V'(x)\,\partial_p\Wig
+  - \frac{\hbar^2}{24}V'''(x)\,\partial_p^3\Wig + \dots ,
+  \label{eq:moyal}
+\end{equation}
+with a series of higher odd derivatives of $V$ multiplied by powers of
+$\hbar^2$ \parencite{Hillery1984}. The first two terms are the classical
+Liouville equation. For potentials that are at most quadratic, the series
+ends there, and the Wigner function flows \emph{exactly} like a classical
+density: each point of phase space moves along a classical trajectory.
+For anharmonic potentials, the quantum terms generate the interference
+structures that classical densities do not have.
+
+\section{The Husimi function}\label{sec:husimi}
+
+Negative values and fine fringes make the Wigner function hard to read
+for complicated states. Smoothing it with a Gaussian of minimal
+uncertainty gives the \emph{Husimi function}
+\begin{equation}
+  Q(x, p) = \frac{1}{2\pi}\abs{\braket{x, p}{\psi}}^2 ,
+  \label{eq:husimi}
+\end{equation}
+the projection onto a coherent state $\ket{x, p}$ centred at $(x, p)$
+\parencite{Husimi1940}. It is non-negative and smooth, and can be read as
+a probability density in phase space at the resolution of one Planck
+cell. Its marginals are not the position and momentum distributions but
+their smoothed versions. The Husimi function is the natural tool to
+compare a quantum state with classical structures in phase space, such as
+the periodic orbits and chaotic seas of the billiards of
+\cref{ch:disorder_chaos}, where it is evaluated on the boundary of the
+billiard in Birkhoff coordinates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch06_wigner}
+  \caption{Phase-space pictures of a cat state, the superposition of two
+    Gaussians at $x = \pm4$. (a) The Wigner function: two positive
+    Gaussians and interference fringes between them, with negative values
+    (blue). (b) The Husimi function: the fringes are smoothed away.
+    (c) The Wigner function of a Gaussian started at rest at $x = 3$ in
+    the quartic potential $V = x^4/4$, at $t = 3$. Orbits of different
+    energy have different periods, so the distribution is sheared into a
+    spiral, and interference between its windings produces negative values
+    that a classical density does not have.}
+  \label{fig:wigner}
+\end{figure}
+
+\section{Quantum and classical evolution}\label{sec:ehrenfest_time}
+
+Compare the evolution of a Wigner function with that of a classical
+ensemble that starts with the same Gaussian density. In a harmonic
+potential, the two agree forever. In an anharmonic but integrable
+potential, the different periods of different orbits shear the
+distribution into a spiral (\cref{fig:wigner}c), and both agree until the
+windings of the spiral come within a Planck cell of each other; then the
+quantum distribution develops interference fringes and later revives
+(\cref{sec:revivals}), which the classical one never does. The time
+until the windings overlap grows as a power of $1/\hbar$.
+
+In a chaotic system the separation is exponential. Classical densities
+are stretched along unstable directions as $\ee^{\lambda t}$, with the
+Lyapunov exponent $\lambda$, and squeezed along stable ones, forming ever
+thinner filaments. Once a filament is thinner than $\hbar$ in momentum,
+the quantum state can no longer follow it. With an initial width of order
+$\sqrt\hbar$ and a system size $L$, this happens at the
+\emph{Ehrenfest time}
+\begin{equation}
+  t_\mathrm E \approx \frac{1}{\lambda}\ln\frac{S}{\hbar} ,
+  \label{eq:ehrenfest_time}
+\end{equation}
+where $S$ is a typical action of the system \parencite{BermanZaslavsky1978}.
+The logarithm makes $t_\mathrm E$ surprisingly short. Zurek and Paz
+estimated that the chaotic tumbling of Saturn's moon Hyperion would show
+quantum effects after about twenty years, were it not for decoherence by
+the solar wind and the sunlight it scatters \parencite{ZurekPaz1995}. The
+classical world, in this view, is not only the world of small $\hbar$
+but also the world of an environment that continually measures it.
+
+\section{Semiclassical propagation}\label{sec:semiclassical}
+
+Between the quantum and the classical lies the semiclassical
+approximation, which builds quantum amplitudes from classical
+trajectories. The Van Vleck propagator approximates the path integral by
+its stationary points, the classical paths from $x'$ to $x$ in the time
+$t$,
+\begin{equation}
+  K_\mathrm{sc}(x, t; x', 0) = \sum_\text{paths}
+  \left(\frac{1}{2\pi\ii\hbar}\abs{\frac{\partial^2S}{\partial x\,\partial x'}}\right)^{1/2}
+  \ee^{\ii S/\hbar - \ii\nu\pi/2} ,
+  \label{eq:van_vleck}
+\end{equation}
+with the classical action $S$ along each path and the Maslov index $\nu$,
+which counts the focal points. It is exact for quadratic Hamiltonians and
+captures interference between paths, tunneling excepted. Heller's
+thawed Gaussians (\cref{sec:quadratic}) and the frozen Gaussians of the
+Herman--Kluk propagator are practical implementations that avoid the
+root search for paths with fixed endpoints \parencite{HellerBook}.
+Gutzwiller's trace formula, the semiclassical density of states as a sum
+over periodic orbits, is the bridge from these ideas to the scars of
+\cref{ch:disorder_chaos}.
+
+\section{The wavefunction as a fluid}\label{sec:bohm}
+
+Writing $\psi = \sqrt\rho\,\ee^{\ii S}$ and separating real and imaginary
+parts of the Schrödinger equation gives two equations
+\parencite{Madelung1927}. The imaginary part is the continuity equation
+\eqref{eq:continuity} with the velocity field $\vec v = \nabla S$. The real
+part is
+\begin{equation}
+  \partial_tS + \frac12(\nabla S)^2 + V + Q = 0 , \qquad
+  Q = -\frac{1}{2}\frac{\nabla^2\sqrt\rho}{\sqrt\rho} ,
+  \label{eq:quantum_hamilton_jacobi}
+\end{equation}
+the classical Hamilton--Jacobi equation with an additional \emph{quantum
+potential} $Q$ that depends on the shape of the density, not on its
+magnitude. Taking the gradient gives an Euler equation for an
+irrotational fluid, $\dd\vec v/\dd t = -\nabla(V + Q)$. The quantum
+potential is the origin of the zero-point energy, of the spreading of a
+free packet, and, in the condensate of \cref{ch:nonlinear}, of the
+quantum pressure that sets the healing length.
+
+De Broglie in 1927 and Bohm in 1952 \parencite{Bohm1952} took the
+velocity field literally: a particle has a definite position at all
+times and moves with
+\begin{equation}
+  \dot{\vec x} = \vec v(\vec x, t) = \frac{\vec j(\vec x, t)}{\rho(\vec x, t)} .
+  \label{eq:bohm_velocity}
+\end{equation}
+If the initial positions are distributed as $\abs{\psi}^2$, the continuity
+equation ensures that they remain so, and all predictions of quantum
+mechanics for position measurements are reproduced. The trajectories
+never cross, since the velocity field is single-valued. In the double
+slit, they leave the slits, avoid the dark fringes and bunch into the
+bright ones; a trajectory never crosses the symmetry axis, so the slit
+through which a particle passed is determined by the side of the screen
+on which it lands \parencite{Philippidis1979}. \textcite{Kocsis2011}
+reconstructed such average trajectories of photons with weak
+measurements of their momentum.
+
+Whatever one thinks of Bohmian mechanics as an interpretation, its
+trajectories are a useful way to visualize probability flow, and the
+hydrodynamic picture underlies quantum trajectory methods in chemistry
+\parencite{Wyatt2005} and the superfluid hydrodynamics of condensates.
+
+\begin{computebox}
+  \Notebook{11} computes Wigner and Husimi functions of Gaussians, cat
+  states and eigenstates, and compares the Wigner function in an
+  anharmonic potential with a classical ensemble, as in
+  \cref{fig:wigner}c. \Notebook{36} computes the velocity field and the
+  quantum potential of a packet and integrates Bohmian trajectories
+  through a barrier and a double slit. Try a cat state in the harmonic
+  oscillator: what happens to the fringes of its Wigner function after a
+  quarter period?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{Hillery1984} and \textcite{Schleich2001} treat phase-space
+distributions in depth; \textcite{CaseAJP2008} gives a short
+introduction. \textcite{HellerBook} develops semiclassical dynamics, and
+\textcite{Gutzwiller1990} its connection to chaos. \textcite{Holland1993}
+and \textcite{DurrTeufel2009} present Bohmian mechanics, and
+\textcite{Wyatt2005} its use as a computational method.
+
+\begin{problems}
+\item \emph{Wigner function of a Gaussian.} Compute \eqref{eq:wigner}
+  for the Gaussian \eqref{eq:gaussian_packet} and show that it is a
+  positive Gaussian in phase space. What is its area at half maximum, in
+  units of $2\pi\hbar$?
+
+\item \emph{Negativity.} Compute the Wigner function of the first
+  excited state of the oscillator and show that $\Wig(0, 0) = -1/\pi$.
+  Show that $\abs{\Wig} \le 1/\pi$ for every state.
+
+\item \emph{Liouville flow.} Show from \eqref{eq:moyal} that in a harmonic
+  potential $\Wig(x, p, t) = \Wig(x\cos\omega t - (p/\omega)\sin\omega t,
+  p\cos\omega t + \omega x\sin\omega t, 0)$. What happens to the cat state of \cref{fig:wigner} after a
+  quarter period?
+
+\item \emph{Husimi as smoothing.} Show that $Q$ is the convolution of
+  $\Wig$ with the Wigner function of the coherent state at the origin.
+  Why does this make $Q$ non-negative?
+
+\item \emph{Ehrenfest time.} For the kicked rotor of \cref{ch:periodic}
+  with $\lambda \approx \ln(K/2)$, estimate the Ehrenfest time in kicks
+  for $K = 10$ and an effective $\hbar = 10^{-3}$.
+
+\item \emph{Quantum potential.} Compute $Q$ for a Gaussian and show that
+  for the ground state of the oscillator $V + Q = \omega/2$, a constant: the
+  Bohmian particle is at rest. Compute the Bohmian trajectories of a free
+  spreading Gaussian.
+\end{problems}

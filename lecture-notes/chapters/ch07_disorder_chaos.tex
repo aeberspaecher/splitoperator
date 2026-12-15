@@ -1,0 +1,238 @@
+\chapter{Waves in disorder and chaos}\label{ch:disorder_chaos}
+
+Real potentials are rarely smooth bowls. Electrons in a semiconductor
+move through the random potential of impurities, cold atoms through the
+speckle of a laser, light through clouds, tissue and white paint. And
+even a perfectly regular container, such as a stadium-shaped billiard,
+makes classical motion chaotic. This lecture follows waves through such
+landscapes. In a weak, smooth random potential, waves form branches; in
+a strong one, they stop altogether and localize; between the two, they
+diffuse, with a quantum correction from interference that survives all
+averaging, coherent backscattering. In chaotic billiards, quantum
+mechanics leaves fingerprints of classical chaos in the statistics of
+levels and in the patterns of eigenstates.
+
+\section{Branched flow}\label{sec:branched_flow}
+
+A wave travelling through a random potential that is weak compared with
+its energy and smooth on the scale of its wavelength is hardly
+scattered at all: every bump deflects it by a small angle. One might
+expect the flow to stay featureless and to broaden slowly by diffusion of
+the angles. Instead, it forms \emph{branches}, narrow channels of high
+intensity that split again and again like the limbs of a tree
+(\cref{fig:disorder}a).
+
+The branches are a ray effect. Each bump of the potential acts as a weak
+lens, and a family of parallel rays that passes a sequence of weak lenses
+is focused into caustics, lines where neighbouring rays cross and the
+ray density diverges. Kaplan showed that the distance to the first
+caustics scales as $L \sim \ell\,(\delta V/E)^{-2/3}$, with the correlation
+length $\ell$ and the strength $\delta V$ of the potential
+\parencite{Kaplan2002}; beyond it, the branches remain visible over many
+generations of caustics. Branched flow was discovered in images of the
+electron flow from a quantum point contact in a two-dimensional electron
+gas, taken with a scanning probe tip \parencite{Topinka2001}, and has
+since been seen for light in soap films \parencite{Patsyk2020} and
+invoked for tsunamis crossing a bathymetry of seamounts and for
+microwaves in disordered resonators \parencite{HellerPhysicsToday2021}.
+The wave adds interference fringes to the ray picture but does not
+change its structure.
+
+\section{Anderson localization}\label{sec:anderson}
+
+In a stronger random potential, interference changes everything. In
+1958, Anderson showed that an electron in a lattice with sufficiently
+strong random site energies cannot diffuse at all: its eigenstates are
+localized, and a wavepacket started at one site stays there forever
+\parencite{Anderson1958}. The localized states decay exponentially,
+\begin{equation}
+  \abs{\psi(x)} \sim \ee^{-\abs{x - x_0}/\xi} ,
+  \label{eq:localization}
+\end{equation}
+with the \emph{localization length} $\xi$. The scaling theory of
+localization showed that dimension decides the outcome
+\parencite{Abrahams1979}. In one and two dimensions, all states are
+localized by arbitrarily weak disorder (in two dimensions, with a
+localization length that is exponentially large for weak disorder); in
+three dimensions, a mobility edge separates localized from extended
+states.
+
+In one dimension the reason is elementary. Every random bump reflects a
+little, and the reflected waves from bumps at different positions
+interfere constructively in the backward direction on average, so that
+the transmission through a sample of length $L$ decays as $\ee^{-2L/\xi}$
+instead of as $1/L$ for classical diffusion. For a weak random potential
+with correlation function $C(x) = \avg{V(x')V(x' + x)}$, the Born
+approximation gives
+\begin{equation}
+  \frac{1}{\xi(k)} = \frac{\tilde C(2k)}{2k^2} ,
+  \label{eq:xi_born}
+\end{equation}
+where $\tilde C(q) = \int C(x)\,\ee^{-\ii qx}\,\dd x$ is the power
+spectrum of the disorder (in units with $\hbar = m = 1$): localization is caused
+by the component of the disorder that scatters $k$ into $-k$
+\parencite{Lugan2009}. A smooth random potential has a $\tilde C$ that
+falls rapidly at large wavenumbers, so fast particles localize only on
+very long scales.
+
+Localization of matter waves was observed with cold atoms in 2008 in
+two experiments. \textcite{Billy2008} released a condensate into a
+one-dimensional laser speckle and imaged its density, which stopped
+expanding and developed exponential wings; the speckle had a cut-off in
+$\tilde C$, so atoms faster than the cut-off localized only algebraically,
+as \eqref{eq:xi_born} predicts. \textcite{Roati2008} used a quasi-periodic
+lattice, the Aubry--André model, in which localization sets in at a
+finite strength of the second lattice. Light was localized in disordered
+waveguide arrays (\cref{sec:paraxial}) and in transversely disordered
+glass.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch07_disorder}
+  \caption{Waves in random potentials. (a) Branched flow: the
+    time-integrated density of a wavepacket sent through a weak random
+    potential ($\delta V = 0.05E$, correlation length $\ell = 2$, slightly
+    larger than the wavelength $1.6$); the dashed line is the
+    estimate of the distance to the first caustics. (b) Anderson
+    localization in one dimension: the logarithm of the density of
+    eigenstates near $E = \frac12$ in a white-noise potential, averaged
+    over sixty states aligned at their maxima. The dashed lines decay with
+    the localization length $\xi = 30$ that \eqref{eq:xi_born} predicts
+    for this disorder.}
+  \label{fig:disorder}
+\end{figure}
+
+\section{Coherent backscattering}\label{sec:cbs}
+
+Between ballistic motion and localization lies diffusion, where a wave
+is scattered many times but has not yet localized. Most of the
+interference averages out there, but not all. Consider a wave scattered
+along a sequence of scatterers and back to its origin, and the same
+sequence traversed in reverse. For exact backscattering, the two paths
+have the same length, and their amplitudes add constructively, whatever
+the disorder. The probability of return is therefore twice the classical
+value, and the intensity scattered back into the direction of the
+incident wave is enhanced by a factor of up to two in a narrow cone. This
+is \emph{coherent backscattering}, first seen with light in
+suspensions \parencite{vanAlbada1985,WolfMaret1985} and with cold atoms in
+a speckle potential, where the enhancement appears as a peak at $-\vec
+k_0$ in the momentum distribution of atoms launched with momentum $\vec
+k_0$ \parencite{Jendrzejewski2012}.
+
+The enhanced return probability reduces the conductance of disordered
+metals, which is \emph{weak localization}, the precursor of Anderson
+localization. Since the two paths are related by time reversal, a
+magnetic field, which breaks time-reversal symmetry, gives them a phase
+difference proportional to the enclosed flux and destroys the
+enhancement; the resulting negative magnetoresistance is a standard probe
+of phase coherence in metals \parencite{AkkermansMontambaux}.
+
+\section{Billiards and quantum chaos}\label{sec:billiards}
+
+A billiard is a region in the plane in which a particle moves freely and
+reflects specularly at the walls. In a circle or a rectangle, the motion
+is integrable: angular momentum or the two velocity components are
+conserved, and trajectories lie on tori in phase space. In the
+\emph{stadium} of Bunimovich, two semicircles joined by straight segments,
+almost every trajectory is chaotic and fills the energy shell uniformly
+\parencite{Bunimovich1979}; in the Sinai billiard, a square with a
+circular obstacle, the same holds. Mixed systems, such as the mushroom
+billiard or the limaçon, have regular islands in a chaotic sea.
+
+What does chaos mean for a quantum system, whose dynamics is linear and
+whose spectrum is discrete? The answers are statistical.
+
+\emph{Level statistics.} The spacings $s$ between neighbouring levels,
+measured in units of the mean spacing, have a Poisson distribution
+$P(s) = \ee^{-s}$ for integrable systems, where levels from different
+symmetry classes cross freely. For chaotic systems with time-reversal
+symmetry they follow random-matrix theory, well approximated by the
+\emph{Wigner surmise}
+\begin{equation}
+  P(s) = \frac{\pi s}{2}\,\ee^{-\pi s^2/4} ,
+  \label{eq:wigner_surmise}
+\end{equation}
+which vanishes at small $s$: levels repel. The conjecture of
+\textcite{BGS1984}, that every chaotic system shows random-matrix
+statistics, has been confirmed in billiards, atoms, nuclei and microwave
+cavities, and is one of the main results of quantum chaos
+\parencite{Haake,Stockmann1999}.
+
+\emph{Eigenstates.} Shnirelman's theorem states that almost all
+eigenstates of a classically ergodic system become uniformly distributed
+over the energy shell at high energy (quantum ergodicity). Not all do:
+\textcite{Heller1984} found that many eigenstates of the stadium are
+\emph{scarred}, enhanced along unstable periodic orbits, against the
+expectation from ergodicity. Scars arise because a wavepacket launched
+along an unstable periodic orbit returns to its start once per period
+before it is smeared out, and these short-time recurrences imprint the
+orbit on the spectrum through the Fourier relation of \cref{ch:spectra}.
+
+\emph{Sensitivity.} Quantum dynamics is not sensitive to initial
+conditions, since the overlap of two states is conserved. It can be
+sensitive to perturbations of the Hamiltonian. The \emph{Loschmidt echo},
+the overlap $\abs{\matrixel{\psi}{\ee^{\ii\Ham't}\ee^{-\ii\Ham t}}{\psi}}^2$
+of a state propagated forward with $\Ham$ and backward with a slightly
+perturbed $\Ham'$, decays in chaotic systems at a rate set by the
+Lyapunov exponent over a wide range of perturbation strengths
+\parencite{JalabertPastawski2001}.
+
+\emph{Open cavities.} A dielectric microdisk is a billiard for light,
+which leaks out where it hits the boundary below the critical angle. In
+a deformed disk, such as the limaçon, the chaotic ray dynamics guides
+light along the unstable manifolds of the escape region, and modes of
+high quality factor emit in a single direction, which makes such
+cavities useful as microlasers \parencite{NoeckelStone1997,WiersigHentschel2008}.
+
+\begin{computebox}
+  \Notebook{04} sends a wave through a smooth random potential, compares
+  it with rays and finds the branching length (\cref{fig:disorder}a).
+  \Notebook{07} measures localization lengths in one dimension and
+  compares them with \eqref{eq:xi_born}. \Notebook{34} shows the
+  backscattering peak in two dimensions and its destruction by a
+  magnetic field. Notebooks \nb{05}, \nb{19} and \nb{20} compute
+  eigenstates and scars of the stadium and other billiards, their
+  Husimi functions in the Poincaré--Birkhoff section and their level
+  statistics; \notebook{13} computes the modes and the far field of the
+  limaçon cavity.
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{HellerPhysicsToday2021} introduce branched flow.
+\textcite{Lagendijk2009} review fifty years of Anderson localization,
+\textcite{AspectInguscio2009} its realization with cold atoms, and
+\textcite{AkkermansMontambaux} treat weak localization in depth.
+\textcite{Stockmann1999} and \textcite{Haake} are the standard texts on
+quantum chaos; \textcite{Gutzwiller1990} explains the periodic-orbit
+theory, and \textcite{CaoWiersig2015} review dielectric microcavities.
+
+\begin{problems}
+\item \emph{A weak lens.} A Gaussian bump $V = \delta V\ee^{-r^2/2\ell^2}$
+  deflects a ray of energy $E$ passing at impact parameter $b$ by a small
+  angle. Find the focal length of the bump for rays near its axis, and
+  use it to motivate the scaling $L \sim \ell(\delta V/E)^{-2/3}$.
+
+\item \emph{Localization length.} Evaluate \eqref{eq:xi_born} for white
+  noise, $C(x) = D\,\delta(x)$, and for Gaussian correlations of length
+  $\ell$. At which energy does $\xi$ grow fastest in the second case?
+
+\item \emph{Transmission and localization.} Why is the typical
+  transmission through a disordered wire, $\exp\avg{\ln T}$, a better
+  measure of localization than the mean $\avg T$?
+
+\item \emph{Backscattering cone.} Estimate the angular width of the
+  backscattering cone for a medium with transport mean free path $\ell^*$.
+  Why is the enhancement factor less than two if single scattering
+  contributes?
+
+\item \emph{Wigner surmise.} Derive \eqref{eq:wigner_surmise} from the
+  eigenvalues of a $2\times2$ real symmetric random matrix with Gaussian
+  entries. What changes for complex Hermitian matrices, and which
+  physical situation do they describe?
+
+\item \emph{Scars.} The stadium has an unstable periodic orbit bouncing
+  between the two semicircles along the long axis. Estimate how many
+  times a wavepacket launched along it returns with appreciable overlap,
+  in terms of the Lyapunov exponent of the orbit and the period.
+\end{problems}

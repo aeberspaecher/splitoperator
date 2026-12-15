@@ -1,0 +1,72 @@
+\chapter{Notation and conventions}\label{ch:notation}
+
+\subsection*{Typography}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\ee$, $\ii$ & Euler's number and the imaginary unit, set upright
+  ($\ii^2 = -1$) \\
+$\dd x$ & differential, set upright: $\int f(x)\,\dd x$,
+  $\firstderiv{f}{x}$ \\
+$\vec r$, $\vec p$ & vectors, bold italic \\
+$\mat M$ & matrices, bold upright, in square brackets,
+  $\mat M = \twoMatrix{A}{B}{C}{D}$ \\
+$\op A$ & operator; the hat is dropped where no confusion arises \\
+$\ket\psi$, $\braket\phi\psi$, $\matrixel\phi{\op A}\psi$ & Dirac notation \\
+$\avg{\op A}$ & expectation value $\matrixel\psi{\op A}\psi$ \\
+$\commutator{\op A}{\op B}$ & commutator \\
+$z\cc$, $\op A^\dagger$ & complex conjugate, Hermitian conjugate \\
+$\Re z$, $\Im z$ & real and imaginary part \\
+$\Fourier\{f\}$, $\tilde f$ & Fourier transform (\cref{ch:fourier_grids}) \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Physical conventions}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Convention & These notes \\
+\midrule
+Units & atomic units, $\hbar = m = 1$ unless stated
+  (\cref{ch:units}); $\hbar$ is written where it clarifies a classical limit \\
+Time dependence & stationary states evolve as $\ee^{-\ii Et}$; plane waves
+  are $\ee^{\ii(kx - \omega t)}$ \\
+Momentum representation & $\tilde\psi(p) = (2\pi)^{-1/2}\int\psi(x)\,
+  \ee^{-\ii px}\,\dd x$ \\
+Time and frequency & $\tilde f(\omega) = \int f(t)\,\ee^{+\ii\omega t}\,\dd t$,
+  so that $\ee^{-\ii Et}$ gives a peak at $\omega = E$ \\
+Propagator & $\Uop(t, t_0)$, with $\ket{\psi(t)} = \Uop(t, t_0)\ket{\psi(t_0)}$ \\
+Gaussian width & $\psi \propto \ee^{-x^2/(2\sigma^2)}$, as in the library;
+  the standard deviation of $\abs{\psi}^2$ is $\Delta x = \sigma/\sqrt2$ \\
+Pauli matrices & $\sigma_x$, $\sigma_y$, $\sigma_z$; $\ket\uparrow =
+  \cvec{1\\0}$ \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Frequently used symbols}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\Ham = \op T + \op V$ & Hamiltonian, kinetic and potential energy \\
+$\Uop(t)$ & propagator (time-evolution operator) \\
+$K(x, t; x', t')$ & propagator in the position representation \\
+$\dt$, $\dx$ & time step and grid spacing \\
+$N$ & number of grid points \\
+$C(t)$ & autocorrelation function $\braket{\psi(0)}{\psi(t)}$ \\
+$j(x, t)$ & probability current \\
+$T(E)$, $R(E)$ & transmission and reflection probability \\
+$\Wig(x, p)$, $Q(x, p)$ & Wigner and Husimi functions \\
+$\Omega$ & Rabi frequency \\
+$\gamma$ & Berry phase; also a decay rate \\
+$\eps_\alpha$ & Floquet quasienergy \\
+$U_\mathrm p$ & ponderomotive energy \\
+$I_\mathrm p$ & ionization potential \\
+$\dens$ & density operator \\
+$g$ & interaction strength of the Gross--Pitaevskii equation \\
+$\xi$ & healing length; also localization length \\
+\bottomrule
+\end{tabularx}

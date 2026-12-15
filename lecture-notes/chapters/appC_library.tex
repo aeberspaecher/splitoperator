@@ -1,0 +1,148 @@
+\chapter{A short guide to the library}\label{ch:library}
+
+The computer labs of the course use \pyth{so\_schroedinger}, a Python
+library for the time-dependent Schrödinger equation on grids in one, two
+and three dimensions. It implements the split-operator method of
+\cref{ch:numerics} on top of NumPy and SciPy, in atomic units. This
+appendix gives the minimum needed to read the notebooks; the full
+documentation is online at
+\url{https://aeberspaecher.github.io/splitoperator/}.
+
+\section{The objects}
+
+A calculation has four ingredients.
+\begin{description}
+  \item[A potential] such as \ttt{HarmOscPot(omega)},
+    \ttt{GaussBarrier1d(x0, V0, sigma)}, \ttt{SoftCoulomb()},
+    \ttt{StadiumPotential2d(...)} or \ttt{FunctionPotential(f)} for any
+    function. Potentials can be added, scaled, shifted and made
+    time-dependent; \ttt{laser.LaserField} adds a laser pulse in the
+    length gauge, and \ttt{Shape} builds billiards of any form.
+  \item[An initial state] such as \ttt{Gaussian1d(x0, sigma, p0)}
+    ($\psi \propto \ee^{-(x - x_0)^2/(2\sigma^2) + \ii p_0x}$, the convention of
+    these notes), \ttt{Gaussian2d}, \ttt{CoherentState} or
+    \ttt{AiryPacket1d}; any array can be assigned to \ttt{grid.psi}.
+  \item[A grid] \ttt{Grid1d(size, N, potential, psi0)}, \ttt{Grid2d} or
+    \ttt{Grid3d}, which holds the wavefunction, the potential, an optional
+    absorber and the nonlinearity \ttt{g} of the Gross--Pitaevskii equation,
+    and computes observables: \ttt{psi\_norm}, \ttt{expectation\_x()},
+    \ttt{energy()} and so on.
+  \item[A propagator] \ttt{SplitOperator(order=2)}, with orders 2, 4 and
+    6; \ttt{propagators.CrankNicolson}, \ttt{Chebyshev} and \ttt{Lanczos}
+    for comparison. Each has \ttt{propagate(grid, dt, n\_steps, callback=...)}.
+\end{description}
+Callbacks record what happens during the run: \ttt{analyzers.Observables},
+\ttt{AutoCorrelation} (with its \ttt{spectrum()}), \ttt{EigenstateFilter},
+\ttt{IntegratedDensity}, \ttt{laser.DipoleResponse}, \ttt{Recorder} for
+the whole wavefunction, and \ttt{bohm.BohmTrajectories}.
+
+\section{A complete example}
+
+The following script sends a wavepacket through a barrier and measures
+the transmission, as in \cref{fig:barrier}.
+
+\begin{verbatim}
+import numpy as np
+import so_schroedinger as so
+
+barrier = so.GaussBarrier1d(x0=0.0, V0=2.0, sigma=0.5)
+psi0 = so.Gaussian1d(x0=-15.0, sigma=3.0, p0=2.0)
+grid = so.Grid1d((-60.0, 60.0), 2048, barrier, psi0)
+
+so.SplitOperator().propagate(grid, dt=0.01, n_steps=2500)
+right = grid.x_vals > 0
+T = np.sum(abs(grid.psi[right])**2) * grid.dx
+print(f"t = {grid.t:.1f}, transmission {T:.3f}")
+\end{verbatim}
+
+\section{Other modules}
+
+\begin{description}
+  \item[\ttt{eigenstates}] ground and excited states by imaginary time
+    (\ttt{ground\_state}, \ttt{lowest\_eigenstates}) and by diagonalization.
+  \item[\ttt{phasespace}] Wigner and Husimi functions (\cref{ch:phase_space}).
+  \item[\ttt{billiards}] classical rays, Poincaré--Birkhoff sections and
+    boundary Husimi functions (\cref{ch:disorder_chaos}).
+  \item[\ttt{floquet}] Floquet operators and quasienergies (\cref{ch:periodic}).
+  \item[\ttt{laser}, \ttt{units}] pulses, dipole response, harmonic and
+    photoelectron spectra (\cref{ch:strong_fields}).
+  \item[\ttt{jumps}] quantum trajectories (\cref{ch:open}).
+  \item[\ttt{twoparticles}] two particles in one dimension, symmetrization,
+    entanglement (\cref{ch:two_particles}).
+  \item[\ttt{bec}, \ttt{multicomponent}, \ttt{dipolar}] condensates,
+    mixtures and dipolar interactions (\cref{ch:nonlinear}).
+  \item[\ttt{control}] optimal control of pulses.
+  \item[\ttt{plotting}, \ttt{animation}, \ttt{playground}] figures, movies
+    and the interactive two-dimensional playground.
+\end{description}
+
+\section{The notebooks}
+
+\Cref{tab:notebooks} lists the notebooks and the chapters they accompany.
+All of them run in the browser through JupyterLite, with no installation.
+Each starts with learning goals, prerequisites and the API it uses, and
+ends with exercises, whose solutions are folded.
+
+\begin{center}
+\small
+\begin{longtable}{@{}rp{0.68\linewidth}l@{}}
+\caption{The notebooks of \pyth{so\_schroedinger} and the chapters they
+  accompany.}\label{tab:notebooks}\\
+\toprule
+No. & Title & Chapter \\
+\midrule
+\endfirsthead
+\toprule
+No. & Title & Chapter \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+01 & Free wavepacket & \cref{ch:tdse} \\
+02 & Tunneling through a barrier & \cref{ch:scattering} \\
+03 & Harmonic oscillator & \cref{ch:spectra} \\
+04 & Branched flow in a weak random potential & \cref{ch:disorder_chaos} \\
+05 & The stadium billiard & \cref{ch:disorder_chaos} \\
+06 & Quantum carpets: the Talbot effect in a box & \cref{ch:interference} \\
+07 & Anderson localization in one dimension & \cref{ch:disorder_chaos} \\
+08 & The double slit & \cref{ch:interference} \\
+09 & The double well & \cref{ch:spectra} \\
+10 & The kicked rotor & \cref{ch:periodic} \\
+11 & Phase space: Wigner and Husimi functions & \cref{ch:phase_space} \\
+12 & Absorbing boundaries & \cref{ch:numerics} \\
+13 & A dielectric microcavity: the limaçon & \cref{ch:disorder_chaos} \\
+14 & Transmission spectra from a single run & \cref{ch:scattering} \\
+15 & Bloch oscillations and Wannier–Stark ladders & \cref{ch:periodic} \\
+16 & The quantum bouncer and Airy wavepackets & \cref{ch:interference} \\
+17 & The quantum Kapitza pendulum & \cref{ch:periodic} \\
+18 & Two particles in one dimension & \cref{ch:two_particles} \\
+19 & Billiards of any shape and the Loschmidt echo & \cref{ch:disorder_chaos} \\
+20 & Billiard phase space: Poincaré sections, Husimi functions and level statistics & \cref{ch:disorder_chaos} \\
+21 & An atom in a laser pulse: Rabi oscillations, ionization and high harmonics & \cref{ch:strong_fields} \\
+22 & Bose–Einstein condensates: Thomas–Fermi, solitons and vortices & \cref{ch:nonlinear} \\
+23 & Internal states: Landau–Zener, Stern–Gerlach and a conical intersection & \cref{ch:adiabatic} \\
+24 & Magnetic fields and rotation: Landau levels, flux through a ring, vortex lattices & \cref{ch:adiabatic} \\
+25 & Quantum jumps: the Zeno effect and the decoherence of a cat state & \cref{ch:open} \\
+26 & Three dimensions: oscillator shells and the Poisson spot & projects \\
+27 & 2d playground: draw walls, launch waves & \cref{ch:tdse} \\
+28 & Time-dependent perturbation theory & \cref{ch:perturbation} \\
+29 & The adiabatic theorem and the Berry phase & \cref{ch:adiabatic} \\
+30 & Floquet states and quasienergies & \cref{ch:periodic} \\
+31 & Atom optics with light: Kapitza–Dirac, Bragg and an atom interferometer & \cref{ch:periodic} \\
+32 & The Thouless pump: quantized transport in a sliding superlattice & \cref{ch:periodic} \\
+33 & Quantum Hall edge states: skipping orbits and one-way motion around obstacles & \cref{ch:adiabatic} \\
+34 & Coherent backscattering: weak localization in momentum space & \cref{ch:disorder_chaos} \\
+35 & Time-dependent fields: Faraday's kick and a condensate stirred into a vortex lattice & \cref{ch:nonlinear} \\
+36 & Bohmian trajectories: the wavefunction as a fluid & \cref{ch:phase_space} \\
+37 & Paraxial optics: beams, waveguides and optical solitons & \cref{ch:interference} \\
+38 & Photoelectron spectra: above-threshold ionization and the rescattering plateau & \cref{ch:strong_fields} \\
+39 & Two-component condensates: miscibility, domain formation and an internal Josephson junction & \cref{ch:nonlinear} \\
+40 & Spin–orbit coupling and the Dirac equation & \cref{ch:adiabatic} \\
+41 & Dipolar condensates: magnetostriction, rotons and quantum droplets & \cref{ch:nonlinear} \\
+42 & Optimal control: shaping a pulse & projects \\
+43 & Comparing propagators & \cref{ch:numerics} \\
+44 & Scattering times: Ramsauer resonances, the Hartman effect, the Larmor clock and the Goos–Hänchen shift & \cref{ch:scattering} \\
+45 & Molecular wave packets: the Morse oscillator, pump–probe and time of flight & \cref{ch:spectra} \\
+46 & Driving and refocusing: squeezing, Fermi acceleration and spin echo & \cref{ch:periodic} \\
+47 & Dirac cones and Rydberg atoms: honeycomb lattices, Kepler wave packets and the Stark map & \cref{ch:adiabatic} \\\end{longtable}
+\end{center}

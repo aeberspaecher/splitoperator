@@ -1,0 +1,135 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{11}{Atoms in strong laser fields}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item When perturbation theory fails: scales and the Keldysh parameter
+    \item A one-dimensional model atom on a grid
+    \item High harmonics and the three-step model
+    \item Above-threshold ionization and rescattering
+    \item Rydberg wavepackets and the Stark map
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 11. Lab: notebooks \nb{21}, \nb{38}, \nb{47}.}
+\end{frame}
+
+\begin{frame}{Scales and regimes}
+  Laser field $F$, frequency $\omega$, ionization potential $I_\mathrm p$ (atomic units):
+  \[
+    U_\mathrm p = \frac{F^2}{4\omega^2},\qquad
+    \gamma = \frac{\omega\sqrt{2I_\mathrm p}}{F} = \sqrt{\frac{I_\mathrm p}{2U_\mathrm p}}
+    \quad\text{\parencite{Keldysh1965}}
+  \]
+  \begin{itemize}
+    \item $\gamma \gg 1$: multiphoton ionization, rate $\propto I^n$
+    \item $\gamma \lesssim 1$: tunnel ionization,
+      $\Gamma \propto \exp\!\left(-\frac{2(2I_\mathrm p)^{3/2}}{3F}\right)$ \parencite{ADK1986}
+    \item \SI{e14}{W/cm^2} at \SI{800}{nm}: $U_\mathrm p \approx \SI{6}{eV}$,
+      quiver amplitude $F/\omega^2 \approx \SI{16}{\au}$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A model atom on a grid}
+  \[
+    V(x) = -\frac{1}{\sqrt{x^2 + a^2}},\qquad a^2 = 2 \;\Rightarrow\; I_\mathrm p = 0.5
+    \quad\text{\parencite{Javanainen1988}}
+  \]
+  \begin{itemize}
+    \item length gauge $F(t)\,x$: just another potential for the split operator
+    \item grid must hold momenta $\gtrsim\sqrt{U_\mathrm p}$ and the quiver excursion
+    \item absorber far enough out that returning electrons survive
+    \item define the pulse by $A(t)$, $F = -\dot A$: no DC component
+  \end{itemize}
+  Observables: ionization yield, photoelectron spectrum,
+  harmonic spectrum $\abs{\mathcal F[\ddot{\avg x}]}^2$ with
+  $\ddot{\avg x} = -\avg{V'} - F(t)$ \parencite{Burnett1992}
+\end{frame}
+
+\begin{frame}{High harmonic generation}
+  \centering
+  \includegraphics[width=0.92\linewidth]{ch11_hhg}
+  \begin{itemize}\small
+    \item odd harmonics only (inversion symmetry + half-cycle sign flip)
+    \item perturbative fall-off, long \alert{plateau}, sharp \alert{cutoff}
+      $\Omega_\mathrm{max} \approx I_\mathrm p + 3.17\,U_\mathrm p$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The three-step model}
+  \parencite{Corkum1993,Kulander1993}
+  \begin{enumerate}
+    \item electron \alert{tunnels} out near a field maximum, at rest
+    \item moves classically in the field, $\ddot x = -F(t)$; some trajectories \alert{return}
+    \item \alert{recombines}, emitting $I_\mathrm p + E_\mathrm{kin}$
+  \end{enumerate}
+  \begin{itemize}
+    \item maximal return energy $3.17\,U_\mathrm p$ $\Rightarrow$ cutoff law
+    \item short and long trajectories interfere \parencite{Lewenstein1994}
+    \item one burst per half cycle $\Rightarrow$ attosecond pulse trains;
+      few-cycle drivers give isolated pulses \parencite{Paul2001,Hentschel2001}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Above-threshold ionization}
+  \[
+    E_n = n\omega - I_\mathrm p - U_\mathrm p\qquad\text{\parencite{Agostini1979}}
+  \]
+  \begin{itemize}
+    \item peaks spaced by $\omega$, far beyond the threshold photon number
+    \item threshold raised by the quiver energy $U_\mathrm p$
+    \item direct electrons: up to $2U_\mathrm p$
+    \item backscattered on the ion: up to $10U_\mathrm p$, a weak
+      \alert{rescattering plateau} \parencite{Paulus1994}
+    \item recollision also drives nonsequential double ionization and
+      laser-induced electron diffraction \parencite{Becker2002}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rydberg wavepackets and the Stark map}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      Scalings in $n$ \parencite{Gallagher1994}:
+      \begin{itemize}\small
+        \item radius $n^2$, binding $1/(2n^2)$
+        \item spacing $1/n^3$, Kepler period $2\pi n^3$
+        \item revival time $T_\mathrm{rev} = \frac23\bar n\,T_\mathrm{cl}$
+      \end{itemize}
+      Short pulse $\Rightarrow$ packet on the Kepler orbit,
+      collapse and (fractional) revivals
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Static field $F$:
+      \begin{itemize}\small
+        \item Stark manifold width $3n^2F$
+        \item manifolds cross at $F \approx 1/(3n^5)$
+        \item field ionization at $F \approx 1/(16n^4)$
+        \item adiabatic vs diabatic passage of the map: Landau--Zener again
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{21}: soft-core atom; ionization and high harmonics, three-step cutoff
+      \item \Notebook{38}: photoelectron spectra, ATI peaks and the rescattering plateau
+      \item \Notebook{47}: Rydberg wavepackets, Stark map, field ionization
+    \end{itemize}
+    Try: double the wavelength at fixed intensity. Where does the cutoff go, and why does the yield drop?
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Corkum1993}
+    \item \fullcite{Lewenstein1994}
+    \item \fullcite{KrauszIvanov2009}
+    \item \fullcite{Joachain2012}
+  \end{itemize}
+\end{frame}
+\end{document}

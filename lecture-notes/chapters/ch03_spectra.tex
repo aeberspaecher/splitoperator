@@ -1,0 +1,273 @@
+\chapter{From dynamics to spectra}\label{ch:spectra}
+
+A spectrum is a list of energies, and an energy is a frequency. In the
+laboratory, energies are measured by watching something oscillate: the
+light absorbed by a molecule, the current through a Josephson junction,
+the beat of two lasers. In the expansion \eqref{eq:eigenexpansion} of a
+state in eigenstates, every energy appears as a frequency of the motion,
+and the energies can be read off from the motion by a Fourier transform.
+This lecture develops that idea into practical methods: spectra from
+autocorrelation functions, eigenstates by filtering, ground states by
+propagation in imaginary time, and splittings and revivals as the
+signature of the spectrum in the motion.
+
+The time-dependent route to spectra has a practical advantage. A
+wavepacket computes only the part of the spectrum that it overlaps, with
+a resolution set by the length of the run, at the cost of propagation,
+never of diagonalization. For a two-dimensional grid with $10^5$ points,
+where a dense diagonalization is out of the question, a propagation of a
+few thousand steps gives dozens of levels.
+
+\section{The autocorrelation function}\label{sec:autocorrelation}
+
+The \emph{autocorrelation function} of a state is its overlap with its
+own past,
+\begin{equation}
+  C(t) = \braket{\psi(0)}{\psi(t)} = \matrixel{\psi(0)}{\ee^{-\ii\Ham t}}{\psi(0)}
+  = \sum_n \abs{c_n}^2\,\ee^{-\ii E_nt} ,
+  \label{eq:autocorrelation}
+\end{equation}
+with $c_n = \braket n{\psi(0)}$. Its Fourier transform is the
+\emph{spectrum} of the state,
+\begin{equation}
+  \sigma(E) = \frac{1}{2\pi}\int_{-\infty}^\infty C(t)\,\ee^{\ii Et}\,\dd t
+  = \sum_n\abs{c_n}^2\,\delta(E - E_n) ,
+  \label{eq:spectrum}
+\end{equation}
+a sum of lines at the eigenvalues, each weighted with the overlap of the
+state with the eigenstate. The modulus $\abs{C(t)}^2$ is the survival
+probability of \cref{sec:speed_limit}. Since $C(-t) = C(t)\cc$, a run to
+the time $T$ gives the autocorrelation on $[-T, T]$.
+
+The connection between the shape of $C(t)$ and that of $\sigma(E)$ is the
+key to reading spectra \parencite{Heller1981}. A wavepacket that leaves
+its initial position quickly has a rapidly decaying $\abs{C(t)}$ and
+therefore a broad spectral envelope; if it returns after the classical
+period $T_\mathrm{cl}$, $C(t)$ has a recurrence there, and the envelope
+splits into lines spaced by $2\pi/T_\mathrm{cl}$; if the recurrences decay,
+the lines are broadened. The \emph{short-time} dynamics sets the overall
+shape of the spectrum, and the \emph{long-time} dynamics its fine
+structure. This is how Heller explained the absorption spectra of
+molecules: the electronic transition places the ground vibrational state
+on the excited potential surface, and the spectrum is the Fourier
+transform of its autocorrelation function there. The width of the band
+is set by the slope of the excited surface, its vibrational progression
+by the period of the motion, and the widths of its lines by how quickly
+the packet escapes or spreads into other modes.
+
+\subsection{Finite runs and windows}
+
+A run of length $T$ gives $C(t)$ on $[-T, T]$, and the spectrum is the
+transform of $C(t)$ multiplied by a window $w(t)$ that falls to zero at
+$\pm T$. Each line becomes the transform of the window, with a width of
+about $2\pi/T$. Two lines closer than that merge. A rectangular window
+gives the narrowest lines but sidelobes that fall only as $1/(E - E_n)$; a
+smooth window such as the Hann window $w = \cos^2(\pi t/2T)$ suppresses
+the sidelobes at the cost of a line twice as wide. The \emph{Fourier
+uncertainty} $\Delta E\,T \gtrsim 2\pi$ is the price of the method.
+
+For a real initial state and a Hamiltonian that is real in position
+space (no magnetic field), time reversal gives $\psi(t)\cc = \psi(-t)$ and
+\begin{equation}
+  C(2t) = \braket{\psi(-t)}{\psi(t)} = \int\psi(x, t)^2\,\dd x ,
+  \label{eq:doubling}
+\end{equation}
+so a run to $T$ gives the autocorrelation to $2T$, which doubles the
+resolution for free \parencite[Chapter~7]{Tannor}.
+
+\subsection{Beyond the Fourier limit}
+
+If the spectrum consists of a few isolated lines, a run much shorter
+than $2\pi/\delta E$ still determines their positions, because $C(t)$ is a
+sum of a few complex exponentials and the problem is to fit their
+frequencies and amplitudes. The \emph{filter diagonalization} method of
+\textcite{WallNeuhauser1995}, refined by \textcite{MandelshtamTaylor1997}
+and implemented in the program \emph{harminv}, solves this fitting
+problem as a small generalized eigenvalue problem in a window of
+energies. It resolves lines closer than the Fourier limit when the signal
+is clean, and it gives the widths of resonances as the imaginary parts
+of complex frequencies.
+
+\section{Eigenstates by filtering}\label{sec:filtering}
+
+The same Fourier transform that gives the energies gives the
+eigenstates. Integrating the wavefunction against $\ee^{\ii Et}$ with a
+window,
+\begin{equation}
+  \psi_E(x) = \int_{-T}^{T} w(t)\,\ee^{\ii Et}\,\psi(x, t)\,\dd t
+  = \sum_n c_n\,\tilde w(E - E_n)\,\phi_n(x) ,
+  \label{eq:filter}
+\end{equation}
+projects the state onto the eigenstates near $E$; if $E$ is one of the
+eigenvalues and the window is long enough to separate it from its
+neighbours, $\psi_E \propto \phi_n$. This is the method of
+\textcite{FeitFleck1982}, who obtained the eigenstates of a
+two-dimensional anharmonic oscillator from a single propagation. It
+works for states that are hard to reach by diagonalization, such as
+high-lying states in two-dimensional billiards (\cref{ch:disorder_chaos}).
+
+\section{Imaginary time}\label{sec:imaginary_time}
+
+Replacing $t$ by $-\ii\tau$ turns the propagator into
+\begin{equation}
+  \ee^{-\Ham\tau}\ket{\psi} = \sum_nc_n\,\ee^{-E_n\tau}\ket n
+  = \ee^{-E_0\tau}\left[c_0\ket0 + \sum_{n > 0}c_n\,\ee^{-(E_n - E_0)\tau}\ket n\right] .
+  \label{eq:imaginary_time}
+\end{equation}
+All components decay, but the ground state decays slowest, so after
+renormalization any initial state with $c_0 \neq 0$ converges to the
+ground state, with an error that falls as $\ee^{-(E_1 - E_0)\tau}$
+\parencite{KosloffTalEzer1986}. The split-operator method applies
+unchanged with $\dt = -\ii\Delta\tau$: the phases become real damping
+factors, the norm is restored after each step, and the energy falls
+monotonically. Excited states follow by projecting out the states already
+found in each step (Gram--Schmidt), or by symmetry: an odd initial state
+converges to the lowest odd state.
+
+Imaginary-time propagation is the standard method for the ground states
+of nonlinear equations, where diagonalization does not apply: the ground
+state of a condensate in \cref{ch:nonlinear} is found this way. It
+converges slowly if the gap $E_1 - E_0$ is small, as in a double well,
+and higher-order splittings cannot be used because of their negative
+steps (\cref{sec:splitting}).
+
+\section{Tunneling splittings}\label{sec:tunneling_splitting}
+
+The simplest spectrum that dynamics reveals is a pair of levels.
+In a symmetric double well, the two lowest states are the symmetric and
+antisymmetric combinations $\phi_\pm = (\phi_\mathrm L \pm
+\phi_\mathrm R)/\sqrt2$ of states localized in the left and right wells,
+with energies $E_\pm = \bar E \mp \Delta/2$. A particle started in the
+left well,
+\begin{equation}
+  \psi(0) = \phi_\mathrm L = \frac{\phi_+ + \phi_-}{\sqrt2} , \qquad
+  P_\mathrm L(t) = \cos^2\left(\frac{\Delta t}{2}\right) ,
+  \label{eq:double_well}
+\end{equation}
+tunnels back and forth with the period $2\pi/\Delta$. The splitting is
+exponentially small in the barrier. The WKB approximation gives
+\parencite[§50, Problem~3]{LandauLifshitzQM}
+\begin{equation}
+  \Delta \approx \frac{\omega}{\pi}\exp\left(-\int_{-a}^a\abs{p(x)}\,\dd x\right) ,
+  \label{eq:wkb_splitting}
+\end{equation}
+where $\omega$ is the frequency of oscillation in one well and the
+integral of $\abs{p} = \sqrt{2(V - E)}$ runs under the barrier between
+the classical turning points. The tunneling time grows exponentially with
+the width and the square root of the height of the barrier: the
+ammonia molecule tunnels in about $10^{-11}$\,s, the inversion of a
+heavier molecule may take longer than the age of the universe, which is
+why chiral molecules exist. A weak asymmetry $\delta$ of the wells
+localizes the eigenstates once $\delta > \Delta$, and tunneling stops; a
+periodic drive can stop it too (\cref{sec:cdt}).
+
+\section{Wavepackets, revivals and the anharmonic spectrum}\label{sec:revivals}
+
+A wavepacket made of many levels around $\bar n$ reflects the
+\emph{local} structure of the spectrum. Expanding the energies about
+$\bar n$,
+\begin{equation}
+  E_n \approx E_{\bar n} + E'(n - \bar n) + \tfrac12E''(n - \bar n)^2 + \dots ,
+\end{equation}
+the linear term makes the packet move periodically with the classical
+period $T_\mathrm{cl} = 2\pi/\abs{E'}$; the quadratic term dephases the
+components, and the packet spreads around its orbit and seems to
+collapse. But at the \emph{revival time}
+\begin{equation}
+  T_\mathrm{rev} = \frac{4\pi}{\abs{E''}}
+  \label{eq:revival_time}
+\end{equation}
+the quadratic phases $\frac12E''(n - \bar n)^2T_\mathrm{rev} = 2\pi(n -
+\bar n)^2$ are all multiples of $2\pi$, and the packet is reassembled.
+At rational fractions of $T_\mathrm{rev}$ it appears as a superposition of
+a few copies, the \emph{fractional revivals}
+\parencite{Averbukh1989,Robinett2004}. Revivals are the temporal analogue
+of the Talbot effect of \cref{ch:interference}.
+
+A clean example is a diatomic molecule. Its vibrations are well described
+by the Morse potential $V(r) = D(1 - \ee^{-a(r - r_0)})^2$, whose
+levels, for a reduced mass $\mu$, are
+\begin{equation}
+  E_n = \omega\left(n + \tfrac12\right) - \frac{\omega^2}{4D}\left(n + \tfrac12\right)^2 ,
+  \qquad \omega = a\sqrt{2D/\mu} ,
+  \label{eq:morse_levels}
+\end{equation}
+so that $E'' = -\omega^2/(2D)$ and $T_\mathrm{rev} = 8\pi D/\omega^2$,
+independent of $\bar n$. A femtosecond pump pulse lifts the ground
+vibrational state onto an excited electronic surface, where it starts as
+a wavepacket at the inner turning point; a probe pulse delayed by $\tau$
+then ionizes or excites the molecule with a probability that depends on
+where the packet is. The signal against $\tau$ shows the vibrational
+period, the collapse and the revivals. Such \emph{pump--probe} experiments
+on iodine and on dissociating molecules made the motion of nuclei visible
+and founded femtochemistry \parencite{Zewail2000}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch03_morse}
+  \caption{A wavepacket in a Morse potential. (a) The modulus of the
+    autocorrelation function: recurrences at the vibrational period,
+    collapse, a half revival and the full revival at $T_\mathrm{rev} =
+    8\pi D/\omega^2$. (b) Its Fourier transform: the lines of the levels
+    overlapped by the packet; the ticks mark the energies \eqref{eq:morse_levels}.
+  }
+  \label{fig:morse}
+\end{figure}
+
+\begin{computebox}
+  \Notebook{03} obtains the spectrum and eigenstates of the harmonic
+  oscillator from a single run and finds the ground state in imaginary
+  time. \Notebook{09} measures the tunneling splitting of a double well
+  from the oscillation \eqref{eq:double_well} and compares it with
+  diagonalization and with \eqref{eq:wkb_splitting}. \Notebook{45}
+  follows a molecular wavepacket in a Morse potential, with its revivals
+  (\cref{fig:morse}), and simulates a pump--probe signal and a
+  time-of-flight measurement. Try resolving two lines of the double well
+  with a run shorter than $2\pi/\Delta$ using the harmonic inversion in
+  \ttt{so.analyzers}.
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite[Chapters~7 and~13]{Tannor} and \textcite{Heller1981} explain the
+time-dependent theory of spectroscopy; \textcite{HellerBook} develops it
+further. \textcite{Robinett2004} reviews revivals and fractional
+revivals. \textcite{MandelshtamTaylor1997} describe harmonic inversion,
+and \textcite{Razavy} treats tunneling in double wells in depth.
+
+\begin{problems}
+\item \emph{Spectrum of a coherent state.} Compute $C(t)$ for a coherent
+  state $\ket\alpha$ of the oscillator, and show that its spectrum is a
+  Poisson-weighted comb. What happens to the envelope if the initial
+  Gaussian has the wrong width?
+
+\item \emph{Windowing.} A spectrum has two lines of equal weight at
+  $E_1$ and $E_2 = E_1 + \delta$. For a run of length $T$, compare the
+  smallest $\delta$ that is resolved with a rectangular and with a Hann
+  window. Why may one still prefer the Hann window?
+
+\item \emph{The doubling trick.} Prove \eqref{eq:doubling}. Why does it
+  fail in a magnetic field, and why for a complex initial state such as a
+  moving Gaussian?
+
+\item \emph{Imaginary time.} Starting from a Gaussian of the wrong width
+  in the oscillator $V = \frac12x^2$, how many units of $\tau$ are needed to
+  reach the ground state energy to $10^{-10}$? How many for the first
+  excited state if the initial state is odd?
+
+\item \emph{WKB splitting.} For the double well $V = V_0(x^2/a^2 - 1)^2$,
+  evaluate \eqref{eq:wkb_splitting} with $\omega$ the harmonic frequency at
+  the minima and the barrier integral at the energy $\omega/2$. Compare
+  with the numbers of \notebook{09}.
+
+\item \emph{Morse revivals.} Derive the revival time of the Morse
+  oscillator from \eqref{eq:morse_levels}. For the iodine molecule in its
+  excited B state, $\omega \approx \SI{125}{cm^{-1}}$ and $D \approx
+  \SI{4400}{cm^{-1}}$ (in wavenumbers); estimate the vibrational period and the
+  revival time in picoseconds.
+
+\item \emph{Fractional revivals.} Show that at $t = T_\mathrm{rev}/2$
+  the quadratic phases $\pi(n - \bar n)^2$ are equivalent to a shift of the
+  linear phases by half a classical period for an integer $\bar n$. What
+  does the packet look like at $T_\mathrm{rev}/4$?
+\end{problems}

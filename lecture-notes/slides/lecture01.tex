@@ -1,0 +1,225 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{1}{The time-dependent Schrödinger equation}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Quantum mechanics as \alert{dynamics}: wavepackets that move, spread, tunnel, are driven
+    \item The equation, its propagator, and how probability flows
+    \item Two exactly solvable cases: the free particle and the harmonic oscillator
+    \item When does a wavepacket move like a classical particle? (Ehrenfest)
+    \item How fast can a quantum state change? (quantum speed limit)
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 1. Lab: \notebook{01}, \notebook{27}.}
+\end{frame}
+
+\begin{frame}{The equation}
+  \[
+    \ii\hbar\,\partial_t\psi(\vec r, t) = \Ham\psi
+    = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec r, t)\right]\psi
+    \qquad\text{(atomic units: } \Ham = -\tfrac12\nabla^2 + V\text{)}
+  \]
+  \begin{itemize}
+    \item \alert{first order} in time: $\psi(t_0)$ determines $\psi(t)$
+    \item \alert{linear}: superpositions of solutions are solutions
+    \item \alert{unitary}: $\Ham = \Ham^\dagger$ conserves $\int\abs\psi^2$
+  \end{itemize}
+  \pause
+  \begin{block}{The propagator}
+    \[
+      \ket{\psi(t)} = \Uop(t, t_0)\ket{\psi(t_0)}, \qquad
+      \Uop(t) = \ee^{-\ii\Ham t} = \sum_n\ee^{-\ii E_nt}\ket n\bra n
+    \]
+    All dynamics is interference of stationary states; every frequency is a difference $E_n - E_m$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Time-dependent Hamiltonians}
+  \[
+    \Uop(t, t_0) = \Tord\exp\left[-\ii\int_{t_0}^t\Ham(t')\,\dd t'\right]
+    = \lim_{\dt\to0}\ee^{-\ii\Ham(t_{N-1})\dt}\cdots\ee^{-\ii\Ham(t_0)\dt}
+  \]
+  \begin{itemize}
+    \item a long evolution is a product of short steps
+    \item numerics (Lecture 2) = a good approximation to one factor
+    \item Dyson series = expansion in powers of $\Ham$ (Lecture 8)
+  \end{itemize}
+  \pause
+  \medskip
+  Position representation: the kernel (Green's function)
+  \[
+    \psi(x, t) = \int K(x, t; x', t_0)\,\psi(x', t_0)\,\dd x' ,\qquad
+    K = \matrixel{x}{\Uop(t, t_0)}{x'} \;\sim\;\sum_\text{paths}\ee^{\ii S/\hbar}
+  \]
+\end{frame}
+
+\begin{frame}{Probability flows locally}
+  \[
+    \partial_t\rho + \nabla\cdot\vec j = 0 ,\qquad
+    \vec j = \frac{\hbar}{m}\Im(\psi\cc\nabla\psi)
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      Polar form $\psi = \sqrt\rho\,\ee^{\ii S/\hbar}$:
+      \[ \vec j = \rho\,\frac{\nabla S}{m} = \rho\,\vec v \]
+      \begin{itemize}
+        \item phase gradient = local velocity
+        \item transmission = $\int j(x_d, t)\,\dd t$ (Lecture 4)
+        \item Bohmian trajectories, superfluids (Lectures 6, 14)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{block}{Imaginary potential}
+        $V = V_\mathrm R - \ii W$:
+        \[ \partial_t\rho + \nabla\cdot\vec j = -2W\rho \]
+        a sink: absorbing boundaries.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The free particle}
+  In momentum space every plane wave just turns its phase:
+  \[
+    \tilde\psi(p, t) = \ee^{-\ii p^2t/2}\,\tilde\psi(p, 0)
+    \qquad\Longrightarrow\qquad
+    K_0(x, t; x', 0) = \frac{1}{\sqrt{2\pi\ii t}}\ee^{\ii(x - x')^2/2t}
+  \]
+  \begin{itemize}
+    \item $\abs{\tilde\psi(p)}^2$ never changes; the phases \alert{disperse}
+    \item local wavenumber of $K_0$: $(x - x')/t$, the classical velocity
+    \item phase of $K_0$ = classical action: semiclassics is exact here
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The spreading Gaussian}
+  \centering
+  \includegraphics[height=0.5\textheight]{ch01_free_spreading}
+  \[
+    \sigma(t) = \sigma\sqrt{1 + \left(\frac{\hbar t}{m\sigma^2}\right)^2}
+  \]
+  \raggedright Spreading is not loss of information: the packet is \alert{chirped}; fast components lead.
+\end{frame}
+
+\begin{frame}{How fast do things spread?}
+  Doubling time $t \approx \sqrt3\,m\sigma^2/\hbar$:
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    object & $\sigma$ & doubling time \\
+    \midrule
+    electron & \SI{0.1}{nm} & $\sim\SI{e-16}{s}$ \\
+    rubidium atom & \SI{1}{\micro m} & $\sim\SI{2}{ms}$ \\
+    C$_{60}$ & \SI{10}{nm} & $\sim\SI{2}{\micro s}$ \\
+    grain of sand, \SI{1}{mg} & \SI{1}{\micro m} & $\sim\SI{e16}{s}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  Problem 1.3: check these numbers.
+\end{frame}
+
+\begin{frame}{Time of flight: free motion becomes a Fourier transform}
+  For $t \gg L^2$ (packet size $L$):
+  \[
+    \abs{\psi(x, t)}^2 \approx \frac1t\,\abs{\tilde\psi\!\left(\frac xt\right)}^2
+  \]
+  \begin{itemize}
+    \item position after long flight = momentum distribution at the start
+    \item Fraunhofer limit of optics, with $t$ as the propagation distance
+    \item how cold atoms are imaged: switch off the trap, wait, take a picture
+    \item interference of a condensate released from a lattice: superfluid vs.\ Mott insulator
+      \parencite{Greiner2002}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ehrenfest's theorem}
+  \[
+    \firstderiv{\avg x}{t} = \avg p ,\qquad
+    \firstderiv{\avg p}{t} = -\avg{V'(x)}
+    = -V'(\avg x) - \tfrac12V'''(\avg x)\,(\Delta x)^2 - \dots
+  \]
+  \begin{itemize}
+    \item exact classical motion of the centre only for $V$ at most quadratic
+    \item otherwise the packet feels the force \alert{averaged over its width}
+    \item the time when this matters: the \alert{Ehrenfest time}
+      \begin{itemize}
+        \item integrable: grows as a power of $1/\hbar$
+        \item chaotic: only $\sim\lambda^{-1}\ln(S/\hbar)$ (Lecture 6)
+      \end{itemize}
+    \item mean values, not particles: a split packet has $\avg x$ inside the barrier
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quadratic potentials and coherent states}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      In a quadratic $V$, Gaussians stay Gaussian
+      \begin{itemize}
+        \item thawed Gaussians \parencite{Heller1975}
+        \item coherent states $\ket\alpha$: width $1/\sqrt\omega$, move on the classical orbit,
+          never change shape
+        \item other widths \alert{breathe} at $2\omega$: squeezed states
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \[
+        \ket\alpha = \ee^{-\abs\alpha^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\ket n
+      \]
+      \[
+        \ket{\alpha(t)} = \ee^{-\ii\omega t/2}\ket{\alpha\ee^{-\ii\omega t}}
+      \]
+      Equal level spacing:
+      \begin{itemize}
+        \item $\psi(T) = -\psi(0)$
+        \item $\psi(T/2) \propto \psi(-x, 0)$
+        \item $T/4$: a Fourier transform
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{How fast can a state change?}
+  Mandelstam--Tamm: for any observable, $\tau_A\,\Delta E \ge \hbar/2$. For the survival probability:
+  \[
+    \tau_\perp \ge \frac{\pi\hbar}{2\Delta E}
+    \qquad\text{(orthogonal state)},\qquad
+    P(t) = \abs{\braket{\psi(0)}{\psi(t)}}^2 = 1 - \frac{(\Delta E)^2t^2}{\hbar^2} + \dots
+  \]
+  \begin{itemize}
+    \item decay always starts \alert{quadratically}, never exponentially
+    \item exponential decay belongs to intermediate times (Lecture 8)
+    \item quadratic start $\Rightarrow$ quantum Zeno effect (Lecture 12)
+    \item a superposition $\ket0 + \ket1$ of the oscillator saturates the bound
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{01}: free Gaussian, width against $\sigma\sqrt{1 + t^2/\sigma^4}$, the chirp
+      \item Compare $\sigma = 0.3$ and $\sigma = 3$
+      \item Complex conjugate $\psi$ at $t = 5$: the packet runs back and refocuses. Why?
+      \item \Notebook{27}: draw walls and launch packets in 2d
+    \end{itemize}
+  \end{computeblock}
+  \begin{block}{Take-home}
+    The propagator turns energies into motion; probability flows with velocity $\nabla S$;
+    Gaussians in quadratic potentials are the bridge to classical mechanics.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite[Chapters 1--3]{Tannor}
+    \item \fullcite[Chapter 2]{Sakurai}
+    \item \fullcite{FeynmanHibbs}
+    \item \fullcite{Deffner2017}
+  \end{itemize}
+\end{frame}
+\end{document}

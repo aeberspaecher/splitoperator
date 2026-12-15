@@ -1,0 +1,110 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{6}{Phase space and the classical limit}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Wavefunctions as functions on phase space: Wigner and Husimi
+    \item Quantum vs.\ classical flow, and the Ehrenfest time
+    \item Semiclassical propagation
+    \item The wavefunction as a fluid: Madelung and Bohm
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 6. Lab: \notebook{11}, \notebook{36}.}
+\end{frame}
+
+\begin{frame}{The Wigner function}
+  \[
+    \Wig(x, p) = \frac{1}{2\pi}\int\psi\cc\!\left(x + \tfrac y2\right)\psi\!\left(x - \tfrac y2\right)\ee^{\ii py}\,\dd y
+  \]
+  \begin{itemize}
+    \item real, normalized; marginals $\abs{\psi(x)}^2$ and $\abs{\tilde\psi(p)}^2$
+    \item expectation values as phase-space averages \parencite{Wigner1932,Hillery1984}
+    \item can be \alert{negative}: Gaussians are the only positive pure states (Hudson)
+    \item cat state $\psi(x - x_0) + \psi(x + x_0)$: fringes $\cos(2px_0)$ at $x = 0$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Wigner, Husimi, and a spiral}
+  \centering
+  \includegraphics[width=0.9\linewidth]{ch06_wigner}
+  \raggedright\small
+  (a) cat state: positive peaks, fringes with negative values; (b) Husimi $Q = \abs{\braket{x, p}{\psi}}^2/2\pi$:
+  smooth and positive; (c) a packet in $V = x^4/4$, sheared into a spiral with interference between windings.
+\end{frame}
+
+\begin{frame}{Moyal equation}
+  \[
+    \partial_t\Wig = \underbrace{-p\,\partial_x\Wig + V'(x)\,\partial_p\Wig}_{\text{Liouville}}
+    \;-\;\frac{\hbar^2}{24}V'''(x)\,\partial_p^3\Wig + \dots
+  \]
+  \begin{itemize}
+    \item at most quadratic $V$: the Wigner function flows \alert{exactly} classically
+    \item anharmonic: shear into spirals, then interference, then revivals
+    \item chaotic: stretching $\ee^{\lambda t}$ into filaments until they reach $\hbar$:
+  \end{itemize}
+  \begin{block}{Ehrenfest time}
+    \[
+      t_\mathrm E \approx \frac1\lambda\ln\frac S\hbar
+    \]
+    Hyperion: $\sim$ 20 years, were it not for decoherence \parencite{ZurekPaz1995}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Semiclassical propagation}
+  Van Vleck: stationary phase of the path integral
+  \[
+    K_\mathrm{sc}(x, t; x') = \sum_\text{paths}\left(\frac{1}{2\pi\ii\hbar}\abs{\frac{\partial^2S}{\partial x\partial x'}}\right)^{1/2}
+    \ee^{\ii S/\hbar - \ii\nu\pi/2}
+  \]
+  \begin{itemize}
+    \item exact for quadratic $\Ham$; interference of classical paths included
+    \item practical: thawed and frozen Gaussians (Herman--Kluk) \parencite{HellerBook}
+    \item Gutzwiller trace formula: density of states from periodic orbits (Lecture 7)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The wavefunction as a fluid}
+  $\psi = \sqrt\rho\,\ee^{\ii S}$ \parencite{Madelung1927}:
+  \[
+    \partial_t\rho + \nabla\cdot(\rho\nabla S) = 0 ,\qquad
+    \partial_tS + \tfrac12(\nabla S)^2 + V + Q = 0 ,\qquad
+    Q = -\frac{\nabla^2\sqrt\rho}{2\sqrt\rho}
+  \]
+  \begin{itemize}
+    \item quantum potential: zero-point energy, spreading, quantum pressure of condensates
+    \item Bohm \parencite{Bohm1952}: particles move with $\dot{\vec x} = \vec j/\rho$
+      \begin{itemize}
+        \item $\abs\psi^2$-distributed positions stay so: same predictions
+        \item trajectories never cross: in the double slit, the side of the screen tells the slit
+          \parencite{Philippidis1979}
+        \item average photon trajectories from weak measurements \parencite{Kocsis2011}
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{11}: Wigner and Husimi functions; quantum vs.\ classical ensembles
+      \item \Notebook{36}: velocity field, quantum potential, Bohmian trajectories through a barrier and a double slit
+      \item A cat state in the oscillator: what happens to its fringes after a quarter period?
+    \end{itemize}
+  \end{computeblock}
+  \begin{block}{Take-home}
+    Negativity signals interference; quantum and classical flows agree until structure reaches $\hbar$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Hillery1984}
+    \item \fullcite{CaseAJP2008}
+    \item \fullcite{HellerBook}
+    \item \fullcite{Holland1993}
+  \end{itemize}
+\end{frame}
+\end{document}

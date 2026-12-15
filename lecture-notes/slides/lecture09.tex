@@ -1,0 +1,136 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{9}{Slow changes: adiabatic and geometric phases}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item The adiabatic theorem and its breakdown: Landau--Zener
+    \item Faster than adiabatic: shortcuts
+    \item Geometric phases: Berry, Aharonov--Bohm
+    \item Electrons in magnetic fields: Landau levels and chiral edges
+    \item Spin--orbit coupling and the Dirac equation
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 9. Lab: notebooks \nb{29}, \nb{23}, \nb{24}, \nb{33}, \nb{40}, \nb{47}.}
+\end{frame}
+
+\begin{frame}{The adiabatic theorem}
+  Instantaneous eigenstates $\Ham(t)\ket{n(t)} = E_n(t)\ket{n(t)}$:
+  \[
+    \braket m{\dot n} = \frac{\matrixel m{\dot\Ham}n}{E_n - E_m},\qquad
+    \text{adiabatic if }\abs{\matrixel m{\dot\Ham}n} \ll (E_n - E_m)^2
+  \]
+  \[
+    \ket{\psi(t)} = \ee^{-\ii\int E_n\dd t'}\,\ee^{\ii\gamma_n(t)}\ket{n(t)},\qquad
+    \gamma_n = \ii\int\braket n{\dot n}\,\dd t'
+  \]
+  \parencite{BornFock1928,Kato1950}. Uses: rapid adiabatic passage, STIRAP, lattice loading, adiabatic quantum computing.
+\end{frame}
+
+\begin{frame}{Landau--Zener}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \[
+        \Ham = \frac{\alpha t}{2}\sigma_z + \frac\Delta2\sigma_x
+      \]
+      \[
+        P_\mathrm{LZ} = \exp\left(-\frac{\pi\Delta^2}{2\alpha}\right)
+      \]
+      \small \parencite{Landau1932,Zener1932}
+      \begin{itemize}\small
+        \item slow: follow the adiabatic state
+        \item fast: jump across the gap
+        \item repeated passages interfere (Stückelberg)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \includegraphics[width=\linewidth]{ch09_landau_zener}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Shortcuts to adiabaticity}
+  Counterdiabatic driving \parencite{DemirplakRice2003,Berry2009}:
+  \[
+    \Ham_\mathrm{CD} = \ii\sum_n\left(\ket{\dot n}\bra n - \braket n{\dot n}\ket n\bra n\right)
+  \]
+  \begin{itemize}
+    \item cancels all non-adiabatic couplings: follow $\ket{n(t)}$ at any speed
+    \item Landau--Zener: a field along $\sigma_y$
+    \item invariants, scaling, optimal control \parencite{GueryOdelin2019}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Berry phase}
+  Around a closed loop $C$ in parameter space \parencite{Berry1984}:
+  \[
+    \gamma_n(C) = \ii\oint\braket{n}{\nabla_{\vec R}n}\cdot\dd\vec R = \iint_S\vec\Omega_n\cdot\dd\vec S
+  \]
+  \begin{itemize}
+    \item gauge invariant, independent of speed: geometry
+    \item spin $\frac12$: $\gamma = -\frac12\times$ solid angle (a monopole at $\vec B = 0$)
+    \item curvature concentrated at degeneracies
+    \item conical intersections: nuclear wavefunction changes sign \parencite{MeadTruhlar1979}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Aharonov--Bohm}
+  \[
+    \phi_\mathrm{AB} = \frac q\hbar\oint\vec A\cdot\dd\vec l = 2\pi\frac{\Phi}{\Phi_0},\qquad\Phi_0 = \frac hq
+  \]
+  \begin{itemize}
+    \item the particle never touches the field \parencite{AharonovBohm1959}
+    \item confirmed with a shielded toroidal magnet \parencite{Tonomura1986}
+    \item ring: $E_m = (m - \Phi/\Phi_0)^2/2R^2$, persistent currents, $\Phi_0$-periodic
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Landau levels and edges}
+  \begin{itemize}
+    \item $E_n = \omega_c(n + \frac12)$, one state per flux quantum
+    \item bulk: closed cyclotron orbits; edge: \alert{skipping orbits}, one direction only
+    \item chiral edge states cannot backscatter: they flow around obstacles
+    \item $\sigma_{xy} = \nu e^2/h$, $\nu$ = Chern number \parencite{vonKlitzing1980,Halperin1982}
+    \item neutral atoms: rotation (Coriolis), synthetic gauge fields
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Spin--orbit coupling and Dirac}
+  \[
+    \Ham_\mathrm D = c\,p\,\sigma_x + mc^2\sigma_z,\qquad E_\pm = \pm\sqrt{c^2p^2 + m^2c^4}
+  \]
+  \begin{itemize}
+    \item synthetic spin--orbit coupling in BECs \parencite{Lin2011}: packets split by spin
+    \item \alert{Zitterbewegung}: interference of $E_\pm$, frequency $2mc^2$
+      \parencite{Schroedinger1930}; seen with a trapped ion \parencite{Gerritsma2010}
+    \item \alert{Klein tunneling}: barriers above $2mc^2$ are transparent \parencite{Klein1929};
+      graphene \parencite{Katsnelson2006}
+    \item honeycomb lattices: Dirac cones \parencite{CastroNeto2009}
+    \item split operator: exponentiate the $2\times2$ matrix at each $p$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{29}: adiabatic following, Landau--Zener, a Berry phase
+      \item \Notebook{23}: Stern--Gerlach, conical intersection
+      \item \Notebook{24}, \notebook{33}: Landau levels, Aharonov--Bohm ring, Hall edges
+      \item \Notebook{40}, \notebook{47}: Zitterbewegung, Klein tunneling, honeycomb cones
+      \item Add a counterdiabatic field to the Landau--Zener sweep
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{ShapereWilczek}
+    \item \fullcite{XiaoChangNiu2010}
+    \item \fullcite{GueryOdelin2019}
+    \item \fullcite{Dalibard2011}
+  \end{itemize}
+\end{frame}
+\end{document}

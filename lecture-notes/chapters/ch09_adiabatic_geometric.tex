@@ -1,0 +1,311 @@
+\chapter{Slow changes: adiabatic and geometric phases}\label{ch:adiabatic}
+
+A pendulum whose string is shortened slowly keeps its action, not its
+energy; a spin in a magnetic field that slowly changes direction follows
+the field. Slowness is a resource in quantum mechanics as well. A system
+that starts in an eigenstate of a slowly changing Hamiltonian stays in
+the corresponding instantaneous eigenstate, and the only trace of the
+journey is a phase. This lecture develops the adiabatic theorem and its
+breakdown at avoided crossings, the Landau--Zener problem, and the ways
+to go faster than adiabatic without losing its benefits. It then turns to
+the phase: besides the expected dynamical phase, a state carried around a
+closed loop acquires a geometric phase, the Berry phase, of which the
+Aharonov--Bohm phase of a charge around a flux line is the most famous
+example. The lecture ends with electrons in magnetic fields, where these
+phases organize the quantum Hall effect, and with spin--orbit coupling and
+the Dirac equation, where the internal state and the motion are
+entangled.
+
+\section{The adiabatic theorem}\label{sec:adiabatic_theorem}
+
+Let $\Ham(t)$ have instantaneous eigenstates $\ket{n(t)}$ with energies
+$E_n(t)$, $\Ham(t)\ket{n(t)} = E_n(t)\ket{n(t)}$. Expanding $\ket{\psi(t)} =
+\sum_na_n(t)\ket{n(t)}$ and inserting into the Schrödinger equation gives
+\begin{equation}
+  \dot a_m = -\ii E_ma_m - \sum_n\braket{m}{\dot n}\,a_n ,
+  \qquad
+  \braket{m}{\dot n} = \frac{\matrixel{m}{\dot{\Ham}}{n}}{E_n - E_m}\quad (m \neq n) .
+  \label{eq:adiabatic_eom}
+\end{equation}
+The couplings between different instantaneous states are proportional to
+the rate of change of the Hamiltonian, divided by the gap. If
+\begin{equation}
+  \abs{\matrixel{m}{\dot{\Ham}}{n}} \ll (E_n - E_m)^2
+  \label{eq:adiabatic_condition}
+\end{equation}
+for all $m \neq n$, they can be neglected, and a system that starts in
+$\ket{n(0)}$ remains in $\ket{n(t)}$ \parencite{BornFock1928,Kato1950}. This
+is the \emph{adiabatic theorem}. The state acquires the phase
+\begin{equation}
+  \ket{\psi(t)} = \ee^{-\ii\int_0^tE_n(t')\,\dd t'}\,\ee^{\ii\gamma_n(t)}\ket{n(t)} ,
+  \qquad
+  \gamma_n(t) = \ii\int_0^t\braket{n(t')}{\dot n(t')}\,\dd t' .
+  \label{eq:adiabatic_phase}
+\end{equation}
+The first factor is the \emph{dynamical phase}. The second, which arises
+from the diagonal term $\braket n{\dot n}$ of \eqref{eq:adiabatic_eom}, was
+long thought removable by a choice of the phases of the eigenstates.
+Berry showed in 1984 that it is not, for a closed loop
+(\cref{sec:berry}).
+
+The adiabatic theorem is the basis of adiabatic state preparation:
+rapid adiabatic passage in NMR and optics, which inverts populations by
+sweeping the frequency of a drive through resonance; stimulated Raman
+adiabatic passage (STIRAP) in atoms and molecules; the loading of atoms
+into optical lattices; and adiabatic quantum computing, which prepares
+the ground state of a hard problem by slowly deforming an easy
+Hamiltonian into it.
+
+\section{Landau--Zener transitions}\label{sec:landau_zener}
+
+The adiabatic theorem fails where the gap closes. The generic case is an
+avoided crossing of two levels, described near the crossing by
+\begin{equation}
+  \Ham(t) = \frac{\alpha t}{2}\sigma_z + \frac{\Delta}{2}\sigma_x ,
+  \label{eq:landau_zener}
+\end{equation}
+whose diabatic states $\ket\uparrow$ and $\ket\downarrow$ have energies
+$\pm\alpha t/2$ that cross at $t = 0$, and whose adiabatic states are
+split by $\sqrt{\alpha^2t^2 + \Delta^2}$, with the minimal gap $\Delta$. A
+system that starts at $t \to -\infty$ in the lower adiabatic state ends
+at $t \to +\infty$ in the upper one, that is, makes a \emph{diabatic}
+transition and stays in its diabatic state, with the probability
+\begin{equation}
+  P_\mathrm{LZ} = \exp\left(-\frac{\pi\Delta^2}{2\alpha}\right)
+  \label{eq:lz_probability}
+\end{equation}
+\parencite{Landau1932,Zener1932}. The exponent is $\pi/2$ times the
+squared gap divided by the rate of change of the diabatic energy
+difference: slow sweeps follow the adiabatic state, fast sweeps jump
+across the gap (\cref{fig:landau_zener}). The result is exact for the
+model \eqref{eq:landau_zener} at infinite times, and it applies whenever a
+crossing is passed quickly compared with the time the levels need to
+cross over the scale of the gap. Repeated passages through the same
+crossing interfere, since the two paths acquire different dynamical
+phases between passages: this is Landau--Zener--Stückelberg
+interferometry \parencite{Shevchenko2010}.
+
+Landau--Zener transitions occur in atomic collisions, in the
+non-adiabatic dynamics of molecules at avoided crossings of potential
+surfaces, in Bloch oscillations, where the band gap is the minimal gap
+and the force sets the sweep rate (\cref{sec:bloch}), and in the
+Stern--Gerlach experiment, where the spin passes the zero of a magnetic
+field.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch09_landau_zener}
+  \caption{Landau--Zener transitions. (a) The population of the upper
+    adiabatic state during a sweep through the crossing
+    \eqref{eq:landau_zener} with $\Delta = 1$ and three sweep rates.
+    (b) The final probability of a diabatic transition against the sweep
+    rate (dots: numerical solution, line: \eqref{eq:lz_probability}).}
+  \label{fig:landau_zener}
+\end{figure}
+
+\subsection{Shortcuts to adiabaticity}
+
+Adiabatic processes are slow, and slowness costs coherence. A
+\emph{shortcut to adiabaticity} reaches the same final state in a short
+time. The cleanest construction, \emph{counterdiabatic} or transitionless
+driving, adds to $\Ham(t)$ the term
+\begin{equation}
+  \Ham_\mathrm{CD}(t) = \ii\sum_n\left(\ket{\dot n}\bra n
+  - \braket{n}{\dot n}\ket n\bra n\right) ,
+  \label{eq:counterdiabatic}
+\end{equation}
+which cancels exactly the non-adiabatic couplings of
+\eqref{eq:adiabatic_eom}, so that the system follows the instantaneous
+eigenstates of $\Ham(t)$ for any speed
+\parencite{DemirplakRice2003,Berry2009}. For the Landau--Zener problem
+$\Ham_\mathrm{CD}$ is a field along $\sigma_y$. Other shortcuts use
+invariants of the motion, or scale transformations: a harmonic trap
+can be expanded in a finite time without exciting its atoms if its
+frequency follows a prescribed path \parencite{GueryOdelin2019}. Optimal
+control, which shapes a pulse numerically to reach a target state
+(\notebook{42}), is a generalization.
+
+\section{The Berry phase}\label{sec:berry}
+
+Let the Hamiltonian depend on parameters $\vec R(t)$, which are carried
+slowly around a closed loop $C$. The geometric phase of
+\eqref{eq:adiabatic_phase} then depends only on the loop, not on how fast
+it is traversed,
+\begin{equation}
+  \gamma_n(C) = \ii\oint_C\braket{n(\vec R)}{\nabla_{\vec R}\,n(\vec R)}\cdot\dd\vec R
+  = \iint_S\vec\Omega_n\cdot\dd\vec S ,
+  \label{eq:berry_phase}
+\end{equation}
+where $\vec{\mathcal A}_n = \ii\braket n{\nabla_{\vec R}n}$ is the
+\emph{Berry connection} and $\vec\Omega_n = \nabla_{\vec R}\times\vec{\mathcal
+A}_n$ the \emph{Berry curvature} \parencite{Berry1984}. A change of the
+phases of the eigenstates, $\ket n \to \ee^{\ii\chi(\vec R)}\ket n$, changes
+the connection by a gradient, like a gauge transformation of a vector
+potential, but leaves the integral around a closed loop unchanged: the
+Berry phase is gauge invariant and observable.
+
+For a spin $\frac12$ in a magnetic field $\vec B$ whose direction is
+carried around a loop, the Berry curvature of the state aligned with the
+field is that of a magnetic monopole at $\vec B = 0$, and the Berry
+phase is minus half the solid angle that the loop subtends,
+\begin{equation}
+  \gamma_\uparrow = -\tfrac12\,\Omega_C .
+  \label{eq:spin_berry}
+\end{equation}
+A spin carried around the equator acquires the phase $-\pi$, a sign
+change. The monopole sits at the degeneracy $\vec B = 0$: Berry curvature
+is concentrated near degeneracies. In molecules, where the electronic
+states depend on the nuclear coordinates, a loop around a
+\emph{conical intersection} of two potential surfaces gives the
+electronic state a phase $\pi$, so that the nuclear wavefunction must
+change sign as well; this alters the vibrational spectrum and the
+selection of reaction paths (the molecular Aharonov--Bohm effect)
+\parencite{MeadTruhlar1979}.
+
+\section{The Aharonov--Bohm effect}\label{sec:aharonov_bohm}
+
+A charged particle moving around a long solenoid never enters its
+magnetic field, yet its wavefunction acquires the phase
+\begin{equation}
+  \phi_\mathrm{AB} = \frac{q}{\hbar}\oint\vec A\cdot\dd\vec l = \frac{q\Phi}{\hbar}
+  = 2\pi\frac{\Phi}{\Phi_0} ,
+  \qquad \Phi_0 = \frac{h}{q} ,
+  \label{eq:aharonov_bohm}
+\end{equation}
+where $\Phi$ is the enclosed flux and $\Phi_0$ the flux quantum
+\parencite{AharonovBohm1959}. It is the Berry phase of a particle in a
+box carried around the solenoid. Interference between paths on the two
+sides of the solenoid shifts by $\phi_\mathrm{AB}$, which was confirmed by
+electron holography with a toroidal magnet shielded by a superconductor
+\parencite{Tonomura1986}. The effect shows that the vector potential, not
+the field, enters quantum mechanics locally, and that the phase of a
+charged particle is a gauge-dependent quantity whose loop integrals are
+physical.
+
+On a ring of radius $R$ threading a flux $\Phi$, the energies are
+\begin{equation}
+  E_m = \frac{1}{2R^2}\left(m - \frac{\Phi}{\Phi_0}\right)^2 ,
+  \qquad m \in \Integers ,
+\end{equation}
+periodic in $\Phi$ with period $\Phi_0$. The ground state carries a
+\emph{persistent current} $-\partial E/\partial\Phi$ that oscillates with
+the flux, which has been measured in small metal rings. In a
+superconducting ring, the charge of a pair, $q = 2e$, sets the flux
+quantum $h/2e$.
+
+\section{Electrons in a magnetic field}\label{sec:landau_levels}
+
+A charged particle in a uniform magnetic field $B$ perpendicular to a
+plane moves on cyclotron orbits with the frequency $\omega_c = qB/m$.
+Quantum mechanically, its energies are the \emph{Landau levels}
+\begin{equation}
+  E_n = \omega_c\left(n + \tfrac12\right) ,
+\end{equation}
+each massively degenerate, with one state per flux quantum through the
+sample. A wavepacket in the bulk circles forever. At an edge, the
+cyclotron orbits are cut off and become \emph{skipping orbits} that
+advance along the edge in one direction only, set by the sign of the
+field. In the quantum picture, the Landau levels bend up at the edge, and
+each filled level contributes a channel that conducts in one direction.
+These \emph{chiral edge states} cannot backscatter, since there is no
+state moving the other way on the same edge; a packet sent along the edge
+flows around an obstacle rather than being reflected. They carry the
+quantized Hall conductance $\sigma_{xy} = \nu e^2/h$ of the integer
+quantum Hall effect \parencite{vonKlitzing1980,Halperin1982}, with the
+number of edge channels $\nu$, a topological invariant given by an integral
+of the Berry curvature over the Brillouin zone.
+
+For neutral atoms, the same physics appears in a rotating frame, where
+the Coriolis force plays the role of the Lorentz force
+(\cref{ch:nonlinear}), and in synthetic gauge fields created with lasers.
+
+\section{Spin--orbit coupling and the Dirac equation}\label{sec:spin_orbit}
+
+When the internal state of a particle is coupled to its momentum, the
+Hamiltonian becomes a matrix whose eigenstates depend on $\vec p$. Two
+cases are prominent. In a solid without inversion symmetry, and in cold
+atoms dressed by Raman lasers \parencite{Lin2011}, the spin of a particle
+couples to its momentum, for example as $\Ham = p^2/2 + \lambda p\sigma_z +
+\frac{\Omega}{2}\sigma_x$. Each spin component then moves in its own
+direction, a packet splits by spin as in a Stern--Gerlach experiment
+without a field gradient, and the dispersion has two minima.
+
+The one-dimensional \emph{Dirac equation} for a particle of mass $m$,
+\begin{equation}
+  \Ham_\mathrm D = c\,p\,\sigma_x + mc^2\sigma_z ,
+  \qquad E_\pm(p) = \pm\sqrt{c^2p^2 + m^2c^4} ,
+  \label{eq:dirac_1d}
+\end{equation}
+has a positive and a negative energy band. A wavepacket made of positive
+energy states moves normally, but one that contains both bands shows a
+trembling motion, the \emph{Zitterbewegung} predicted by
+\textcite{Schroedinger1930}, from the interference of the two bands, with
+the frequency $2mc^2$ and an amplitude of the order of the Compton
+wavelength. For electrons it is far too fast to observe, but it was
+seen in a quantum simulation with a trapped ion \parencite{Gerritsma2010}.
+A potential step higher than $2mc^2$ is transparent to a Dirac particle,
+since the positive energy states outside connect to the negative energy
+states inside: \emph{Klein tunneling} \parencite{Klein1929}. In graphene,
+whose electrons near the corners of the Brillouin zone obey a massless
+two-dimensional Dirac equation with $c$ replaced by the Fermi velocity,
+Klein tunneling makes potential barriers transparent at normal incidence
+\parencite{Katsnelson2006,CastroNeto2009}. The Dirac cones themselves
+appear in any honeycomb lattice, and a wavepacket in one shows the
+conical diffraction and Zitterbewegung of the Dirac equation. The split
+operator method handles these matrix Hamiltonians as well, since the
+kinetic part, now a $2\times2$ matrix in momentum space, can be
+exponentiated exactly at each $p$.
+
+\begin{computebox}
+  \Notebook{29} follows the adiabatic theorem in a slowly deformed well,
+  measures Landau--Zener probabilities and accumulates a Berry phase.
+  \Notebook{23} treats internal states: Landau--Zener with a moving
+  packet, Stern--Gerlach and a conical intersection. \Notebook{24}
+  computes Landau levels and the Aharonov--Bohm spectrum of a ring;
+  \notebook{33} launches packets along quantum Hall edges and around
+  obstacles. \Notebook{40} shows spin--orbit splitting, Zitterbewegung
+  and Klein tunneling, and \notebook{47} the Dirac cones of a honeycomb
+  lattice. Try a counterdiabatic field for the Landau--Zener sweep in
+  \notebook{29}.
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{ShapereWilczek} collect the classic papers on geometric phases,
+and \textcite{XiaoChangNiu2010} review Berry phases in solids.
+\textcite{Shevchenko2010} review Landau--Zener--Stückelberg
+interferometry, \textcite{GueryOdelin2019} shortcuts to adiabaticity, and
+\textcite{Dalibard2011} artificial gauge fields for neutral atoms.
+\textcite{Thaller2005} visualizes Dirac wavepackets, and
+\textcite{CastroNeto2009} is the standard review of graphene.
+
+\begin{problems}
+\item \emph{Adiabatic condition.} For a harmonic oscillator whose
+  frequency changes as $\omega(t)$, use \eqref{eq:adiabatic_condition} to
+  find the condition for staying in the ground state. Which matrix
+  elements of $\dot\Ham$ are nonzero?
+
+\item \emph{Landau--Zener.} For a sweep with $\Delta = 1$, what rate
+  $\alpha$ gives a diabatic probability of \SI{1}{\percent}? Of
+  \SI{99}{\percent}? Verify with \notebook{29}.
+
+\item \emph{Counterdiabatic driving.} Show that for the two-level
+  Hamiltonian \eqref{eq:landau_zener}, \eqref{eq:counterdiabatic} is
+  $\frac{\dot\theta}{2}\sigma_y$ with $\tan\theta = \Delta/(\alpha t)$.
+  Sketch its strength as a function of time.
+
+\item\label{prob:spin_berry} \emph{Berry phase of a spin.} Derive
+  \eqref{eq:spin_berry} by computing the Berry connection of
+  $\ket\uparrow_{\uvec n} = (\cos\frac\theta2, \ee^{\ii\phi}\sin\frac\theta2)$
+  and integrating it around a circle of constant $\theta$.
+
+\item \emph{Aharonov--Bohm ring.} Draw the energies of the lowest states
+  on a ring as a function of $\Phi/\Phi_0$. Compute the persistent
+  current of the ground state for one particle, and for $N$ spinless
+  fermions.
+
+\item \emph{Zitterbewegung.} For the Dirac Hamiltonian
+  \eqref{eq:dirac_1d}, compute $\dot x = \ii\commutator{\Ham_\mathrm D}{x}$ and
+  show that the velocity is $c\sigma_x$, whose eigenvalues are $\pm c$.
+  Solve the Heisenberg equations to find the oscillating part of $x(t)$.
+\end{problems}

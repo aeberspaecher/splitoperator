@@ -1,0 +1,134 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{3}{From dynamics to spectra}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item An energy is a frequency: spectra are Fourier transforms of motion
+    \item Autocorrelation functions and how to read them
+    \item Eigenstates by filtering, ground states in imaginary time
+    \item Tunneling splittings in a double well
+    \item Revivals: the spectrum's fingerprint in the motion (molecules, pump--probe)
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 3. Lab: \notebook{03}, \notebook{09}, \notebook{45}.}
+\end{frame}
+
+\begin{frame}{The autocorrelation function}
+  \[
+    C(t) = \braket{\psi(0)}{\psi(t)} = \sum_n\abs{c_n}^2\ee^{-\ii E_nt}
+    \quad\xrightarrow{\ \text{FT}\ }\quad
+    \sigma(E) = \sum_n\abs{c_n}^2\,\delta(E - E_n)
+  \]
+  \begin{itemize}
+    \item lines at the eigenvalues, weighted by the overlap with the state
+    \item only the part of the spectrum the packet touches; no diagonalization
+    \item $\abs{C(t)}^2$ = survival probability
+  \end{itemize}
+  \begin{block}{Reading spectra \parencite{Heller1981}}
+    short-time decay of $C$ $\leftrightarrow$ envelope of $\sigma$ \quad
+    recurrences at $T_\mathrm{cl}$ $\leftrightarrow$ lines spaced $2\pi/T_\mathrm{cl}$ \quad
+    decay of recurrences $\leftrightarrow$ line widths
+  \end{block}
+\end{frame}
+
+\begin{frame}{Finite runs}
+  \begin{itemize}
+    \item run of length $T$: lines of width $\sim2\pi/T$ \alert{(Fourier uncertainty)}
+    \item windows: rectangle (narrow, sidelobes) vs.\ Hann (clean, twice as wide)
+    \item real $\psi_0$, real $\Ham$: $C(2t) = \int\psi(x, t)^2\,\dd x$ --- twice the resolution for free
+    \item a few clean lines: \alert{harmonic inversion} beats the Fourier limit
+      \parencite{MandelshtamTaylor1997}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Eigenstates and ground states}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Filtering} \parencite{FeitFleck1982}
+      \[
+        \psi_E(x) = \int w(t)\,\ee^{\ii Et}\psi(x, t)\,\dd t \propto \phi_n
+      \]
+      for $E = E_n$ and a long enough window.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Imaginary time} $t \to -\ii\tau$
+      \[
+        \ee^{-\Ham\tau}\psi \propto c_0\phi_0 + \sum_{n>0}c_n\ee^{-(E_n - E_0)\tau}\phi_n
+      \]
+      \begin{itemize}\small
+        \item renormalize each step; converges as $\ee^{-(E_1 - E_0)\tau}$
+        \item excited states: project out the lower ones
+        \item ground states of the GPE (Lecture 14)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tunneling splittings}
+  Symmetric double well: $\phi_\pm = (\phi_\mathrm L \pm \phi_\mathrm R)/\sqrt2$, split by $\Delta$
+  \[
+    \psi(0) = \phi_\mathrm L \quad\Rightarrow\quad P_\mathrm L(t) = \cos^2\frac{\Delta t}{2}
+  \]
+  WKB \parencite[§50]{LandauLifshitzQM}:
+  \[
+    \Delta \approx \frac{\omega}{\pi}\exp\left(-\int_{-a}^a\abs{p(x)}\,\dd x\right)
+  \]
+  \begin{itemize}
+    \item exponentially sensitive to width and height
+    \item ammonia: $\sim\SI{e-11}{s}$; heavy chiral molecules: never --- chirality exists
+    \item asymmetry $\delta > \Delta$ localizes; a drive can stop it too (Lecture 10)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Revivals}
+  Expand around the mean level $\bar n$:
+  \[
+    E_n \approx E_{\bar n} + E'(n - \bar n) + \tfrac12E''(n - \bar n)^2
+  \]
+  \begin{itemize}
+    \item $T_\mathrm{cl} = 2\pi/\abs{E'}$: classical motion
+    \item $E''$: dephasing, apparent collapse
+    \item revival at $T_\mathrm{rev} = 4\pi/\abs{E''}$; fractional revivals at rational fractions
+      \parencite{Averbukh1989,Robinett2004}
+  \end{itemize}
+  Morse oscillator: $E_n = \omega(n + \frac12) - \frac{\omega^2}{4D}(n + \frac12)^2$,
+  \ $T_\mathrm{rev} = 8\pi D/\omega^2$.
+\end{frame}
+
+\begin{frame}{A molecular wavepacket}
+  \centering
+  \includegraphics[width=0.85\linewidth]{ch03_morse}
+  \raggedright
+  \begin{itemize}
+    \item pump: ground state lifted to an excited surface; probe: where is the packet now?
+    \item femtochemistry: nuclear motion made visible \parencite{Zewail2000}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{03}: oscillator spectrum and eigenstates from one run; imaginary time
+      \item \Notebook{09}: tunneling splitting vs.\ diagonalization and WKB
+      \item \Notebook{45}: Morse wavepacket, pump--probe, time of flight
+      \item Resolve the double-well doublet with a run shorter than $2\pi/\Delta$ (harmonic inversion)
+    \end{itemize}
+  \end{computeblock}
+  \begin{block}{Take-home}
+    Short times shape the spectrum, long times resolve it; imaginary time finds ground states.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite[Chapters 7 and 13]{Tannor}
+    \item \fullcite{Heller1981}
+    \item \fullcite{Robinett2004}
+    \item \fullcite{MandelshtamTaylor1997}
+  \end{itemize}
+\end{frame}
+\end{document}

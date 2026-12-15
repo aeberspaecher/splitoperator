@@ -1,0 +1,248 @@
+\chapter{Time-dependent perturbations}\label{ch:perturbation}
+
+So far the Hamiltonian has not depended on time, and all dynamics came
+from the initial state. From now on the Hamiltonian itself changes: a
+laser drives an atom, a magnetic field rotates, a trap is moved or
+shaken. This part of the course treats such \emph{time-dependent
+Hamiltonians} in four regimes: weak perturbations in this lecture, slow
+changes in \cref{ch:adiabatic}, periodic driving in \cref{ch:periodic},
+and strong fields in \cref{ch:strong_fields}.
+
+Time-dependent perturbation theory is the oldest of these tools. Dirac
+developed it in 1927 to treat the emission and absorption of light, and
+it gives the transition rates of spectroscopy, the golden rule of
+scattering and decay, and the selection rules of atomic physics. Its
+limits are equally instructive: a resonant drive, however weak, defeats
+it after a while, and the result is the Rabi oscillation of a two-level
+system, the basic operation of every quantum computer.
+
+\section{The interaction picture and the Dyson series}\label{sec:interaction_picture}
+
+Let $\Ham(t) = \Ham_0 + \op V(t)$, where $\Ham_0$ has eigenstates $\ket n$
+with energies $E_n$, and $\op V(t)$ is small. Expanding the state in the
+eigenstates of $\Ham_0$ with their free phases split off,
+\begin{equation}
+  \ket{\psi(t)} = \sum_n c_n(t)\,\ee^{-\ii E_nt}\ket n ,
+\end{equation}
+the Schrödinger equation becomes
+\begin{equation}
+  \ii\,\dot c_f = \sum_n V_{fn}(t)\,\ee^{\ii\omega_{fn}t}\,c_n ,
+  \qquad \omega_{fn} = E_f - E_n ,
+  \label{eq:interaction_eom}
+\end{equation}
+with $V_{fn} = \matrixel f{\op V}n$. This is the \emph{interaction
+picture}: the coefficients change only because of the perturbation, and
+the free evolution is carried by the basis. Integrating
+\eqref{eq:interaction_eom} iteratively gives the \emph{Dyson series}. For
+a system that starts in $\ket i$, the first-order amplitude is
+\begin{equation}
+  c_f^{(1)}(t) = -\ii\int_{0}^tV_{fi}(t')\,\ee^{\ii\omega_{fi}t'}\,\dd t' ,
+  \label{eq:first_order}
+\end{equation}
+the Fourier component of the perturbation at the transition frequency.
+A perturbation that is smooth in time on the scale of $1/\omega_{fi}$ has
+small Fourier components there and causes no transitions; this is the
+adiabatic limit of \cref{ch:adiabatic}. A sudden kick contains all
+frequencies and excites everything that its matrix elements allow.
+
+\section{Harmonic perturbations and the golden rule}\label{sec:golden_rule}
+
+For a harmonic perturbation $\op V(t) = \op F\ee^{-\ii\omega t} + \op
+F^\dagger\ee^{\ii\omega t}$ switched on at $t = 0$, the absorption term of
+\eqref{eq:first_order} gives
+\begin{equation}
+  P_{i\to f}(t) = \abs{F_{fi}}^2\,
+  \frac{\sin^2(\Delta t/2)}{(\Delta/2)^2} , \qquad
+  \Delta = \omega_{fi} - \omega .
+  \label{eq:sinc_squared}
+\end{equation}
+As a function of the detuning $\Delta$, this is a peak of height $\abs{F_{fi}}^2t^2$
+and width $\sim 2\pi/t$, whose area grows linearly with $t$
+(\cref{fig:perturbation}a). On resonance the probability grows
+quadratically, which cannot last; the growth is limited either by
+depletion of the initial state, which leads to the Rabi oscillations of
+\cref{sec:rabi}, or, if the final states form a continuum, by the
+narrowing of the peak. In the second case, for $t$ long compared with
+the inverse width of the continuum,
+\begin{equation}
+  \frac{\sin^2(\Delta t/2)}{(\Delta/2)^2} \to 2\pi t\,\delta(\Delta) ,
+\end{equation}
+and summing over the final states with the density of states $\rho(E_f)$
+gives a constant \emph{rate},
+\begin{equation}
+  \Gamma_{i\to f} = 2\pi\abs{F_{fi}}^2\,\rho(E_f)\Big|_{E_f = E_i + \omega} ,
+  \label{eq:golden_rule}
+\end{equation}
+Fermi's \emph{golden rule}, which Dirac derived and Fermi named
+\parencite{Dirac1927,Fermi1950}. It holds for times long compared with
+the inverse bandwidth of the continuum, and short compared with $1/\Gamma$,
+where the initial state is depleted. The golden rule gives the rate of
+photoionization, the rate of spontaneous emission (with the density of
+states of the electromagnetic field), the cross sections of the Born
+approximation, and the rate of beta decay, for which Fermi used it.
+
+\subsection{Decay and line shapes}
+
+The golden rule predicts that the initial state decays exponentially,
+$\abs{c_i}^2 = \ee^{-\Gamma t}$, while the result of the next order of
+perturbation theory, on which it rests, grows linearly. Weisskopf and
+Wigner showed how to reconcile the two: assuming that the amplitude of
+the initial state decays exponentially and solving
+\eqref{eq:interaction_eom} self-consistently, the excited state of an atom
+decays as $\ee^{-\Gamma t/2}$ in amplitude, and the emitted light has a
+Lorentzian spectrum of width $\Gamma$ \parencite{WeisskopfWigner1930}.
+The exponential is valid at intermediate times only: at very short times
+the decay is quadratic (\cref{sec:speed_limit}), and at very long times
+it turns into a power law because the continuum has a lower edge.
+
+A spectral line thus has several widths. Its \emph{natural} width
+$\Gamma$ comes from the decay of the excited state, its
+\emph{transit-time} or Fourier width $\sim 1/t$ from the finite
+interaction time \eqref{eq:sinc_squared}, and its \emph{power-broadened}
+width from the saturation of the transition by strong driving, which
+follows in \cref{sec:rabi}. Doppler and collisional broadening add
+further widths in gases.
+
+\section{Pulses and selection rules}\label{sec:pulses}
+
+A laser pulse $\vec E(t) = \vec\eps\,\mathcal E(t)\cos(\omega t)$ couples to
+an atom through the dipole interaction $\op V = -\op{\vec d}\cdot\vec
+E(t)$ in the length gauge, with the dipole operator $\op{\vec d} =
+-\op{\vec r}$ of an electron. By \eqref{eq:first_order}, the
+first-order excitation probability of a short pulse is
+\begin{equation}
+  P_{i\to f} = \abs{\vec\eps\cdot\vec d_{fi}}^2\,
+  \abs{\frac12\int\mathcal E(t)\,\ee^{\ii(\omega_{fi} - \omega)t}\,\dd t}^2 ,
+  \label{eq:pulse_excitation}
+\end{equation}
+the square of the dipole matrix element times the spectral intensity of
+the pulse at the transition frequency. The matrix elements produce the
+\emph{selection rules}: for the electric dipole, the parity must change
+and the angular momentum change by $\Delta\ell = \pm1$, with $\Delta m =
+0$ for linear and $\Delta m = \pm1$ for circular polarization along the
+quantization axis. A pulse much shorter than the period $2\pi/\omega_{fi}$
+acts as a kick, $\ee^{\ii\vec q\cdot\op{\vec r}}$, which excites states
+by the Franck--Condon-like overlap $\matrixel f{\ee^{\ii\vec q\cdot\op{\vec
+r}}}i$; this is how half-cycle pulses and the fast collisions of
+\cref{ch:strong_fields} excite Rydberg atoms.
+
+\section{Rabi oscillations}\label{sec:rabi}
+
+If the drive is resonant with one transition and far from all others,
+only two states take part, and the problem can be solved exactly without
+perturbation theory. With $\ket g$ and $\ket e$ separated by $\omega_0$, a
+drive $\op V = \Omega\cos(\omega t)\,(\ket e\bra g + \ket g\bra e)$ and the
+detuning $\Delta = \omega - \omega_0$, \eqref{eq:interaction_eom} contains
+terms that oscillate at $\Delta$ and at $\omega + \omega_0$. Dropping the
+fast ones, the \emph{rotating-wave approximation} (RWA), valid for
+$\Omega, \abs\Delta \ll \omega_0$, leaves a time-independent problem in
+the frame rotating with the drive,
+\begin{equation}
+  \Ham_\mathrm{RWA} = -\frac\Delta2\sigma_z + \frac\Omega2\sigma_x ,
+  \label{eq:rwa}
+\end{equation}
+whose solution starting in $\ket g$ is
+\begin{equation}
+  P_e(t) = \frac{\Omega^2}{\Omega^2 + \Delta^2}
+  \sin^2\left(\frac{\sqrt{\Omega^2 + \Delta^2}}{2}\,t\right)
+  \label{eq:rabi}
+\end{equation}
+\parencite{Rabi1937}. On resonance the population oscillates completely
+between the two states at the \emph{Rabi frequency} $\Omega$; off
+resonance, it oscillates faster and less completely
+(\cref{fig:perturbation}b). For $\Omega t \ll 1$, \eqref{eq:rabi}
+reduces to the perturbative \eqref{eq:sinc_squared}, and the Lorentzian
+factor in front gives the power broadening: the line width of a
+saturated transition is $\sqrt{\Omega^2 + \Gamma^2}$ rather than $\Gamma$.
+
+A pulse of area $\int\Omega\,\dd t = \pi$, a \emph{$\pi$ pulse}, inverts
+the populations, a $\pi/2$ pulse creates an equal superposition. In the
+picture of the \emph{Bloch sphere}, the state $\cos(\theta/2)\ket g +
+\ee^{\ii\phi}\sin(\theta/2)\ket e$ is a vector on the unit sphere that
+precesses about the axis $(\Omega, 0, -\Delta)$ of the rotating-frame
+Hamiltonian, and every pulse is a rotation. Two $\pi/2$ pulses separated
+by a free evolution of duration $T$ form a \emph{Ramsey interferometer},
+whose fringes in $\Delta$ have the width $\pi/T$ instead of the width
+$\Omega$ of a single pulse; atomic clocks are built on this principle.
+The spin echo of \cref{sec:spin_echo} adds a $\pi$ pulse in the middle.
+
+Beyond the RWA, the counter-rotating terms shift the resonance by
+$\Omega^2/(4\omega_0)$, the Bloch--Siegert shift, and for strong driving
+the two-level system enters the Floquet regime of \cref{ch:periodic}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch08_rabi}
+  \caption{(a) First-order transition probability \eqref{eq:sinc_squared},
+    divided by $t^2$, against the detuning for three interaction times:
+    the peak narrows as $2\pi/t$, and its area grows as $t$. (b) Rabi
+    oscillations \eqref{eq:rabi} on resonance and at $\Delta = \Omega$
+    and $2\Omega$ (lines), compared with the exact solution without the
+    rotating-wave approximation for $\Omega = 0.1\,\omega_0$ (dots).}
+  \label{fig:perturbation}
+\end{figure}
+
+\section{Rabi oscillations in a double well}\label{sec:rabi_double_well}
+
+The two-level picture applies to any pair of states that a drive
+isolates. In the double well of \cref{sec:tunneling_splitting}, the
+symmetric and antisymmetric states $\phi_\pm$ are split by the tunneling
+splitting $\Delta$, and a force $F\cos(\omega t)\,x$ with $\omega \approx \Delta$
+couples them with the matrix element $F\matrixel{\phi_+}x{\phi_-}
+\approx Fa$, where $a$ is the distance of the minima from the centre.
+The resulting Rabi oscillations transfer the particle between symmetric
+and antisymmetric states; they can be watched in position space as a
+slowly modulated tunneling oscillation. Since the matrix element is large
+and the splitting small, the RWA fails quickly here, which makes the
+double well a good laboratory for the limits of perturbation theory.
+
+\begin{computebox}
+  \Notebook{28} compares the numerical excitation of an oscillator and a
+  double well by pulses of different lengths with
+  \eqref{eq:first_order}, shows the narrowing of
+  \eqref{eq:sinc_squared} and the golden rule for ionization of a
+  shallow well. \Notebook{09} drives Rabi oscillations between the two
+  lowest states of the double well. \Notebook{21} drives a model atom and
+  shows Rabi oscillations between its two lowest states before ionization
+  sets in. Try increasing the drive until the first-order prediction fails
+  by \SI{10}{\percent}; how does that compare with $\Omega t \approx 1$?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite[Chapter~5]{Sakurai} and \textcite[Chapter~XIII]{CohenTannoudji}
+treat time-dependent perturbation theory; \textcite{Foot2005} and
+\textcite{AllenEberly} the two-level atom and its line shapes.
+\textcite{CohenTannoudjiAtomPhoton} discuss the Weisskopf--Wigner theory
+and the limits of exponential decay.
+
+\begin{problems}
+\item \emph{Sudden kick.} A harmonic oscillator in its ground state is
+  kicked, $\op V = q\,\hx\,\delta(t)$. Find the exact final state and
+  compare the excitation probabilities with first-order perturbation
+  theory. For which $q$ does the first order fail?
+
+\item\label{prob:gaussian_pulse} \emph{A Gaussian pulse.} A force
+  $F(t) = F_0\ee^{-t^2/\tau^2}\cos\omega t$ acts on the ground state of an
+  oscillator of frequency $\omega_0$. Compute the first-order excitation
+  probability of $\ket1$ and discuss the limits $\omega_0\tau \gg 1$ and
+  $\omega_0\tau \ll 1$.
+
+\item \emph{Golden rule.} Use \eqref{eq:golden_rule} to compute the
+  ionization rate of a particle bound in a one-dimensional
+  $\delta$-potential, $V = -\alpha\delta(x)$, by a weak force $F\cos(\omega
+  t)\,x$. At which frequency is the rate largest?
+
+\item \emph{Rabi formula.} Derive \eqref{eq:rabi} from \eqref{eq:rwa}.
+  Show that it reduces to \eqref{eq:sinc_squared} for $\Omega t \ll 1$.
+
+\item \emph{Ramsey fringes.} Compute the excited-state probability after
+  two $\pi/2$ pulses of duration $\tau$ separated by a free evolution of
+  duration $T \gg \tau$, as a function of the detuning. What sets the width
+  of the central fringe?
+
+\item \emph{Bloch--Siegert.} Expand the exact Floquet solution of the
+  driven two-level system (\cref{ch:periodic}) or use second-order
+  perturbation theory in the counter-rotating term to show that the
+  resonance is shifted by $\Omega^2/(4\omega_0)$.
+\end{problems}
