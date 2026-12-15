@@ -21,6 +21,12 @@ mechanical one, $\mathbf v = \operatorname{Im}(\nabla\psi/\psi) - w(-y, x)$
 with $w = \Omega + B/2$ (``grid.lz_coefficient``), the vector potential of
 the symmetric gauge.
 
+On the grids of ``so.multicomponent`` (a spin or internal states), the
+velocity is the current summed over the components divided by the total
+density, $\mathbf v = \sum_i\operatorname{Im}(\psi_i^*\nabla\psi_i)/
+\sum_i|\psi_i|^2$, the guidance law of a particle with internal states
+(without the spin term of the Pauli current).
+
 The fields use spectral derivatives on the periodic grid. They are
 singular at nodes of $\psi$, where the density is zero; there, a small
 fraction ``eps`` of the largest density regularizes the division.
@@ -60,10 +66,19 @@ def _wavenumbers(grid):
 
 
 def _gradient(grid, f):
-    """Spectral gradient of the array f, one array per axis."""
+    """Spectral gradient of the array f, one array per axis; the leading axis of components (if f has one more
+    dimension than the grid) is left alone."""
 
-    F = np.fft.fftn(f)
-    return [np.fft.ifftn(1j * k * F) for k in _wavenumbers(grid)]
+    axes = tuple(range(f.ndim - grid.dim, f.ndim))
+    F = np.fft.fftn(f, axes=axes)
+    return [np.fft.ifftn(1j * k * F, axes=axes) for k in _wavenumbers(grid)]
+
+
+def _components(grid, psi):
+    """psi with a leading axis of components: one component for the plain grids."""
+
+    psi = np.asarray(grid.psi if psi is None else psi)
+    return psi if psi.ndim == grid.dim + 1 else psi[None]
 
 
 def velocity_field(grid, psi=None, eps=1e-10):
@@ -71,10 +86,11 @@ def velocity_field(grid, psi=None, eps=1e-10):
 
     Parameters
     ----------
-    grid : Grid1d, Grid2d or Grid3d
+    grid : Grid1d, Grid2d, Grid3d, MultiGrid1d or MultiGrid2d
         The grid; its current wavefunction is used unless ``psi`` is given.
     psi : array, optional
-        Wavefunction on the grid.
+        Wavefunction on the grid, with a leading axis of components on
+        the multi-component grids.
     eps : float, optional
         Regularization at nodes, relative to the largest density.
 
@@ -84,10 +100,10 @@ def velocity_field(grid, psi=None, eps=1e-10):
         In 1d the velocity $v(x)$, otherwise one array per component.
     """
 
-    psi = np.asarray(grid.psi if psi is None else psi)
-    rho = np.abs(psi) ** 2
+    psi = _components(grid, psi)
+    rho = np.sum(np.abs(psi) ** 2, axis=0)
     rho_reg = rho + eps * rho.max()
-    v = [np.imag(np.conj(psi) * d) / rho_reg for d in _gradient(grid, psi)]
+    v = [np.sum(np.imag(np.conj(psi) * d), axis=0) / rho_reg for d in _gradient(grid, psi)]
     w = getattr(grid, "lz_coefficient", 0.0)
     if w and grid.dim == 2:
         v[0] = v[0] + w * grid.Y
@@ -102,9 +118,12 @@ def quantum_potential(grid, psi=None, eps=1e-10):
     \frac{|\nabla\rho|^2}{8\rho^2}$, which avoids derivatives of $|\psi|$
     (not smooth at nodes); ``eps`` regularizes the division where the
     density vanishes, so $Q$ is meaningful only where $\rho$ is not tiny.
+    One-component grids only.
     """
 
     psi = np.asarray(grid.psi if psi is None else psi)
+    if psi.ndim != grid.dim:
+        raise ValueError("quantum_potential needs a one-component wavefunction")
     rho = np.abs(psi) ** 2
     rho_reg = rho + eps * rho.max()
     grad = [np.real(g) for g in _gradient(grid, rho)]
@@ -177,7 +196,7 @@ class BohmTrajectories(Analyzer):
 
         rng = np.random.default_rng(rng)
         lower, extent, samples = _geometry(grid)
-        rho = np.abs(np.asarray(grid.psi)) ** 2
+        rho = np.sum(np.abs(_components(grid, None)) ** 2, axis=0)
         cells = rng.choice(rho.size, size=n, p=(rho / rho.sum()).ravel())
         index = np.array(np.unravel_index(cells, rho.shape), dtype=float).T
         spacing = np.array(extent) / np.array(samples)
@@ -194,7 +213,7 @@ class BohmTrajectories(Analyzer):
         if grid.dim != 1:
             raise ValueError("from_quantiles needs a 1d grid")
         # the density, Fourier-interpolated to a grid 16 times finer, integrated with the trapezoidal rule
-        rho = np.abs(np.asarray(grid.psi)) ** 2
+        rho = np.sum(np.abs(_components(grid, None)) ** 2, axis=0)
         n_fine = 16 * rho.size
         spectrum = np.fft.fft(rho)
         half = rho.size // 2

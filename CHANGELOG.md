@@ -68,6 +68,15 @@
 - Notebook 47 (honeycomb bands and conical diffraction at a Dirac point,
   compared with the 2d Dirac equation; Rydberg wave packets with Kepler
   period and revivals; the Stark map and field ionization at 1/(9n^4)).
+- `so.bohm` on `MultiGrid1d`/`MultiGrid2d`: the velocity field and
+  `BohmTrajectories` use the current summed over the components and the
+  total density (the guidance law of a particle with internal states).
+  Notebook 48 (Bohmian mechanics beyond the basics: quantum potential
+  landscapes, trajectories in a Talbot carpet, arrival times and times
+  spent in a barrier, empty waves in an interferometer and a which-way
+  pointer, the surrealistic trajectories of ESSW, chaos and Lyapunov
+  exponents in an oscillator superposition, quantum relaxation with the
+  coarse-grained H-function, Bohmian and classical ensembles in a stadium).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
