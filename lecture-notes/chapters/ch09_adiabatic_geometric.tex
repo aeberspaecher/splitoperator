@@ -56,6 +56,25 @@ into optical lattices; and adiabatic quantum computing, which prepares
 the ground state of a hard problem by slowly deforming an easy
 Hamiltonian into it.
 
+\Cref{fig:transport} shows the adiabatic theorem at work in the most
+practical setting: moving a trapped particle from one place to another,
+as is done with atoms in optical tweezers. The trap is moved by 10 along a
+smooth ramp. Moved fast, the particle is left behind and sloshes around
+the new position; moved slowly compared with the trap period, it follows
+and arrives at rest in the ground state. Between the two, the residual
+sloshing depends on the Fourier transform of the acceleration at the
+trap frequency, which is why the fastest clean transports use carefully
+shaped ramps, a simple case of \emph{shortcuts to adiabaticity}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch09_transport}
+  \caption{A particle in the ground state of a harmonic trap ($\omega = 1$) that
+    is moved by 10 (dotted path) within $T = 2$, $6$ and $25$: excited
+    sloshing for fast transport, adiabatic following for slow transport.}
+  \label{fig:transport}
+\end{figure}
+
 \section{Landau--Zener transitions}\label{sec:landau_zener}
 
 The adiabatic theorem fails where the gap closes. The generic case is an
@@ -218,6 +237,25 @@ of the Berry curvature over the Brillouin zone.
 For neutral atoms, the same physics appears in a rotating frame, where
 the Coriolis force plays the role of the Lorentz force
 (\cref{ch:nonlinear}), and in synthetic gauge fields created with lasers.
+
+\Cref{fig:cyclotron} shows a packet in a magnetic field as a
+stroboscopic photograph. Alone, it circles on its cyclotron orbit with
+the period $2\pi/\omega_c$, independent of its speed, and since it has
+the width of the lowest Landau level, it does not spread. With an
+electric field added in the plane, the orbit drifts sideways,
+perpendicular to both fields, with the velocity $E/B$: the $\vec E\times\vec
+B$ drift that underlies the Hall effect.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch09_cyclotron}
+  \caption{Stroboscopic snapshots of a packet in a magnetic field $B = 1$ with
+    momentum 3, overlaid, with the path of its centre (dotted). Left: a
+    cyclotron orbit of radius 3, one period. Right: with an electric field
+    $0.8$ added, the orbit drifts with $E/B$ perpendicular to both fields
+    (three periods).}
+  \label{fig:cyclotron}
+\end{figure}
 
 \section{Spin--orbit coupling and the Dirac equation}\label{sec:spin_orbit}
 

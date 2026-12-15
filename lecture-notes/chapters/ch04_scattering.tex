@@ -79,6 +79,23 @@ probabilities in chemical physics \parencite[Chapter~12]{Tannor}. In
 optics, the same idea underlies the computation of a transmission
 spectrum from a single pulse in the finite-difference time-domain method.
 
+In two dimensions, scattering looks like what it is
+(\cref{fig:disc}): a packet hits an impenetrable disc, part of it is
+reflected as a circular wave, and behind the disc a shadow forms that is
+filled in by diffraction from its edges; the outgoing wave is the
+$f(\theta)\,\ee^{\ii kr}/\sqrt r$ of scattering theory, with interference
+between waves that passed the disc on either side.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch04_disc}
+  \caption{A packet ($k = 2.5$, phase colouring as in \cref{fig:carpets_free})
+    scattered by a hard disc of radius 3 (white), at three times. The
+    outgoing circular wave carries the phase pattern of the scattering
+    amplitude; behind the disc, the shadow is filled by diffraction.}
+  \label{fig:disc}
+\end{figure}
+
 \section{Barriers}\label{sec:barriers}
 
 The rectangular barrier of height $V_0$ and width $a$ is the textbook
@@ -162,6 +179,30 @@ eigenvalues of a non-Hermitian Hamiltonian and are the standard tools to
 compute them \parencite{Moiseyev2011}. In the spectrum of
 \cref{ch:spectra}, a resonance appears as a line of width $\Gamma$, and
 harmonic inversion gives $E_r$ and $\Gamma$ directly.
+
+Two surprises of wave mechanics are shown in \cref{fig:surprises}.
+A slow particle that comes to the edge of a cliff, a step \emph{down} in
+the potential, is partly reflected, although every classical particle
+would fall: the reflection happens because the wavelength changes abruptly
+on a scale short compared with itself, and it approaches one as the
+energy goes to zero. This \emph{quantum reflection} has been observed with
+cold atoms and molecules near surfaces \parencite{Shimizu2001}. And a
+double barrier, each half of which reflects almost everything, becomes
+transparent for packets tuned to the quasi-bound level between the
+barriers: the packet fills the well, rings there, and leaks out over the
+resonance lifetime in both directions.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch04_surprises}
+  \caption{(a) Quantum reflection from a cliff: a slow packet ($p_0 = 0.6$) meets a
+    smooth step down by $2$; part of it returns (phase colouring).
+    (b) Resonant tunneling through two barriers (dotted) of height 1: a
+    packet tuned to the resonance is mostly transmitted, leaving a
+    ringing part trapped between the barriers that decays in both
+    directions (logarithmic scale).}
+  \label{fig:surprises}
+\end{figure}
 
 \section{How long does tunneling take?}\label{sec:tunneling_time}
 

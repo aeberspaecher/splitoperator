@@ -102,6 +102,23 @@ glass.
   \label{fig:disorder}
 \end{figure}
 
+\Cref{fig:anderson_carpet} shows localization as a movie. Without
+disorder, a packet at rest spreads in a widening fan. In a weak random
+potential, it starts to spread too, then the multiply scattered waves
+interfere, the spreading stops, and a stationary, exponentially localized
+profile with a fixed width is left, decorated with the speckle of the
+particular disorder.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch07_anderson}
+  \caption{A Gaussian at rest ($\sigma = 2$) in free space (a) and in a correlated
+    random potential of strength $0.25$ and correlation length $0.6$ (b);
+    each time row is scaled to its maximum, so the width is what counts. (c) The final densities: the
+    disordered one falls exponentially from the centre.}
+  \label{fig:anderson_carpet}
+\end{figure}
+
 \section{Coherent backscattering}\label{sec:cbs}
 
 Between ballistic motion and localization lies diffusion, where a wave
@@ -183,6 +200,24 @@ a deformed disk, such as the limaçon, the chaotic ray dynamics guides
 light along the unstable manifolds of the escape region, and modes of
 high quality factor emit in a single direction, which makes such
 cavities useful as microlasers \parencite{NoeckelStone1997,WiersigHentschel2008}.
+
+\Cref{fig:stadium} contrasts the two billiards. In the circle, angular
+momentum is conserved, the packet keeps rotating in one sense around a
+caustic it cannot enter, and its interference pattern stays ordered. In
+the stadium, the packet is spread over the whole table within a few
+bounces and turns into random-looking speckle, statistically like a
+random superposition of plane waves, Berry's conjecture for chaotic
+eigenstates \parencite{Berry1977}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch07_stadium}
+  \caption{A packet ($\vec p = (4, 2)$) in a circular billiard (top) and in a
+    Bunimovich stadium (bottom) at three times; density to the power
+    $\frac12$. Regular motion keeps an ordered pattern and an empty
+    centre; chaotic motion fills the table with speckle.}
+  \label{fig:stadium}
+\end{figure}
 
 \begin{computebox}
   \Notebook{04} sends a wave through a smooth random potential, compares

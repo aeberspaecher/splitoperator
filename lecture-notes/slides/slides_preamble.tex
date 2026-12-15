@@ -105,3 +105,12 @@
 \author{Alexander Eberspächer}
 \date{Quantum Mechanics in Motion}
 \newcommand{\lecturetitle}[2]{\title[Lecture #1: #2]{#2}\subtitle{Lecture #1}}
+
+% A frame that is mostly picture: title, figure as large as fits, one line below.
+\newcommand{\figframe}[3]{%
+  \begin{frame}{#1}
+    \centering
+    \includegraphics[width=\linewidth,height=0.73\textheight,keepaspectratio]{#2}
+    \par\smallskip
+    {\small #3\par}
+  \end{frame}}

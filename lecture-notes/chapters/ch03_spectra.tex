@@ -161,6 +161,26 @@ why chiral molecules exist. A weak asymmetry $\delta$ of the wells
 localizes the eigenstates once $\delta > \Delta$, and tunneling stops; a
 periodic drive can stop it too (\cref{sec:cdt}).
 
+\Cref{fig:tunneling_itime}a shows tunneling as a picture: a state
+prepared in the left well, the sum of the two lowest eigenstates,
+reappears in the right well after $T = \pi/\Delta$ and returns after
+$2T$, while nothing classical could cross the barrier. Panel (b) watches
+imaginary-time propagation at work: a random, noisy start loses its
+excited components one after the other, the highest first, until only
+the smooth ground state is left.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch03_carpets}
+  \caption{(a) Tunneling in the double well $V = 0.02(x^2 - 9)^2$: a packet
+    starting in the left well oscillates between the wells with the period
+    $2\pi/\Delta$, time in units of $T = \pi/\Delta$. (b) Imaginary-time
+    propagation in an asymmetric anharmonic well, starting from smoothed
+    noise: the snapshots at increasing $\tau$ converge to the ground
+    state (thick).}
+  \label{fig:tunneling_itime}
+\end{figure}
+
 \section{Wavepackets, revivals and the anharmonic spectrum}\label{sec:revivals}
 
 A wavepacket made of many levels around $\bar n$ reflects the
@@ -212,6 +232,27 @@ and founded femtochemistry \parencite{Zewail2000}.
     overlapped by the packet; the ticks mark the energies \eqref{eq:morse_levels}.
   }
   \label{fig:morse}
+\end{figure}
+
+The most striking picture of revivals is the \emph{quantum carpet} of a
+particle in a box (\cref{fig:quantum_carpet}). The levels $E_n \propto n^2$
+make every phase return after $T_\mathrm{rev} = 4mL^2/\pi\hbar$, so the
+initial packet is rebuilt exactly; at rational fractions of
+$T_\mathrm{rev}$, it is rebuilt as a few copies (fractional revivals); and
+in between, the density is woven into a regular pattern of straight
+channels and canals along which it is unusually low or high, traced by
+the classical paths that leave the initial point with different speeds
+\parencite{Berry1996,Berry2001}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch03_quantum_carpet}
+  \caption{Quantum carpet: a narrow Gaussian started at rest in the middle of a box
+    of length $L$, followed for one revival time $T_\mathrm{rev} =
+    4mL^2/\pi\hbar$, computed from 500 eigenmodes. Bright points at
+    rational fractions of $T_\mathrm{rev}$ are fractional revivals; the
+    dark straight lines are the canals of the carpet.}
+  \label{fig:quantum_carpet}
 \end{figure}
 
 \begin{computebox}
