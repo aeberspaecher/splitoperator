@@ -1,9 +1,9 @@
 """Chapter 8: first-order line shape and Rabi oscillations."""
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.integrate import solve_ivp
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import solve_ivp
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(bs.FULL, 2.1), gridspec_kw=dict(wspace=0.3))
 D = np.linspace(-3, 3, 2001)
@@ -32,8 +32,12 @@ for i, det in enumerate([0.0, Om, 2 * Om]):
     sol = solve_ivp(rhs, (0, tt[-1]), [1, 0, 0, 0], t_eval=tt, args=(w,), rtol=1e-9, atol=1e-11)
     Pe = sol.y[2] ** 2 + sol.y[3] ** 2
     R = np.sqrt(Om**2 + det**2)
-    b.plot(Om * tt / (2 * np.pi), Om**2 / R**2 * np.sin(R * tt / 2) ** 2, color=bs.CYCLE[i],
-           label=[r"$\Delta = 0$", r"$\Delta = \Omega$", r"$\Delta = 2\Omega$"][i])
+    b.plot(
+        Om * tt / (2 * np.pi),
+        Om**2 / R**2 * np.sin(R * tt / 2) ** 2,
+        color=bs.CYCLE[i],
+        label=[r"$\Delta = 0$", r"$\Delta = \Omega$", r"$\Delta = 2\Omega$"][i],
+    )
     b.plot(Om * tt[::40] / (2 * np.pi), Pe[::40], "o", ms=2, color=bs.CYCLE[i])
 b.set_xlabel(r"$\Omega t/2\pi$")
 b.set_ylabel("$P_e$")

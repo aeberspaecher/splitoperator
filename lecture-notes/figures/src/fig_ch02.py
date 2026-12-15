@@ -1,8 +1,9 @@
 """Chapter 2: orders of the split-operator method."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+
 import so_schroedinger as so
 
 T = 2 * np.pi
@@ -19,9 +20,11 @@ def run(order, n_steps):
 
 
 cost = {2: 1, 4: 3, 6: 9}
-steps = {2: [8, 16, 32, 64, 128, 256, 512, 1024, 2048],
-         4: [8, 16, 32, 64, 128, 256, 512],
-         6: [8, 12, 16, 24, 32, 48, 64, 96]}
+steps = {
+    2: [8, 16, 32, 64, 128, 256, 512, 1024, 2048],
+    4: [8, 16, 32, 64, 128, 256, 512],
+    6: [8, 12, 16, 24, 32, 48, 64, 96],
+}
 fig, (a, b) = plt.subplots(1, 2, figsize=(bs.FULL, 2.2), gridspec_kw=dict(wspace=0.32))
 for i, order in enumerate([2, 4, 6]):
     n = np.array(steps[order])

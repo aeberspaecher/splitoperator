@@ -1,8 +1,9 @@
 """Chapter 5: a quantum carpet on a ring."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+
 import so_schroedinger as so
 
 L = 1.0
@@ -25,8 +26,15 @@ for i in range(n_frames + 1):
 rho = np.array(rho)
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(bs.FULL, 2.4), gridspec_kw=dict(wspace=0.3, width_ratios=[1.1, 1]))
-a.imshow(rho.T, origin="lower", aspect="auto", extent=(0, 1, 0, L), cmap="magma",
-         vmax=np.percentile(rho, 99.5), rasterized=True)
+a.imshow(
+    rho.T,
+    origin="lower",
+    aspect="auto",
+    extent=(0, 1, 0, L),
+    cmap="magma",
+    vmax=np.percentile(rho, 99.5),
+    rasterized=True,
+)
 a.set_xlabel(r"$t/T_\mathrm{rev}$")
 a.set_ylabel("$x/L$")
 bs.label(a, "a", x=-0.2)

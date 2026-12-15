@@ -1,9 +1,9 @@
 """Chapter 9: Landau-Zener transitions."""
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.integrate import solve_ivp
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import solve_ivp
 
 Delta = 1.0
 
@@ -17,6 +17,7 @@ def sweep(alpha, T, t_eval=None):
         c = y[:2] + 1j * y[2:]
         d = -1j * H(t, alpha) @ c
         return np.concatenate([d.real, d.imag])
+
     # start in the lower adiabatic state at t = -T
     w, v = np.linalg.eigh(H(-T, alpha))
     c0 = v[:, 0]

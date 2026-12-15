@@ -1,8 +1,9 @@
 """Chapter 3: autocorrelation and spectrum of a Morse wavepacket."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+
 import so_schroedinger as so
 from so_schroedinger.analyzers import AutoCorrelation
 

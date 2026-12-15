@@ -1,8 +1,9 @@
 """Chapter 11: high harmonics of a 1d model atom."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+
 import so_schroedinger as so
 from so_schroedinger import laser
 

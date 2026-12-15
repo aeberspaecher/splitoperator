@@ -1,8 +1,11 @@
 """Chapter 7: branched flow and Anderson localization."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as sla
+
 import so_schroedinger as so
 
 # (a) branched flow, as in notebook 04
@@ -24,8 +27,6 @@ so.SplitOperator().propagate(grid, 0.02, int(30.0 / 0.02), callback=acc)
 rho2 = acc.density
 
 # (b) Anderson localization in white noise: eigenstates near E = k0^2/2
-import scipy.sparse as sp
-import scipy.sparse.linalg as sla
 
 L, n = 2000.0, 16384
 xs = np.linspace(-L / 2, L / 2, n, endpoint=False)
@@ -43,13 +44,20 @@ for j in range(vecs.shape[1]):
     phi = vecs[:, j]
     i0 = np.argmax(abs(phi))
     if half < i0 < n - half - 1:
-        seg = abs(phi[i0 - half:i0 + half + 1]) ** 2
+        seg = abs(phi[i0 - half : i0 + half + 1]) ** 2
         shifted.append(np.log(seg / seg.max()))
 logrho = np.mean(shifted, axis=0)
 xs = (np.arange(-half, half + 1)) * dx
 fig, (a, b) = plt.subplots(1, 2, figsize=(bs.FULL, 2.2), gridspec_kw=dict(wspace=0.3, width_ratios=[1.35, 1]))
-a.imshow(np.sqrt(rho2).T, origin="lower", aspect="auto", extent=(*size[0], *size[1]), cmap="inferno",
-         vmax=np.percentile(np.sqrt(rho2), 99.7), rasterized=True)
+a.imshow(
+    np.sqrt(rho2).T,
+    origin="lower",
+    aspect="auto",
+    extent=(*size[0], *size[1]),
+    cmap="inferno",
+    vmax=np.percentile(np.sqrt(rho2), 99.7),
+    rasterized=True,
+)
 Lb = ell * (E / dV) ** (2 / 3)
 a.axvline(10 + Lb, color="w", ls="--", lw=0.6)
 a.set_xlim(0, 122)

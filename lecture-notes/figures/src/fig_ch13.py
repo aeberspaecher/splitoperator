@@ -1,8 +1,8 @@
 """Chapter 13: two particles in a trap, bosons, hard-core bosons, fermions."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+
 import so_schroedinger as so
 from so_schroedinger import twoparticles as tp
 
@@ -18,7 +18,7 @@ for g, proj in cases:
     dens.append(abs(grid.psi) ** 2)
 
 fig, axes = plt.subplots(1, 3, figsize=(bs.FULL, 2.0), gridspec_kw=dict(wspace=0.35))
-for ax, d, lab in zip(axes, dens, "abc"):
+for ax, d, lab in zip(axes, dens, "abc", strict=True):
     ax.imshow(d.T, origin="lower", extent=(*size[0], *size[1]), cmap="magma", rasterized=True)
     ax.plot([-3, 3], [-3, 3], color="w", lw=0.4, ls=":")
     ax.set_xlim(-3, 3)

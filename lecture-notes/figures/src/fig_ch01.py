@@ -1,8 +1,9 @@
 """Chapter 1: the spreading free Gaussian."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+
 import so_schroedinger as so
 
 sigma, p0 = 1.0, 2.0

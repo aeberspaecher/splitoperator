@@ -1,9 +1,10 @@
 """Chapter 4: a packet on a barrier, and transmission of barriers."""
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.colors import LogNorm
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import LogNorm
+
 import so_schroedinger as so
 
 # (a) x-t plot
@@ -19,8 +20,15 @@ rho = np.array(rho)
 t = np.arange(n_frames) * dt * every
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(bs.FULL, 2.3), gridspec_kw=dict(wspace=0.3))
-a.imshow(rho, origin="lower", aspect="auto", extent=(grid.x_vals[0], grid.x_vals[-1], 0, t[-1]),
-         norm=LogNorm(vmin=1e-4, vmax=rho.max()), cmap="magma", rasterized=True)
+a.imshow(
+    rho,
+    origin="lower",
+    aspect="auto",
+    extent=(grid.x_vals[0], grid.x_vals[-1], 0, t[-1]),
+    norm=LogNorm(vmin=1e-4, vmax=rho.max()),
+    cmap="magma",
+    rasterized=True,
+)
 a.axvline(0, color="w", lw=0.5, ls=":")
 a.set_xlim(-40, 40)
 a.set_xlabel("$x$")
@@ -36,18 +44,26 @@ def transmission(E, edges, heights):
         k0 = np.sqrt(2 * e + 0j)
         ks = [k0] + [np.sqrt(2 * (e - v) + 0j) for v in heights] + [k0]
         xs = list(edges)
-        M = np.eye(2, dtype=complex)
+        tm = np.eye(2, dtype=complex)
         for i, x in enumerate(xs):
             k1, k2 = ks[i], ks[i + 1]
             # match A e^{ikx} + B e^{-ikx} at x
-            m1 = np.array([[np.exp(1j * k1 * x), np.exp(-1j * k1 * x)],
-                           [1j * k1 * np.exp(1j * k1 * x), -1j * k1 * np.exp(-1j * k1 * x)]])
-            m2 = np.array([[np.exp(1j * k2 * x), np.exp(-1j * k2 * x)],
-                           [1j * k2 * np.exp(1j * k2 * x), -1j * k2 * np.exp(-1j * k2 * x)]])
-            M = np.linalg.solve(m2, m1) @ M
-        # (A_out, B_out) = M (1, r); B_out = 0
-        r = -M[1, 0] / M[1, 1]
-        tt = M[0, 0] + M[0, 1] * r
+            m1 = np.array(
+                [
+                    [np.exp(1j * k1 * x), np.exp(-1j * k1 * x)],
+                    [1j * k1 * np.exp(1j * k1 * x), -1j * k1 * np.exp(-1j * k1 * x)],
+                ]
+            )
+            m2 = np.array(
+                [
+                    [np.exp(1j * k2 * x), np.exp(-1j * k2 * x)],
+                    [1j * k2 * np.exp(1j * k2 * x), -1j * k2 * np.exp(-1j * k2 * x)],
+                ]
+            )
+            tm = np.linalg.solve(m2, m1) @ tm
+        # (A_out, B_out) = tm (1, r); B_out = 0
+        r = -tm[1, 0] / tm[1, 1]
+        tt = tm[0, 0] + tm[0, 1] * r
         out.append(abs(tt) ** 2)
     return np.array(out)
 

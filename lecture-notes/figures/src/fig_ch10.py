@@ -1,8 +1,8 @@
 """Chapter 10: dynamical localization in the kicked rotor."""
-import numpy as np
-import matplotlib.pyplot as plt
 
 import bookstyle as bs
+import matplotlib.pyplot as plt
+import numpy as np
 
 K, hbar = 5.0, 1.0
 n_kicks = 1000
@@ -14,7 +14,7 @@ kick = np.exp(-1j * K / hbar * np.cos(theta))
 free = np.exp(-1j * hbar * m**2 / 2)
 psi = np.ones(N, complex) / np.sqrt(N)  # p = 0
 E_q = []
-for n in range(n_kicks):
+for _ in range(n_kicks):
     psi = np.fft.ifft(free * np.fft.fft(kick * psi))
     phi = np.fft.fft(psi) / np.sqrt(N)
     E_q.append(np.sum(abs(phi) ** 2 * (hbar * m) ** 2) / 2)
@@ -25,7 +25,7 @@ rng = np.random.default_rng(0)
 th = rng.uniform(0, 2 * np.pi, 10000)
 p = np.zeros_like(th)
 E_c = []
-for n in range(n_kicks):
+for _ in range(n_kicks):
     p = p + K * np.sin(th)
     th = (th + p) % (2 * np.pi)
     E_c.append(np.mean(p**2) / 2)

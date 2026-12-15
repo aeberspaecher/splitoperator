@@ -4,6 +4,7 @@ The names come from the titles (the first Markdown heading) of the notebooks
 in ../notebooks, so that \\notebook{05} always prints the notebook's number
 together with its current title.
 """
+
 import json
 import pathlib
 import re

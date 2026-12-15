@@ -5,6 +5,7 @@ Every figure is a vector PDF typeset with LaTeX in the fonts of the book
 it is included at 100 % and its lettering matches the captions. Images
 (colour maps of fields) are embedded as rasters at 600 dpi.
 """
+
 import pathlib
 
 import matplotlib
@@ -44,31 +45,33 @@ PREAMBLE = r"""
 
 
 def setup():
-    plt.rcParams.update({
-        "text.usetex": True,
-        "text.latex.preamble": PREAMBLE,
-        "font.family": "serif",
-        "font.size": 9,
-        "axes.labelsize": 9,
-        "axes.titlesize": 9,
-        "legend.fontsize": 8,
-        "xtick.labelsize": 8,
-        "ytick.labelsize": 8,
-        "axes.linewidth": 0.6,
-        "lines.linewidth": 1.2,
-        "xtick.major.width": 0.6,
-        "ytick.major.width": 0.6,
-        "xtick.direction": "in",
-        "ytick.direction": "in",
-        "xtick.top": True,
-        "ytick.right": True,
-        "legend.frameon": False,
-        "axes.prop_cycle": matplotlib.cycler(color=CYCLE),
-        "savefig.dpi": 600,
-        "figure.dpi": 150,
-        "image.interpolation": "none",
-        "pdf.fonttype": 42,
-    })
+    plt.rcParams.update(
+        {
+            "text.usetex": True,
+            "text.latex.preamble": PREAMBLE,
+            "font.family": "serif",
+            "font.size": 9,
+            "axes.labelsize": 9,
+            "axes.titlesize": 9,
+            "legend.fontsize": 8,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
+            "axes.linewidth": 0.6,
+            "lines.linewidth": 1.2,
+            "xtick.major.width": 0.6,
+            "ytick.major.width": 0.6,
+            "xtick.direction": "in",
+            "ytick.direction": "in",
+            "xtick.top": True,
+            "ytick.right": True,
+            "legend.frameon": False,
+            "axes.prop_cycle": matplotlib.cycler(color=CYCLE),
+            "savefig.dpi": 600,
+            "figure.dpi": 150,
+            "image.interpolation": "none",
+            "pdf.fonttype": 42,
+        }
+    )
 
 
 def save(fig, name):
