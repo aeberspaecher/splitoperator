@@ -14,6 +14,7 @@ Grids and propagation
 
    so_schroedinger.grid
    so_schroedinger.timeprop
+   so_schroedinger.propagators
    so_schroedinger.eigenstates
    so_schroedinger.recorder
    so_schroedinger.units

@@ -25,8 +25,8 @@ GROUPS = [
     (
         "First steps",
         "Free motion, tunneling and bound states, with the tools used throughout: phase space pictures, "
-        "Bohmian trajectories and absorbing boundaries.",
-        ["01", "02", "03", "06", "11", "36", "12"],
+        "Bohmian trajectories, absorbing boundaries, and how the split operator compares with other propagators.",
+        ["01", "02", "03", "06", "11", "36", "12", "43"],
     ),
     (
         "One dimension",

@@ -18,6 +18,7 @@ from . import (
     phasespace,
     playground,
     plotting,
+    propagators,
     twoparticles,
     units,
 )

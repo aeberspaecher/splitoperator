@@ -52,6 +52,11 @@
   backward propagation) and `grape` (L-BFGS with bounds and a fluence
   penalty). Notebook 42 (the 1/e limit of a linearly driven oscillator,
   transfer between the wells of a double well and its speed limit).
+- `so.propagators`: `CrankNicolson` (1d, finite differences), `Chebyshev`
+  and `Lanczos` (short iterative Lanczos) with the `propagate` call of
+  `SplitOperator` and a count of Hamiltonian applications. Notebook 43
+  (work against precision on exact solutions, the spatial error of the
+  three-point Laplacian, time-dependent Hamiltonians).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
