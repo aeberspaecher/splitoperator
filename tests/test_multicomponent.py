@@ -5,6 +5,7 @@ from scipy.linalg import expm
 import so_schroedinger as so
 
 mc = so.multicomponent
+MatrixPotential, MultiGrid1d = mc.MatrixPotential, mc.MultiGrid1d
 
 
 def test_potential_propagator_is_matrix_exponential():
@@ -67,3 +68,76 @@ def test_multigrid_2d_and_absorber():
     up, down = grid.component_density(0), grid.component_density(1)
     assert np.sum(grid.X * up) < 0 < np.sum(grid.X * down)  # spin up goes to -x
     assert obs.norm[-1] <= obs.norm[0]
+
+
+def _mixture(g, potential=None, coupling=0.0, n=256, size=10):
+    trap = so.HarmOscPot(1.0) if potential is None else potential
+    V = MatrixPotential([[trap, coupling], [None, trap]])
+    return MultiGrid1d((-size, size), n, V, [so.Gaussian1d(0, 1, 0), so.Gaussian1d(0, 1, 0)], g=g)
+
+
+def test_symmetric_mixture_equals_a_single_condensate():
+    single = so.Grid1d((-10, 10), 256, so.HarmOscPot(1.0), so.Gaussian1d(0, 1, 0), g=20.0)
+    E1 = so.ground_state(single)
+    mixture = _mixture(20.0)
+    E2 = so.ground_state(mixture, start=mixture.psi.copy())
+    assert E2 == pytest.approx(E1, abs=1e-8)
+    assert mixture.chemical_potential() == pytest.approx(single.chemical_potential(), abs=1e-5)
+    assert np.allclose(np.abs(mixture.psi[0]) * np.sqrt(2), np.abs(single.psi), atol=1e-5)
+
+
+def test_immiscible_components_separate():
+    miscible, immiscible = (
+        _mixture(100 * np.array([[1, 0.5], [0.5, 1]])),
+        _mixture(100 * np.array([[1, 1.5], [1.5, 1]])),
+    )
+    for grid in (miscible, immiscible):
+        grid.psi = np.array([so.Gaussian1d(-1, 2, 0).psi(grid.x_vals), so.Gaussian1d(1, 2, 0).psi(grid.x_vals)])
+        so.ground_state(grid, start=grid.psi.copy())
+
+    def overlap(grid):
+        rho = np.abs(grid.psi) ** 2
+        return np.sum(rho[0] * rho[1]) / np.sqrt(np.sum(rho[0] ** 2) * np.sum(rho[1] ** 2))
+
+    assert overlap(miscible) > 0.999 and overlap(immiscible) < 0.1
+
+
+def test_spin_mode_instability_grows_at_the_bogoliubov_rate():
+    # uniform mixture with g12 > g: the spin mode at k grows as sqrt(e_k (2 n (g12 - g) - e_k)), e_k = k^2 / 2
+    L, N, n = 100.0, 512, 0.005
+    zero = so.ConstantPotential(0.0)
+    grid = MultiGrid1d(
+        (-L / 2, L / 2), N, MatrixPotential([[zero, 0], [None, zero]]), [None, None], g=[[200.0, 300.0], [300.0, 200.0]]
+    )
+    k = 2 * np.pi * 15 / L
+    x = grid.x_vals
+    grid.psi = np.sqrt(n) * np.array([1 + 1e-5 * np.cos(k * x), 1 - 1e-5 * np.cos(k * x)]) + 0j
+    amplitude, times = [], []
+    for _ in range(40):
+        so.SplitOperator().propagate(grid, 0.02, 25)
+        spin = grid.component_density(0) - grid.component_density(1)
+        amplitude.append(abs(np.sum(spin * np.cos(k * x))))
+        times.append(grid.t)
+    times, amplitude = np.array(times), np.array(amplitude)
+    late = times > 8
+    rate = np.polyfit(times[late], np.log(amplitude[late]), 1)[0]
+    e_k = k**2 / 2
+    assert rate == pytest.approx(np.sqrt(e_k * (2 * n * 100.0 - e_k)), rel=2e-3)
+
+
+def test_mixture_conserves_populations_and_energy():
+    grid = _mixture(np.array([[30.0, 10.0], [10.0, 20.0]]))
+    grid.psi = np.array([so.Gaussian1d(-1, 1, 0.5).psi(grid.x_vals), 0.5 * so.Gaussian1d(2, 1.5, 0).psi(grid.x_vals)])
+    grid.renormalize_psi()
+    p0, e0 = grid.populations(), grid.energy()
+    so.SplitOperator().propagate(grid, 0.002, 1000)
+    assert np.allclose(grid.populations(), p0, atol=1e-12)
+    assert grid.energy() == pytest.approx(e0, rel=1e-5)
+
+
+def test_interaction_checks():
+    with pytest.raises(ValueError):
+        _mixture([[1.0, 2.0], [3.0, 1.0]])
+    grid = _mixture(5.0)
+    with pytest.raises(ValueError):
+        so.diagonalize(grid, 2)

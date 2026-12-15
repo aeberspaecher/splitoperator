@@ -29,6 +29,10 @@
 - `laser.photoelectron_spectrum`: energy spectra of 1d wavefunctions with
   the window operator method. Notebook 38 (above-threshold ionization, the
   2 Up and 10 Up cutoffs and the simple-man model).
+- `MultiGrid1d`/`MultiGrid2d(g=...)`: an interaction matrix g_ij for
+  condensate mixtures and pseudo-spin-1/2 condensates. Notebook 39
+  (miscibility, the spin-mode instability and domain formation, internal
+  Josephson oscillations and self-trapping).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

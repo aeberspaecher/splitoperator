@@ -22,6 +22,18 @@ coupling (with a momentum-independent coupling).
 Grids, propagators, imaginary time (``so.ground_state``) and
 ``so.diagonalize`` work with these grids, as do analyzers that use the total
 density, like ``Observables`` and ``IntegratedDensity``.
+
+A mixture of condensates, or a spinor condensate with density-density
+interactions, adds the mean field of a symmetric interaction matrix $g_{ij}$,
+
+$$i\partial_t\psi_i = \Big[-\tfrac12\nabla^2 + \sum_j g_{ij}|\psi_j|^2\Big]\psi_i
++ \sum_j V_{ij}\psi_j ,$$
+
+with ``g=[[g11, g12], [g12, g22]]`` on the grid and $\psi$ normalized to 1 in
+total (so the $g_{ij}$ include the atom number). The potential step is then
+split symmetrically into half steps of the interaction, which keep each
+$|\psi_i|$ and are exact, around the step of the potential matrix, so the
+method stays second order also with a coupling between the components.
 """
 
 import numpy as np
@@ -126,6 +138,18 @@ class _SpinHalf(MatrixPotential):
 class _MultiComponent:
     """Shared code of the multi-component grids: psi has shape (n, ...)."""
 
+    def _set_interaction(self, g):
+        n = self._potential.n
+        if g is None:
+            self.interaction = None
+            return
+        g = np.asarray(g, dtype=float)
+        if g.ndim == 0:
+            g = np.full((n, n), float(g))
+        if g.shape != (n, n) or not np.allclose(g, g.T):
+            raise ValueError(f"g must be a symmetric {n}x{n} matrix")
+        self.interaction = g
+
     def _initialize(self):
         n = self._potential.n
         self.n_components = n
@@ -184,6 +208,16 @@ class _MultiComponent:
         amplitudes = np.einsum("...ji,...j->...i", np.conj(vecs), psi)
         return np.sum(np.abs(amplitudes) ** 2, axis=tuple(range(amplitudes.ndim - 1))) * self.dV
 
+    def expectation_interaction(self):
+        r"""Mean field energy $\frac12\sum_{ij}g_{ij}\int|\psi_i|^2|\psi_j|^2\,\mathrm{d}V$,
+        for $\psi$ normalized to 1; zero without an interaction matrix."""
+        if self.interaction is None:
+            return 0.0
+        rho = np.abs(self._psi) ** 2
+        flat = rho.reshape(rho.shape[0], -1)
+        overlaps = flat @ flat.T * self.dV
+        return 0.5 * np.sum(self.interaction * overlaps) / (np.sum(rho) * self.dV) ** 2
+
     def expectation_kinetic(self):
         rho_k = np.abs(np.fft.fftn(self._psi, axes=self.fft_axes)) ** 2
         return np.sum(self.k_squared / 2.0 * rho_k) / np.sum(rho_k)
@@ -211,9 +245,25 @@ class _MultiComponent:
         return self._propagators[dt]
 
     def apply_potential_step(self, dt):
-        """Multiply psi by $e^{-iV\\Delta t}$ at each grid point."""
+        """Multiply psi by $e^{-iV\\Delta t}$ at each grid point; with an
+        interaction matrix, between two half steps of the mean field."""
+        imaginary = np.imag(dt) != 0.0
+        if self.interaction is not None:
+            half = self._interaction_factor(dt / 2)
+            self._psi = self._psi * half
         factor = self.potential_propagator(dt)
         self._psi = np.moveaxis(np.einsum("...ij,j...->...i", factor, self._psi), -1, 0)
+        if self.interaction is not None:
+            # real time: the mean field of the new densities, which makes the step symmetric;
+            # imaginary time: the same factor again, as for a single component
+            self._psi = self._psi * (half if imaginary else self._interaction_factor(dt / 2))
+
+    def _interaction_factor(self, dt):
+        rho = np.abs(self._psi) ** 2
+        if np.imag(dt) != 0.0:  # imaginary time: the mean field of the normalized state
+            rho /= np.sum(rho) * self.dV
+        mean_field = np.einsum("ij,j...->i...", self.interaction, rho)
+        return np.exp(-1j * mean_field * dt).astype(self.dtype, copy=False)
 
 
 class MultiGrid1d(_MultiComponent, Grid1d):
@@ -230,11 +280,17 @@ class MultiGrid1d(_MultiComponent, Grid1d):
     absorber : Potential, optional
         A scalar absorber acting on all components.
     dtype : complex dtype, optional
+    g : array, optional
+        Symmetric $n\times n$ interaction matrix $g_{ij}$ of a condensate
+        mixture (a number means the same value for all pairs); None for no
+        interaction.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=None):
         if not isinstance(potential, MatrixPotential):
             raise TypeError("a MultiGrid needs a MatrixPotential")
+        self._potential = potential
+        self._set_interaction(g)
         super().__init__(size, grid_samples, potential, psi0, absorber, dtype)
 
 
@@ -242,7 +298,9 @@ class MultiGrid2d(_MultiComponent, Grid2d):
     r"""A 2d grid for an $n$-component wavefunction ``psi[i, x, y]``; see
     :class:`MultiGrid1d`."""
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=None):
         if not isinstance(potential, MatrixPotential):
             raise TypeError("a MultiGrid needs a MatrixPotential")
+        self._potential = potential
+        self._set_interaction(g)
         super().__init__(size, grid_samples, potential, psi0, absorber, dtype)
