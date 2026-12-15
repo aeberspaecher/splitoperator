@@ -49,6 +49,7 @@ Physics modules
    so_schroedinger.bec
    so_schroedinger.multicomponent
    so_schroedinger.jumps
+   so_schroedinger.floquet
 
 Plotting and interaction
 ------------------------
