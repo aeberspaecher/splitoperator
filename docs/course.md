@@ -29,15 +29,15 @@ and ends with exercises (solutions folded) and a summary.
 | --- | --- | --- |
 | 5 | Interference, revivals and carpets | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb), [08 Double slit](notebooks/08_double_slit.ipynb), [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb) |
 | 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time | [11 Phase space](notebooks/11_phase_space.ipynb) |
-| 7 | Waves in disorder and chaos: branched flow, localization, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb), [07 Anderson localization](notebooks/07_anderson_localization.ipynb), [05 Stadium](notebooks/05_stadium_billiard.ipynb), [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb), [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb), [13 Limaçon](notebooks/13_limacon_cavity.ipynb) |
+| 7 | Waves in disorder and chaos: branched flow, localization, coherent backscattering, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb), [07 Anderson localization](notebooks/07_anderson_localization.ipynb), [05 Stadium](notebooks/05_stadium_billiard.ipynb), [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb), [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb), [13 Limaçon](notebooks/13_limacon_cavity.ipynb), [34 Coherent backscattering](notebooks/34_coherent_backscattering.ipynb) |
 
 ## Time-dependent Hamiltonians
 
 | Week | Topic | Notebooks |
 | --- | --- | --- |
 | 8 | Time-dependent perturbation theory, line shapes, Fermi's golden rule, Rabi oscillations | [28 Perturbation theory](notebooks/28_perturbation_theory.ipynb), [09 Double well](notebooks/09_double_well.ipynb) (Rabi part) |
-| 9 | Adiabatic theorem, shortcuts to adiabaticity, Landau–Zener, Berry and Aharonov–Bohm phases | [29 Adiabatic theorem and Berry phase](notebooks/29_adiabatic_berry_phase.ipynb), [23 Internal states](notebooks/23_internal_states.ipynb), [24 Magnetic fields](notebooks/24_magnetic_fields_rotation.ipynb) (flux through a ring) |
-| 10 | Periodic driving: Floquet states, coherent destruction of tunneling, Kapitza pendulum, Bloch oscillations, dynamical localization | [30 Floquet states](notebooks/30_floquet_states.ipynb), [17 Kapitza pendulum](notebooks/17_kapitza_pendulum.ipynb), [15 Bloch oscillations](notebooks/15_bloch_oscillations.ipynb), [10 Kicked rotor](notebooks/10_kicked_rotor.ipynb) |
+| 9 | Adiabatic theorem, shortcuts to adiabaticity, Landau–Zener, Berry and Aharonov–Bohm phases, quantum Hall edge states | [29 Adiabatic theorem and Berry phase](notebooks/29_adiabatic_berry_phase.ipynb), [23 Internal states](notebooks/23_internal_states.ipynb), [24 Magnetic fields](notebooks/24_magnetic_fields_rotation.ipynb) (flux through a ring), [33 Quantum Hall edges](notebooks/33_quantum_hall_edges.ipynb) |
+| 10 | Periodic driving: Floquet states, coherent destruction of tunneling, Kapitza pendulum, Bloch oscillations, dynamical localization, Bragg pulses and atom interferometry, the Thouless pump | [30 Floquet states](notebooks/30_floquet_states.ipynb), [17 Kapitza pendulum](notebooks/17_kapitza_pendulum.ipynb), [15 Bloch oscillations](notebooks/15_bloch_oscillations.ipynb), [10 Kicked rotor](notebooks/10_kicked_rotor.ipynb), [31 Atom optics](notebooks/31_atom_optics.ipynb), [32 Thouless pump](notebooks/32_thouless_pump.ipynb) |
 | 11 | Atoms in strong laser fields: ionization, three-step model, high harmonics | [21 Atom in a laser pulse](notebooks/21_atom_in_laser_pulse.ipynb) |
 
 ## Open and many-body systems

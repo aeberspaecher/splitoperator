@@ -30,15 +30,15 @@ GROUPS = [
     ),
     (
         "One dimension",
-        "Transmission, lattices, gravity, double wells, driven systems and Floquet states, and time-dependent "
-        "perturbation theory.",
-        ["14", "15", "16", "17", "09", "28", "30", "10", "07"],
+        "Transmission, lattices, gravity, double wells, driven systems and Floquet states, time-dependent "
+        "perturbation theory, atom optics and the Thouless pump.",
+        ["14", "15", "16", "17", "09", "28", "30", "10", "07", "31", "32"],
     ),
     (
         "Two dimensions and billiards",
-        "Waves in random potentials, behind slits and in cavities of any shape, and how classical chaos shows "
-        "in eigenstates and spectra.",
-        ["04", "08", "05", "19", "20", "13"],
+        "Waves in random potentials, behind slits and in cavities of any shape, how classical chaos shows "
+        "in eigenstates and spectra, and coherent backscattering.",
+        ["04", "08", "05", "19", "20", "13", "34"],
     ),
     (
         "Interacting particles",
@@ -48,8 +48,8 @@ GROUPS = [
     (
         "Fields and internal states",
         "Atoms in laser pulses, spin and level crossings, adiabatic following and the Berry phase, magnetic "
-        "fields and rotating frames.",
-        ["21", "23", "29", "24"],
+        "fields, rotating frames and quantum Hall edge states.",
+        ["21", "23", "29", "24", "33"],
     ),
     (
         "Open systems, three dimensions and play",
