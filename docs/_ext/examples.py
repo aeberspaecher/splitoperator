@@ -79,17 +79,25 @@ def _images(nb):
                 yield data["image/png"]
 
 
-def _thumbnail(png_b64, path, width=480):
+def _thumbnail(png_b64, stem, size=(1080, 608)):
+    """Write the card picture for a figure and return its file name.
+
+    The figure is shrunk to fit `size`, the 16:9 card picture at about three
+    device pixels per CSS pixel, so it stays sharp on phones and high-DPI
+    screens; its aspect ratio is kept, as the card shows the whole figure.
+    WebP keeps the files at about a quarter of the PNG size."""
     raw = base64.b64decode(png_b64)
     try:
         from PIL import Image
-
-        image = Image.open(io.BytesIO(raw))
-        if image.width > width:
-            image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
-        image.save(path, optimize=True)
     except ImportError:
+        path = stem.with_suffix(".png")
         path.write_bytes(raw)
+        return path.name
+    image = Image.open(io.BytesIO(raw)).convert("RGB")
+    image.thumbnail(size, Image.LANCZOS)
+    path = stem.with_suffix(".webp")
+    image.save(path, quality=90, method=6)
+    return path.name
 
 
 def _summary(nb):
@@ -137,9 +145,8 @@ def _card(path, thumbs):
     image_html = ""
     if images:
         index = nb.get("metadata", {}).get("gallery", {}).get("image", -1)
-        thumb = thumbs / f"{path.stem}.png"
-        _thumbnail(images[index], thumb)
-        image_html = f'<a href="{page}"><img src="_static/gallery/{thumb.name}" alt="" loading="lazy"></a>'
+        thumb = _thumbnail(images[index], thumbs / path.stem)
+        image_html = f'<a href="{page}"><img src="_static/gallery/{thumb}" alt="" loading="lazy"></a>'
     number = path.stem.split("_")[0]
     return (
         f'<div class="gallery-card">{image_html}'
