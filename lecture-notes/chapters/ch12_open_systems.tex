@@ -213,13 +213,17 @@ mixture.
 \end{figure}
 
 \begin{computebox}
-  \Notebook{25} computes quantum jump trajectories of a driven atom with
-  the library's \ttt{jumps} module, compares their average with the
-  Lindblad equation, shows the quantum Zeno effect and follows the
-  decoherence of a cat state in phase space. Try counting the photons of
-  a single trajectory: is their statistics Poissonian? (It is not:
-  after each emission the atom is in the ground state and cannot emit
-  again immediately, which is called antibunching.)
+  \Notebook{25} watches a particle tunnel in a double well with a
+  which-side detector: it computes quantum jump trajectories with the
+  library's \ttt{jumps} module, compares their average with the Lindblad
+  equation, shows the quantum Zeno effect and its breakdown by the
+  heating that the measurement causes, and follows the decoherence of a
+  cat state by collisions. \Notebook{46} contrasts this with dephasing
+  that can be undone: a spin echo refocuses a spin dephased by an
+  inhomogeneous field, though only partly, since the field also moves
+  the packet. Try counting the clicks of a
+  single trajectory as the measurement rate grows: when does the particle
+  stop tunneling, and how long does it then stay in one well?
 \end{computebox}
 
 \section*{Further reading}

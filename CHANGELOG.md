@@ -209,6 +209,13 @@
 - Rotation and magnetic fields with `SplitOperator(order=4)` or `order=6`
   keep the kinetic factors of all substeps cached, which makes them about
   twice as fast.
+- Course and teaching material: each week of the course now has a core lab
+  of one to three notebooks and a list of further notebooks, and every
+  notebook is listed in the weeks its header names. Notebook 36 has a
+  close-up of the trajectories at the barrier, coloured by whether they are
+  transmitted. The lecture notes and slides point to notebooks 49 to 53,
+  list the new modules in appendix C, and describe notebooks 25, 29 and 18
+  as they are. The README lists all 53 notebooks and all modules.
 
 ## 0.5.0
 

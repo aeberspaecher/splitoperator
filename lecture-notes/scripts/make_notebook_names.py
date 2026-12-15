@@ -29,6 +29,8 @@ def tex_escape(s):
     s = re.sub(r"^\d+(\s*[.:\-–]\s*|\s+)", "", s)  # drop a leading number
     s = s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
     s = s.replace("$", "")  # titles with maths are rare; keep them plain
+    for i, sub in enumerate("₀₁₂₃₄₅₆₇₈₉"):  # H₂ -> H\textsubscript{2}
+        s = s.replace(sub, rf"\textsubscript{{{i}}}")
     return s
 
 

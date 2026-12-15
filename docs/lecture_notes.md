@@ -2,7 +2,7 @@
 
 *Quantum Mechanics in Motion* is the companion text of the
 [course](course.md): one chapter per week, aimed at advanced
-undergraduates, with pictures of wavefunctions in motion computed with
+undergraduates and beginning graduate students, with pictures of wavefunctions in motion computed with
 `so_schroedinger`, a "compute it yourself" box that points to the lab
 notebooks, further reading and problems.
 

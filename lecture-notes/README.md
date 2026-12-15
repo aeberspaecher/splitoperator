@@ -2,7 +2,7 @@
 
 Lecture notes and slides for the 14-week course on time-dependent quantum
 mechanics described in [`docs/course.md`](../docs/course.md), aimed at
-advanced undergraduates. Each chapter follows one week of the course,
+advanced undergraduates and beginning graduate students. Each chapter follows one week of the course,
 points to the notebooks of its lab, and ends with further reading and
 problems. The current builds are [`qm-in-motion.pdf`](qm-in-motion.pdf)
 (the notes) and [`slides/pdf/`](slides/pdf/) (one Beamer deck per lecture).

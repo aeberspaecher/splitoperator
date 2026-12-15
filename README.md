@@ -319,6 +319,44 @@ pg.launch((-3, 0), (6, 0))
 pg.show()
 ```
 
+## Trajectories and semiclassics
+
+`so.bohm` follows Bohmian trajectories along with the wavefunction; called
+like an analyzer, it moves its points with the velocity field at every call.
+Starting points at the quantiles of $|\psi|^2$ keep that distribution for
+all times, so the fraction of points beyond a barrier is the transmission:
+
+```python
+from so_schroedinger.bohm import BohmTrajectories
+
+grid = so.Grid1d((-80, 80), 2048, so.GaussBarrier1d(0.0, 1.2, 0.7), so.Gaussian1d(-15, 3.0, 1.5))
+traj = BohmTrajectories.from_quantiles(grid, 60)
+traj(grid)
+so.SplitOperator().propagate(grid, 0.01, 2000, callback=traj, every=5)
+(traj.positions[-1] > 0).mean()  # about 0.53, the transmission
+```
+
+`so.semiclassical` propagates Heller's thawed Gaussians and the Herman–Kluk
+propagator from classical trajectories alone, for comparison with the exact
+wavefunction.
+
+## Molecules and chemistry
+
+- `so.MorsePotential1d` and `so.dvr` (sinc, Fourier and Gauss–Hermite
+  discrete variable representations) for molecular vibrations
+- `so.propagators.Magnus4`, a fourth order Magnus integrator for
+  time-dependent Hamiltonians, next to Crank–Nicolson, Chebyshev and Lanczos
+- `so.tdh.Hartree`: the time-dependent Hartree (mean field) approximation for
+  two coupled degrees of freedom
+- `so.scattering`: S-matrices from wavepacket cross-correlations
+  (`CrossCorrelation`, whose `projection` also gives photodissociation
+  amplitudes), collinear reactions A + BC in Jacobi coordinates
+  (`CollinearReaction`) and LEPS surfaces such as H + H₂
+- `so.spectroscopy`: absorption, emission and resonance Raman spectra from
+  correlation functions
+
+Notebooks 45 and 49–53 use them.
+
 ## Two particles
 
 Two particles on a line are one particle in the plane (x₁, x₂), so a square
@@ -483,6 +521,32 @@ and the animation cells take a while.
 | `25_quantum_jumps.ipynb` | quantum jump trajectories of a particle in a double well watched by a which-side detector, their average against the exact master equation, the quantum Zeno effect and its breakdown by measurement-induced heating; decoherence of a cat state by collisions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/25_quantum_jumps.ipynb) |
 | `26_three_dimensions.ipynb` | 3D grids: oscillator shells from diagonalization, the Poisson (Arago) spot in the shadow of a sphere, and the speed of single and double precision | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/26_three_dimensions.ipynb) |
 | `27_playground.ipynb` | An interactive sandbox: launch wavepackets with the mouse and draw walls | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/27_playground.ipynb) |
+| `28_perturbation_theory.ipynb` | a driven oscillator against first-order perturbation theory, the resonance line and its width, and Fermi's golden rule for ionizing a model atom | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/28_perturbation_theory.ipynb) |
+| `29_adiabatic_berry_phase.ipynb` | moving a trap slowly and fast, a shortcut to adiabaticity that ends without excitation, and the Berry phase of a spin as a solid angle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/29_adiabatic_berry_phase.ipynb) |
+| `30_floquet_states.ipynb` | quasienergies from the one-period propagator and coherent destruction of tunneling in a driven double well | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/30_floquet_states.ipynb) |
+| `31_atom_optics.ipynb` | Kapitza–Dirac and Bragg diffraction of atoms from pulsed light, a Mach–Zehnder atom interferometer, and measuring gravity with it | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/31_atom_optics.ipynb) |
+| `32_thouless_pump.ipynb` | quantized transport in a sliding superlattice: a filled band moves by exactly one unit cell per cycle, robust against disorder in the cycle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/32_thouless_pump.ipynb) |
+| `33_quantum_hall_edges.ipynb` | Landau levels in a strip, cyclotron and skipping orbits, and edge states that drift one way around an obstacle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/33_quantum_hall_edges.ipynb) |
+| `34_coherent_backscattering.ipynb` | weak localization in momentum space: the coherent backscattering peak on a diffusive ring, and its destruction by a magnetic field | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/34_coherent_backscattering.ipynb) |
+| `35_time_dependent_fields.ipynb` | Faraday's kick when a magnetic field is switched on, and a damped condensate stirred into a vortex lattice | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/35_time_dependent_fields.ipynb) |
+| `36_bohmian_trajectories.ipynb` | the velocity field and the quantum potential, trajectories that never cross, a close-up of which part of a packet tunnels, and the forces in a model atom | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/36_bohmian_trajectories.ipynb) |
+| `37_paraxial_optics.ipynb` | the paraxial wave equation as a Schrödinger equation: Gaussian beams, a graded-index fibre, coupled waveguides, fibre solitons and self-focusing | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/37_paraxial_optics.ipynb) |
+| `38_photoelectron_spectra.ipynb` | photoelectron spectra with the window operator: above-threshold ionization peaks, and the 2Uₚ and 10Uₚ cutoffs from classical trajectories | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/38_photoelectron_spectra.ipynb) |
+| `39_condensate_mixtures.ipynb` | two-component condensates: mixing or separating, domain formation through the spin mode, and an internal Josephson junction | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/39_condensate_mixtures.ipynb) |
+| `40_spin_orbit_and_dirac.ipynb` | spin–orbit coupled atoms: shifted parabolas, spin–momentum locking and Zitterbewegung; the 1d Dirac equation with Zitterbewegung and Klein tunneling | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/40_spin_orbit_and_dirac.ipynb) |
+| `41_dipolar_condensates.ipynb` | dipolar condensates: magnetostriction, rotons in a pancake trap, and collapse or quantum droplets | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/41_dipolar_condensates.ipynb) |
+| `42_optimal_control.ipynb` | optimal control by gradient ascent: a problem no field can solve, moving a particle between two wells, and the quantum speed limit | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/42_optimal_control.ipynb) |
+| `43_comparing_propagators.ipynb` | split operator, Crank–Nicolson, Chebyshev and Lanczos compared by error per unit of work, for time-independent and time-dependent Hamiltonians | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/43_comparing_propagators.ipynb) |
+| `44_scattering_times.ipynb` | Ramsauer–Townsend resonances, the Hartman effect, the Larmor clock and the Goos–Hänchen shift of a totally reflected 2d packet | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/44_scattering_times.ipynb) |
+| `45_molecular_wavepackets.ipynb` | the Morse oscillator: a molecular wave packet that dephases and revives, a pump–probe signal, and time-of-flight momentum measurement | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/45_molecular_wavepackets.ipynb) |
+| `46_squeezing_fermi_echo.ipynb` | squeezing by frequency jumps and parametric driving, Fermi acceleration on a vibrating mirror, and a spin echo for a moving particle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/46_squeezing_fermi_echo.ipynb) |
+| `47_dirac_cones_rydberg_atoms.ipynb` | conical diffraction at the Dirac point of a honeycomb lattice; 1d Rydberg states, a Kepler wave packet, the Stark map and field ionization | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/47_dirac_cones_rydberg_atoms.ipynb) |
+| `48_bohmian_mechanics_beyond_basics.ipynb` | trajectories in a Talbot carpet, arrival and dwell times, empty waves, surrealistic trajectories, Bohmian chaos and quantum relaxation to |ψ|² | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/48_bohmian_mechanics_beyond_basics.ipynb) |
+| `49_reactive_scattering.ipynb` | S-matrices from wavepacket cross-correlations, checked against an exact result, and the collinear H + H₂ reaction on a LEPS surface with microscopic reversibility | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/49_reactive_scattering.ipynb) |
+| `50_semiclassical_propagation.ipynb` | Heller's thawed Gaussians and the Herman–Kluk propagator, built from classical trajectories, against the exact wavefunction and spectrum | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/50_semiclassical_propagation.ipynb) |
+| `51_dvr_magnus_hartree.ipynb` | sinc, Fourier and Gauss–Hermite DVRs, fourth-order Magnus integrators for a laser-driven molecule, and time-dependent Hartree for two coupled vibrations | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/51_dvr_magnus_hartree.ipynb) |
+| `52_electronic_spectroscopy.ipynb` | absorption, emission and resonance Raman spectra of a two-state molecule from wavepacket correlation functions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/52_electronic_spectroscopy.ipynb) |
+| `53_photodissociation.ipynb` | a dissociating molecule: Møller operators, partial cross sections and the reflection principle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/53_photodissociation.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -495,6 +559,12 @@ of the documentation shows all of them, grouped by topic.
   potentials with a prescribed correlation function, absorbing boundaries
 - `so_schroedinger.wavepackets`: Gaussian wavepackets (1d, 2d) and coherent states
 - `so_schroedinger.timeprop`: the split operator propagator
+- `so_schroedinger.propagators`: Crank–Nicolson, Chebyshev, Lanczos and
+  fourth order Magnus propagators for comparison
+- `so_schroedinger.dvr`: sinc, Fourier and Gauss–Hermite discrete variable
+  representations
+- `so_schroedinger.recorder`: ψ(t) during a run, saved and restored
+- `so_schroedinger.units`: atomic units and conversions
 - `so_schroedinger.eigenstates`: ground and excited states from imaginary time
   evolution, and many states at once by Lanczos diagonalization
 - `so_schroedinger.shapes`: billiards of any shape from signed distance functions
@@ -510,6 +580,21 @@ of the documentation shows all of them, grouped by topic.
   potentials
 - `so_schroedinger.jumps`: quantum jump trajectories and the Lindblad master
   equation for measurement and decoherence
+- `so_schroedinger.floquet`: quasienergies and Floquet states
+- `so_schroedinger.control`: optimal control of pulses by gradient ascent
+- `so_schroedinger.dipolar`: dipolar interactions in condensates
+- `so_schroedinger.twoparticles`: two particles in 1d as one wavefunction in
+  2d: symmetry, correlations, entanglement
+- `so_schroedinger.bohm`: velocity fields, the quantum potential and Bohmian
+  trajectories
+- `so_schroedinger.semiclassical`: thawed Gaussians and the Herman–Kluk
+  propagator
+- `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,
+  collinear reactions and LEPS surfaces
+- `so_schroedinger.spectroscopy`: absorption, emission and Raman spectra and
+  photodissociation amplitudes from correlation functions
+- `so_schroedinger.tdh`: the time-dependent Hartree approximation for two
+  degrees of freedom
 - `so_schroedinger.phasespace`: Wigner and Husimi functions in 1d
 - `so_schroedinger.animation`: Matplotlib animations of the propagation
 - `so_schroedinger.playground`: an interactive 2d sandbox
@@ -522,9 +607,13 @@ of the documentation shows all of them, grouped by topic.
 pytest
 ```
 
-The tests check the propagator against analytic results: norm conservation,
-spreading of a free Gaussian, a coherent state in a harmonic oscillator and
-the oscillator ground state energy from imaginary time evolution.
+The tests check the propagators and every module against analytic or
+independent results (norm conservation, free spreading, coherent states,
+oscillator and Morse spectra, exactly solvable transmission and
+reaction probabilities, and more). `tests/test_notebook_structure.py`
+checks that every notebook follows the teaching template and that its API
+links resolve; `tests/test_notebooks.py` executes all notebooks, which takes
+a while (deselect it with `--ignore=tests/test_notebooks.py`).
 
 ## Documentation
 
