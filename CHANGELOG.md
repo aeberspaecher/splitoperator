@@ -58,7 +58,8 @@
   (work against precision on exact solutions, the spatial error of the
   three-point Laplacian, time-dependent Hamiltonians).
 - Notebook 44 (Ramsauer-Townsend resonances, the Hartman effect and the
-  Larmor clock, each against exact stationary scattering).
+  Larmor clock, each against exact stationary scattering; the Goos–Hänchen
+  shift of a 2d packet against Artmann's formula).
 - Notebook 45 (the Morse spectrum, a pumped vibrational packet with its
   half and full revivals and a pump-probe signal, time of flight).
 - Notebook 46 (squeezing by frequency jumps and parametric driving, quantum
