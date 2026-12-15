@@ -240,7 +240,7 @@ def trajectory(grid, monitors, dt, n_steps, rng=None, callback=None, every=1, pr
             prop.step(grid, dt)
             norm = grid.psi_norm**2
             if norm < threshold:
-                # which monitor: weights <psi|L_k^dagger L_k|psi> (before the step)
+                # which monitor: weights <psi|L_k^dagger L_k|psi>
                 rho = grid.density
                 weights = np.array([np.sum(d * rho) for d in drains])
                 k = rng.choice(len(monitors), p=weights / weights.sum()) if len(monitors) > 1 else 0

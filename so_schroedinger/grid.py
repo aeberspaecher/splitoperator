@@ -53,12 +53,19 @@ class Grid:
 
     @property
     def psi(self):
-        r"""Current wavefunction $\psi(t)$."""
+        r"""Current wavefunction $\psi(t)$.
+
+        Assigning to it stores a copy, so the propagation never changes the
+        array that was assigned. Reading it gives the grid's own array, which
+        the next step may change in place: use ``grid.psi.copy()`` to keep a
+        snapshot.
+        """
         return self._psi
 
     @psi.setter
     def psi(self, value):
-        self._psi = self.xp.asarray(value, dtype=self.dtype)
+        psi = self.xp.asarray(value, dtype=self.dtype)
+        self._psi = psi.copy() if psi is value else psi
 
     @property
     def V(self):
@@ -169,7 +176,7 @@ class Grid:
     def renormalize_psi(self):
         r"""Renormalize $\psi$ such that $\Vert\psi\Vert = 1$."""
 
-        self.psi = self._psi / self.psi_norm
+        self._psi = self._psi / self.psi_norm
 
     def _initialize(self):
         """Sample absorber, potential and initial wavefunction on the grid

@@ -92,6 +92,17 @@
 - New notebooks: double slit in 2d; double well with Rabi oscillations and
   coherent destruction of tunneling; dynamical localization in the kicked rotor.
 
+- Fixed: assigning `grid.psi = array` now stores a copy. Before, the grid
+  used the array itself and the next potential step changed it in place, so
+  e.g. an eigenstate, another grid's `psi` or a frame restored with
+  `Recorder.restore()` was altered by the propagation.
+- Fixed: `EckartPotential1d` is now the Eckart barrier
+  V₀ sech²(α(x − x₀)) of the literature; it computed V₀ sech(α(x − x₀)²)
+  before.
+- Rotation and magnetic fields with `SplitOperator(order=4)` or `order=6`
+  keep the kinetic factors of all substeps cached, which makes them about
+  twice as fast.
+
 ## 0.5.0
 
 First release on PyPI.
