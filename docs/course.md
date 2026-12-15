@@ -20,17 +20,17 @@ follow.
 | Week | Topic | Notebooks |
 | --- | --- | --- |
 | 1 | The time-dependent Schrödinger equation: propagator, free spreading, Ehrenfest theorem | [01 Free wavepacket](notebooks/01_free_wavepacket.ipynb) ✎, [27 Playground](notebooks/27_playground.ipynb) as a live demo |
-| 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries | [12 Absorbers](notebooks/12_absorbers.ipynb), `benchmarks/benchmark.py` |
-| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb), [09 Double well](notebooks/09_double_well.ipynb) ✎ |
-| 4 | Scattering and tunneling: flux, transmission spectra, resonances | [02 Tunneling](notebooks/02_tunneling.ipynb) ✎, [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb) |
+| 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries | [12 Absorbers](notebooks/12_absorbers.ipynb) ✎, `benchmarks/benchmark.py` |
+| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb) ✎, [09 Double well](notebooks/09_double_well.ipynb) ✎ |
+| 4 | Scattering and tunneling: flux, transmission spectra, resonances | [02 Tunneling](notebooks/02_tunneling.ipynb) ✎, [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb) ✎ |
 
 ## Quantum and classical
 
 | Week | Topic | Notebooks |
 | --- | --- | --- |
-| 5 | Interference, revivals and carpets | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb), [08 Double slit](notebooks/08_double_slit.ipynb), [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb) |
-| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time | [11 Phase space](notebooks/11_phase_space.ipynb) |
-| 7 | Waves in disorder and chaos: branched flow, localization, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb), [07 Anderson localization](notebooks/07_anderson_localization.ipynb), [05 Stadium](notebooks/05_stadium_billiard.ipynb), [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb), [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb), [13 Limaçon](notebooks/13_limacon_cavity.ipynb) |
+| 5 | Interference, revivals and carpets | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb) ✎, [08 Double slit](notebooks/08_double_slit.ipynb) ✎, [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb) ✎ |
+| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time | [11 Phase space](notebooks/11_phase_space.ipynb) ✎ |
+| 7 | Waves in disorder and chaos: branched flow, localization, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb) ✎, [07 Anderson localization](notebooks/07_anderson_localization.ipynb) ✎, [05 Stadium](notebooks/05_stadium_billiard.ipynb) ✎, [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb) ✎, [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb) ✎, [13 Limaçon](notebooks/13_limacon_cavity.ipynb) ✎ |
 
 ## Time-dependent Hamiltonians
 
