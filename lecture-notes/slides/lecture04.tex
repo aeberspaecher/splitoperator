@@ -1,0 +1,109 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{4}{Scattering and tunneling}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Scattering is an event in time: a packet arrives, interacts, leaves
+    \item Transmission from currents, and a whole spectrum from one run
+    \item Barriers, resonances, and their lifetimes
+    \item How long does tunneling take? Phase time, Hartman effect, Larmor clock
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 4. Lab: \notebook{02}, \notebook{14}, \notebook{44}.}
+\end{frame}
+
+\begin{frame}{Packets and stationary states}
+  \[
+    \phi_k(x) = \begin{cases}\ee^{\ii kx} + r\,\ee^{-\ii kx} & x \to -\infty\\ t\,\ee^{\ii kx} & x \to +\infty\end{cases}
+    \qquad R + T = 1
+  \]
+  A packet is a superposition $\int a(k)\phi_k\ee^{-\ii k^2t/2}\dd k$:
+  \[
+    P_T = \int\abs{a(k)}^2\,T(k)\,\dd k
+  \]
+  \begin{itemize}
+    \item an energy-averaged probe, like every real beam
+    \item on the grid: $P_T = \int_0^\infty j(x_d, t)\,\dd t$ with an absorber behind $x_d$
+    \item Fourier transform of $\psi(x_d, t)$ $\Rightarrow$ $T(E)$ for all energies of the packet in one run
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A packet on a barrier}
+  \centering
+  \includegraphics[width=0.9\linewidth]{ch04_barrier}
+\end{frame}
+
+\begin{frame}{Barriers}
+  Rectangular barrier, $E < V_0$:
+  \[
+    T(E) = \left[1 + \frac{V_0^2\sinh^2\kappa a}{4E(V_0 - E)}\right]^{-1}
+    \sim \ee^{-2\kappa a}
+  \]
+  \begin{itemize}
+    \item STM: one ångström changes the current tenfold
+    \item above the barrier: $T = 1$ when $qa = n\pi$; Ramsauer--Townsend for wells
+    \item WKB: $T \approx \exp(-2\int\sqrt{2(V - E)}\,\dd x)$ ---
+      $\alpha$ decay (Gamow), field emission, tunnel ionization (Lecture 11)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resonances}
+  \[
+    T(E) \approx \frac{\Gamma_\mathrm L\Gamma_\mathrm R}{(E - E_r)^2 + \Gamma^2/4}
+  \]
+  \begin{itemize}
+    \item symmetric double barrier: $T = 1$ on resonance, however opaque
+      (resonant tunneling diode, Fabry--Perot)
+    \item in time: exponential leakage $\ee^{-\Gamma t}$
+    \item pole of $t(E)$ at $E_r - \ii\Gamma/2$; Gamow states; complex scaling and CAPs
+      \parencite{Moiseyev2011}
+    \item in a spectrum: a line of width $\Gamma$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How long does tunneling take?}
+  No time operator $\Rightarrow$ several operational answers:
+  \begin{itemize}
+    \item \alert{phase (Wigner) time} $\tau_\phi = \dd\phi/\dd E + a/v$ \parencite{Wigner1955}
+      \begin{itemize}
+        \item saturates at $2/(k\kappa)$ for thick barriers: \alert{Hartman effect} \parencite{Hartman1962}
+        \item no violation of causality: the front of the packet is transmitted preferentially
+      \end{itemize}
+    \item \alert{dwell time}: probability inside / incident flux
+    \item \alert{Larmor clock}: spin precession in a field confined to the barrier
+      \parencite{Baz1967,Buttiker1983}
+      \begin{itemize}
+        \item measured with a BEC of Rb atoms \parencite{Ramos2020}
+      \end{itemize}
+  \end{itemize}
+  \medskip
+  In 2d: a totally reflected beam is shifted along the interface, $\Delta y = -\partial\phi_r/\partial k_y$ (Goos--Hänchen).
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{02}: a packet through a barrier; transmission from the current
+      \item \Notebook{14}: transmission spectra of single and double barriers from one run
+      \item \Notebook{44}: phase times, Hartman, Larmor clock, Ramsauer, Goos--Hänchen
+      \item Make the double barrier asymmetric: what happens to the peak transmission?
+    \end{itemize}
+  \end{computeblock}
+  \begin{block}{Take-home}
+    A packet averages $T(E)$; the time signal at a detector holds the whole spectrum.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite[Chapter 12]{Tannor}
+    \item \fullcite{Taylor1972}
+    \item \fullcite{LandauerMartin1994}
+    \item \fullcite{Moiseyev2011}
+  \end{itemize}
+\end{frame}
+\end{document}

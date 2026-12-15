@@ -1,0 +1,113 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{8}{Time-dependent perturbations}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item From now on $\Ham$ itself depends on time: weak (today), slow, periodic, strong
+    \item Interaction picture and Dyson series
+    \item Harmonic perturbations, Fermi's golden rule, line shapes
+    \item Pulses and selection rules
+    \item Beyond perturbation theory: Rabi oscillations, the Bloch sphere, Ramsey
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 8. Lab: \notebook{28}, \notebook{09}, \notebook{21}.}
+\end{frame}
+
+\begin{frame}{Interaction picture}
+  $\Ham = \Ham_0 + \op V(t)$, \ $\ket\psi = \sum_nc_n(t)\ee^{-\ii E_nt}\ket n$:
+  \[
+    \ii\dot c_f = \sum_nV_{fn}(t)\,\ee^{\ii\omega_{fn}t}c_n
+    \qquad\Longrightarrow\qquad
+    c_f^{(1)}(t) = -\ii\int_0^tV_{fi}(t')\,\ee^{\ii\omega_{fi}t'}\,\dd t'
+  \]
+  \begin{itemize}
+    \item first order = Fourier component of the perturbation at the transition frequency
+    \item smooth on $1/\omega_{fi}$: no transitions (adiabatic, Lecture 9)
+    \item a kick contains all frequencies
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The golden rule}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \[
+        P_{i\to f}(t) = \abs{F_{fi}}^2\frac{\sin^2(\Delta t/2)}{(\Delta/2)^2}
+      \]
+      height $\propto t^2$, width $\propto 1/t$, area $\propto t$
+      \[
+        \Gamma_{i\to f} = 2\pi\abs{F_{fi}}^2\rho(E_f)
+      \]
+      \small valid for $1/\text{bandwidth} \ll t \ll 1/\Gamma$ \parencite{Dirac1927}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{ch08_rabi}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Decay and line shapes}
+  \begin{itemize}
+    \item Weisskopf--Wigner: amplitude $\ee^{-\Gamma t/2}$, Lorentzian line of width $\Gamma$
+      \parencite{WeisskopfWigner1930}
+    \item exponential only at intermediate times: quadratic start, power-law tail
+    \item widths of a line:
+      \begin{itemize}
+        \item natural $\Gamma$
+        \item transit time $\sim 1/t$
+        \item power broadening $\sqrt{\Omega^2 + \Gamma^2}$
+        \item Doppler, collisions
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pulses and selection rules}
+  \[
+    P_{i\to f} = \abs{\vec\eps\cdot\vec d_{fi}}^2\,
+    \abs{\tfrac12\int\mathcal E(t)\,\ee^{\ii(\omega_{fi} - \omega)t}\,\dd t}^2
+  \]
+  \begin{itemize}
+    \item dipole matrix element $\times$ spectral intensity at the transition
+    \item electric dipole: parity changes, $\Delta\ell = \pm1$, $\Delta m = 0$ or $\pm1$
+    \item ultrashort pulse = kick $\ee^{\ii\vec q\cdot\vec r}$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rabi oscillations}
+  Two levels, drive $\Omega\cos\omega t$, detuning $\Delta = \omega - \omega_0$, rotating-wave approximation:
+  \[
+    \Ham_\mathrm{RWA} = -\frac\Delta2\sigma_z + \frac\Omega2\sigma_x ,\qquad
+    P_e(t) = \frac{\Omega^2}{\Omega^2 + \Delta^2}\sin^2\frac{\sqrt{\Omega^2 + \Delta^2}\,t}{2}
+  \]
+  \begin{itemize}
+    \item complete on resonance; faster and smaller off resonance \parencite{Rabi1937}
+    \item $\pi$ pulse inverts, $\pi/2$ pulse makes a superposition
+    \item Bloch sphere: every pulse is a rotation about $(\Omega, 0, -\Delta)$
+    \item Ramsey: two $\pi/2$ pulses, free time $T$ --- fringes of width $\pi/T$ (atomic clocks)
+    \item beyond RWA: Bloch--Siegert shift $\Omega^2/4\omega_0$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{28}: excitation by pulses vs.\ first order; $\sinc^2$ narrowing; golden rule for ionization
+      \item \Notebook{09}: Rabi oscillations in the double well
+      \item \Notebook{21}: Rabi oscillations of a model atom before ionization
+      \item Increase the drive until first order fails by 10\,\%: compare with $\Omega t \approx 1$
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite[Chapter 5]{Sakurai}
+    \item \fullcite{Foot2005}
+    \item \fullcite{AllenEberly}
+    \item \fullcite{CohenTannoudjiAtomPhoton}
+  \end{itemize}
+\end{frame}
+\end{document}

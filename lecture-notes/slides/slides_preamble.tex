@@ -1,0 +1,107 @@
+% Common preamble of the slide decks of "Quantum Mechanics in Motion".
+% Same fonts, colours and maths macros as the lecture notes.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage{newpxtext}
+\usepackage[varbb]{newpxmath}
+\usepackage[scaled=0.86]{beramono}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+
+\usepackage{amsmath,mathtools}
+\expandafter\def\csname ver@amssymb.sty\endcsname{}
+\expandafter\def\csname ver@amsfonts.sty\endcsname{}
+\let\transp\undefined
+\usepackage[Euler]{simple_math}
+\usepackage{bm}
+\newcommand{\uvec}[1]{\hat{\vec{#1}}}
+\newcommand{\cc}{^{*}}
+\newcommand{\Fourier}{\mathcal{F}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\RenewDocumentCommand{\norm}{m}{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cvec}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\op}[1]{\hat{#1}}
+\newcommand{\Ham}{\hat H}
+\newcommand{\hp}{\hat p}
+\newcommand{\hx}{\hat x}
+\newcommand{\Uop}{\hat U}
+\newcommand{\dt}{\Delta t}
+\newcommand{\dx}{\Delta x}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Tord}{\mathcal{T}}
+\newcommand{\dens}{\hat\rho}
+\newcommand{\Wig}{W}
+
+\newcommand{\au}{\mathrm{a.u.}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\Lind}{\mathcal{L}}
+\newcommand{\hc}{\mathrm{h.c.}}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\usepackage[per-mode=symbol]{siunitx}
+\sisetup{range-phrase=--, range-units=single, exponent-product=\cdot}
+
+\usepackage{graphicx}
+\graphicspath{{figures/pdf/}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% Colours of the notes
+\definecolor{tourblue}{HTML}{1F4E79}
+\definecolor{tourgrey}{HTML}{F2F2F2}
+\definecolor{tourrule}{HTML}{7F7F7F}
+\definecolor{tourorange}{HTML}{D55E00}
+\setbeamercolor{structure}{fg=tourblue}
+\setbeamercolor{frametitle}{fg=tourblue,bg=white}
+\setbeamercolor{title}{fg=tourblue}
+\setbeamercolor{alerted text}{fg=tourorange}
+\setbeamercolor{block title}{fg=tourblue,bg=tourgrey}
+\setbeamercolor{block body}{bg=tourgrey!50}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{tourblue}\textbullet}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.6ex}\insertframetitle\par\vspace{-0.6ex}%
+  {\color{tourblue}\rule{\linewidth}{0.6pt}}}
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{\hspace{1em}\color{tourrule}\tiny
+    \insertshorttitle\hfill\insertframenumber\hspace{1em}}\vspace{1ex}}
+\setbeamertemplate{title page}{%
+  \vspace*{2em}
+  {\color{tourblue}\rule{\linewidth}{1pt}}\par\vspace{1em}
+  {\usebeamerfont{subtitle}\color{tourrule}\insertsubtitle\par}\vspace{0.4em}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}\vspace{1em}
+  {\color{tourblue}\rule{\linewidth}{1pt}}\par\vspace{2em}
+  {\insertauthor\par}\vspace{0.5em}{\small\color{tourrule}\insertdate\par}}
+
+% "Compute it yourself" box, as in the notes
+\newenvironment{computeblock}{%
+  \begin{block}{Compute it yourself}\small}{\end{block}}
+
+% Notebooks by number and name
+\usepackage{etoolbox}
+\input{tex/notebooks.tex}
+\newcommand{\nbname}[1]{\ifcsdef{nbname@#1}{\csuse{nbname@#1}}{\PackageError{qmotion}{Unknown notebook #1}{}}}
+\newcommand{\notebook}[1]{notebook~#1 (\nbname{#1})}
+\newcommand{\Notebook}[1]{Notebook~#1 (\nbname{#1})}
+\newcommand{\nb}[1]{#1 (\nbname{#1})}
+
+% References: the bibliography of the notes
+\usepackage[style=authoryear-comp,backend=biber,maxcitenames=2,
+  maxbibnames=3,uniquename=false,uniquelist=false,dashed=false,
+  giveninits=true,doi=false,url=false,isbn=false]{biblatex}
+\addbibresource{bib/qmotion.bib}
+\renewcommand*{\bibfont}{\scriptsize}
+
+\author{Alexander Eberspächer}
+\date{Quantum Mechanics in Motion}
+\newcommand{\lecturetitle}[2]{\title[Lecture #1: #2]{#2}\subtitle{Lecture #1}}

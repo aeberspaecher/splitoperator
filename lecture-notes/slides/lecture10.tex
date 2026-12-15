@@ -1,0 +1,126 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{10}{Periodic driving}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Floquet theory: quasienergies and effective Hamiltonians
+    \item Switching off tunneling; stabilizing an inverted pendulum
+    \item Bloch oscillations
+    \item The kicked rotor: chaos stopped by interference
+    \item Squeezing, echoes, atom interferometers, the Thouless pump
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 10. Lab: notebooks \nb{30}, \nb{17}, \nb{15}, \nb{10}, \nb{46}, \nb{31}, \nb{32}.}
+\end{frame}
+
+\begin{frame}{Floquet theory}
+  $\Ham(t + T) = \Ham(t)$ \parencite{Shirley1965}:
+  \[
+    \ket{\psi_\alpha(t)} = \ee^{-\ii\eps_\alpha t}\ket{u_\alpha(t)},\quad u_\alpha\ T\text{-periodic};\qquad
+    \Uop(T)\ket{u_\alpha} = \ee^{-\ii\eps_\alpha T}\ket{u_\alpha}
+  \]
+  \begin{itemize}
+    \item quasienergies defined modulo $\omega$ (Bloch's theorem in time)
+    \item stroboscopic dynamics = $\Ham_\mathrm{eff} = \frac\ii T\ln\Uop(T)$
+    \item high-frequency expansion: time average + commutators $/\omega$
+      \parencite{GoldmanDalibard2014,Eckardt2017}
+    \item Floquet engineering: design $\Ham_\mathrm{eff}$ by the drive
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Coherent destruction of tunneling and Kapitza}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \[
+        \Ham = -\frac\Delta2\sigma_x + \frac A2\cos(\omega t)\sigma_z
+      \]
+      \[
+        \Delta_\mathrm{eff} = \Delta J_0\!\left(\frac A\omega\right)
+      \]
+      tunneling stops at zeros of $J_0$ \parencite{Grossmann1991};
+      shaken lattices \parencite{Lignier2007}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Fast force $F_0(x)\cos\omega t$:
+      \[
+        V_\mathrm{eff} = V + \frac{F_0(x)^2}{4\omega^2}
+      \]
+      \begin{itemize}\small
+        \item inverted pendulum stable
+        \item Paul traps \parencite{Paul1990}
+        \item ponderomotive force of lasers
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Bloch oscillations}
+  Lattice period $d$, force $F$: $k(t) = k_0 + Ft$, periodic velocity
+  \[
+    T_\mathrm B = \frac{2\pi}{Fd},\qquad\text{amplitude } \frac{W}{2F},\qquad
+    E_n = E_0 + nFd\ \text{(Wannier--Stark ladder)}
+  \]
+  \begin{itemize}
+    \item destroyed by scattering in solids; seen in superlattices, cold atoms \parencite{BenDahan1996},
+      waveguide arrays
+    \item strong $F$: Landau--Zener into the next band at each zone edge
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The kicked rotor}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \[
+        \Ham = \frac{p^2}2 + K\cos\theta\sum_n\delta(t - n)
+      \]
+      \begin{itemize}\small
+        \item classical: diffusion $\avg{p^2} \approx K^2n/2$
+        \item quantum: saturation, exponential $\abs{\tilde\psi(p)}^2$
+          \parencite{Casati1979}
+        \item Anderson localization in momentum space \parencite{Fishman1982}
+        \item cold atoms \parencite{Moore1995}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \includegraphics[width=\linewidth]{ch10_kicked_rotor}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Squeezing, echoes, atom optics, pumps}
+  \begin{itemize}
+    \item parametric driving at $2\omega$: \alert{squeezed states}
+    \item Fermi--Ulam: a moving wall heats, quantum localization
+    \item \alert{spin echo} \parencite{Hahn1950}: $\pi$ pulse at $\tau$ refocuses at $2\tau$ --- static dephasing undone, $T_2$ measured
+    \item pulsed standing waves: Kapitza--Dirac ($J_n$ orders) \parencite{Gould1986}, Bragg (two-level)
+    \item $\pi/2$--$\pi$--$\pi/2$: atom interferometer, $\phi = 2k_\mathrm LgT^2$ \parencite{KasevichChu1991}
+    \item \alert{Thouless pump}: displacement per cycle = Chern number
+      \parencite{Thouless1983,Lohse2016,Nakajima2016}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{30}: Floquet states; coherent destruction of tunneling
+      \item \Notebook{17}: inverted quantum pendulum
+      \item \Notebook{15}: Bloch oscillations and Wannier--Stark ladder
+      \item \Notebook{10}: kicked rotor, with noise
+      \item \Notebook{46}, \notebook{31}, \notebook{32}: squeezing and echo; atom optics; Thouless pump
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{GrifoniHanggi1998}
+    \item \fullcite{Eckardt2017}
+    \item \fullcite{Cronin2009}
+    \item \fullcite{Citro2023}
+  \end{itemize}
+\end{frame}
+\end{document}

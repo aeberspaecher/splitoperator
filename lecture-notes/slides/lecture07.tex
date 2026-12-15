@@ -1,0 +1,99 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{7}{Waves in disorder and chaos}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Weak smooth disorder: branched flow
+    \item Strong disorder: Anderson localization
+    \item In between: diffusion with a quantum correction --- coherent backscattering
+    \item Chaotic billiards: level statistics, scars, echoes, microcavities
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 7. Lab: notebooks \nb{04}, \nb{07}, \nb{34}, \nb{05}, \nb{19}, \nb{20}, \nb{13}.}
+\end{frame}
+
+\begin{frame}{Branched flow and localization}
+  \centering
+  \includegraphics[width=0.9\linewidth]{ch07_disorder}
+\end{frame}
+
+\begin{frame}{Branched flow}
+  \begin{itemize}
+    \item weak bumps ($\delta V \ll E$), smooth on the wavelength: each is a weak lens
+    \item rays focus into caustics: branches that split again and again
+    \item first caustics at $L \sim \ell\,(\delta V/E)^{-2/3}$ \parencite{Kaplan2002}
+    \item electrons in a 2DEG \parencite{Topinka2001}, light in soap films \parencite{Patsyk2020},
+      tsunamis \parencite{HellerPhysicsToday2021}
+    \item a ray effect: the wave adds fringes, not structure
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Anderson localization}
+  \begin{itemize}
+    \item strong disorder: eigenstates $\abs\psi \sim \ee^{-\abs{x - x_0}/\xi}$ \parencite{Anderson1958}
+    \item scaling theory: 1d and 2d always localized; 3d mobility edge \parencite{Abrahams1979}
+    \item 1d Born approximation ($\hbar = m = 1$):
+      \[
+        \frac1\xi = \frac{\tilde C(2k)}{2k^2}\qquad\text{backscattering $k\to-k$ by the power spectrum of $V$}
+      \]
+    \item cold atoms in speckle \parencite{Billy2008} and quasi-periodic lattices \parencite{Roati2008}, 2008
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Coherent backscattering}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}
+        \item a scattering path and its time-reversed partner: same length, same phase
+        \item return probability doubled; backscattering cone up to $\times2$
+        \item light \parencite{vanAlbada1985,WolfMaret1985}; atoms: a peak at $-\vec k_0$ \parencite{Jendrzejewski2012}
+        \item weak localization in metals; a magnetic field breaks it
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{tikzpicture}[scale=0.8]
+        \foreach \p in {(0,0),(1.2,0.8),(2.4,0.2),(1.8,-1),(0.6,-0.9)} \fill[tourrule] \p circle (0.12);
+        \draw[tourblue,->,thick] (-1.5,0) -- (0,0) -- (1.2,0.8) -- (2.4,0.2) -- (1.8,-1) -- (0.6,-0.9) -- (-1.4,-0.5);
+        \draw[tourorange,->,thick,dashed] (-1.5,-0.1) -- (0.6,-0.95) -- (1.8,-1.05) -- (2.45,0.15) -- (1.15,0.75) -- (-0.05,-0.05) -- (-1.4,-0.6);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Billiards and quantum chaos}
+  \begin{itemize}
+    \item circle, rectangle: integrable; stadium \parencite{Bunimovich1979}, Sinai: chaotic; mushroom, limaçon: mixed
+    \item \alert{level statistics}: Poisson $\ee^{-s}$ vs.\ Wigner surmise
+      \[ P(s) = \frac{\pi s}{2}\ee^{-\pi s^2/4}\quad\text{(level repulsion, BGS conjecture \parencite{BGS1984})} \]
+    \item \alert{scars}: eigenstates enhanced on unstable periodic orbits \parencite{Heller1984}
+    \item \alert{Loschmidt echo}: decay set by the Lyapunov exponent \parencite{JalabertPastawski2001}
+    \item \alert{microcavities}: deformed disks emit in one direction \parencite{WiersigHentschel2008}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}
+      \item \Notebook{04}: branched flow vs.\ rays; branching length
+      \item \Notebook{07}: localization lengths vs.\ the Born formula
+      \item \Notebook{34}: backscattering peak, killed by a magnetic field
+      \item Notebooks \nb{05}, \nb{19}, \nb{20}: scars, Husimi sections, level statistics
+      \item \Notebook{13}: modes and far field of the limaçon
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{HellerPhysicsToday2021}
+    \item \fullcite{Lagendijk2009}
+    \item \fullcite{AkkermansMontambaux}
+    \item \fullcite{Stockmann1999}
+    \item \fullcite{CaoWiersig2015}
+  \end{itemize}
+\end{frame}
+\end{document}
