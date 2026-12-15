@@ -52,8 +52,9 @@ GROUPS = [
         "Fields and internal states",
         "Atoms in laser pulses, spin and level crossings, adiabatic following and the Berry phase, magnetic "
         "fields, rotating frames, quantum Hall edge states, fields switched on in time, photoelectron spectra, "
-        "and spin–orbit coupling and the Dirac equation.",
-        ["21", "38", "23", "40", "29", "24", "33", "35"],
+        "spin–orbit coupling and the Dirac equation, Dirac cones of a honeycomb lattice, and Rydberg atoms in "
+        "electric fields.",
+        ["21", "38", "23", "40", "47", "29", "24", "33", "35"],
     ),
     (
         "Open systems, three dimensions and play",

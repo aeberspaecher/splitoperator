@@ -64,6 +64,9 @@
 - Notebook 46 (squeezing by frequency jumps and parametric driving, quantum
   and classical Fermi acceleration on a vibrating mirror, the spin echo of a
   moving particle with one and two pulses).
+- Notebook 47 (honeycomb bands and conical diffraction at a Dirac point,
+  compared with the 2d Dirac equation; Rydberg wave packets with Kepler
+  period and revivals; the Stark map and field ionization at 1/(9n^4)).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
