@@ -1,0 +1,57 @@
+import numpy as np
+import pytest
+
+import so_schroedinger as so
+from so_schroedinger.propagators import Chebyshev, CrankNicolson, Lanczos
+
+
+def coherent_error(prop, dt, duration=3.0, n=512):
+    grid = so.Grid1d((-20, 20), n, so.HarmOscPot(1.0), so.Gaussian1d(2.0, 1.0, 0.0))
+    prop.propagate(grid, dt, int(round(duration / dt)))
+    exact = so.Gaussian1d(2 * np.cos(duration), 1.0, -2 * np.sin(duration)).psi(grid.x_vals)
+    assert np.sum(np.abs(grid.psi) ** 2) * grid.dx == pytest.approx(1.0, abs=1e-10)
+    assert grid.t == pytest.approx(duration)
+    return 1 - abs(np.vdot(exact, grid.psi) * grid.dx)
+
+
+@pytest.mark.parametrize(("prop", "dt"), [(Chebyshev(), 1.5), (Lanczos(), 0.1)])
+def test_global_propagators_are_exact_for_static_potentials(prop, dt):
+    assert coherent_error(prop, dt) < 1e-12
+    assert prop.n_hamiltonian > 0
+
+
+def test_crank_nicolson_is_second_order_in_space():
+    errors = [coherent_error(CrankNicolson(), 0.005, n=n) for n in (256, 512)]
+    assert errors[0] / errors[1] == pytest.approx(16, rel=0.1)  # infidelity ~ (dx^2)^2
+
+
+def test_time_dependent_potential_at_the_midpoint():
+    # a forced oscillator: the coherent state follows the classical trajectory
+    force = 0.5
+
+    def potential(x, t):
+        return x**2 / 2 - force * np.sin(t) * x
+
+    errors = []
+    for dt in (0.1, 0.05):
+        grid = so.Grid1d((-20, 20), 256, so.FunctionPotential(potential, time_dependent=True), so.Gaussian1d(0, 1, 0))
+        Chebyshev().propagate(grid, dt, int(round(4.0 / dt)))
+        # x'' = -x + F sin t with x(0) = x'(0) = 0: x = F (sin t - t cos t) / 2
+        t = 4.0
+        x, p = force * (np.sin(t) - t * np.cos(t)) / 2, force * t * np.sin(t) / 2
+        exact = so.Gaussian1d(x, 1.0, p).psi(grid.x_vals)
+        errors.append(1 - abs(np.vdot(exact, grid.psi) * grid.dx))
+    assert errors[0] / errors[1] == pytest.approx(16, rel=0.15)  # second order: infidelity ~ dt^4
+
+
+def test_rejects_unsupported_grids():
+    grid = so.Grid1d((-10, 10), 64, so.HarmOscPot(1.0), so.Gaussian1d(0, 1, 0), g=1.0)
+    with pytest.raises(ValueError):
+        Chebyshev().propagate(grid, 0.1, 1)
+    with pytest.raises(ValueError):
+        Lanczos().propagate(so.Grid1d((-10, 10), 64, so.HarmOscPot(1.0), so.Gaussian1d(0, 1, 0)), -0.1j, 1)
+    grid2 = so.Grid2d(((-5, 5), (-5, 5)), 32, so.HarmOscPot2d(1.0), so.Gaussian2d(0, 0, 1))
+    with pytest.raises(ValueError):
+        CrankNicolson().propagate(grid2, 0.1, 1)
+    Chebyshev().propagate(grid2, 0.1, 2)  # 2d works
+    assert np.sum(np.abs(grid2.psi) ** 2) * grid2.dV == pytest.approx(1.0)

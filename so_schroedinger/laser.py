@@ -17,6 +17,9 @@ acceleration, and :func:`harmonic_spectrum` turns them into a spectrum:
 >>> response = DipoleResponse()
 >>> prop.propagate(grid, dt, int(pulse.duration / dt), callback=response)
 >>> order, power = harmonic_spectrum(response.t, response.acceleration, omega0=pulse.omega)
+
+After the pulse, :func:`photoelectron_spectrum` gives the energy distribution
+of the electron with the window operator method.
 """
 
 import numpy as np
@@ -24,7 +27,7 @@ import numpy as np
 from .analyzers import Analyzer
 from .potentials import Potential
 
-__all__ = ["Pulse", "LaserField", "DipoleResponse", "harmonic_spectrum"]
+__all__ = ["Pulse", "LaserField", "DipoleResponse", "harmonic_spectrum", "photoelectron_spectrum"]
 
 
 class Pulse:
@@ -294,3 +297,78 @@ def harmonic_spectrum(t, signal, omega0=None, window="hann", pad=4):
     if omega0 is not None:
         omega = omega / omega0
     return omega, np.abs(spectrum) ** 2
+
+
+def photoelectron_spectrum(grid, energies, width, n=2, potential=None, psi=None):
+    r"""Energy distribution $P(E)$ of a 1d wavefunction by the window operator
+    method (Schafer and Kulander, Phys. Rev. A 42, 5794 (1990)).
+
+    The window $W_\gamma(E) = \gamma^{2^n}/\big((H - E)^{2^n} + \gamma^{2^n}\big)$
+    is close to 1 for eigenstates of $H$ within about $\gamma$ of $E$ and falls
+    off fast outside, so $\langle\psi|W_\gamma(E)|\psi\rangle$ is the
+    probability in a band of width $\sim 2\gamma$ around $E$, without any
+    eigenstates of the continuum. Factorizing the polynomial into
+    $A A^\dagger$ turns it into $2^{n-1}$ banded linear solves per energy,
+    $\langle\psi|W|\psi\rangle = \gamma^{2^n}\Vert A^{-1}\psi\Vert^2$.
+
+    The result is divided by $\int W\,\mathrm{d}E$, so it is a density:
+    $\int P(E)\,\mathrm{d}E$ over an interval is the probability to find the
+    electron there, with a resolution of about $\gamma$. Positive energies are
+    the photoelectrons, negative ones the bound states, which appear as peaks
+    of width $\gamma$.
+
+    Parameters
+    ----------
+    grid : Grid1d
+        The grid; it must be large enough to hold the outgoing electrons,
+        since an absorber takes them out of the spectrum.
+    energies : array
+        Energies $E$ at which to evaluate the spectrum.
+    width : float
+        Resolution $\gamma$; resolving peaks a photon energy $\omega$ apart
+        needs $\gamma \lesssim \omega/4$.
+    n : int, optional
+        Order of the window, exponent $2^n$; 2 or 3 are usual.
+    potential : array, optional
+        Real potential of $H$ on the grid; by default the real part of
+        ``grid.V`` at the current time (call it after the pulse, when the
+        laser field is off).
+    psi : array, optional
+        Wavefunction, by default ``grid.psi``.
+
+    Returns
+    -------
+    P : array
+        Spectral density at ``energies``.
+
+    Notes
+    -----
+    $H$ is discretized with fourth order finite differences, which are
+    accurate to $(k\,\Delta x)^4/90$ relative to the exact kinetic energy
+    $k^2/2$: use a grid spacing with $k\,\Delta x \lesssim 0.5$ for the
+    fastest electrons of interest.
+    """
+
+    from scipy.linalg import solve_banded
+
+    if grid.dim != 1:
+        raise ValueError("photoelectron_spectrum needs a 1d grid")
+    psi = np.asarray(grid.psi if psi is None else psi, dtype=complex)
+    V = np.real(np.asarray(grid.V if potential is None else potential))
+    m = 2 ** int(n)
+    gamma = float(width)
+    N, c = psi.size, 1.0 / (24.0 * grid.dx**2)  # -1/2 d^2/dx^2 = c (f2 - 16 f1 + 30 f0 - 16 f-1 + f-2)
+    diag = 30.0 * c + V
+    # the roots of x^m + gamma^m in the upper half plane: A = prod (H - E - z_k)
+    roots = gamma * np.exp(1j * np.pi * (2 * np.arange(m // 2) + 1) / m)
+    ab = np.zeros((5, N), dtype=complex)
+    ab[0, 2:], ab[1, 1:], ab[3, :-1], ab[4, :-2] = c, -16.0 * c, -16.0 * c, c
+    P = np.empty(len(np.atleast_1d(energies)))
+    for i, E in enumerate(np.atleast_1d(energies)):
+        phi = psi
+        for z in roots:
+            ab[2] = diag - E - z
+            phi = solve_banded((2, 2), ab, phi)
+        P[i] = gamma**m * np.sum(np.abs(phi) ** 2) * grid.dx
+    window_area = gamma * np.pi / (m / 2) / np.sin(np.pi / m)
+    return P / window_area

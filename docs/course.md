@@ -19,16 +19,16 @@ and ends with exercises (solutions folded) and a summary.
 | Week | Topic | Notebooks |
 | --- | --- | --- |
 | 1 | The time-dependent Schrödinger equation: propagator, free spreading, Ehrenfest theorem | [01 Free wavepacket](notebooks/01_free_wavepacket.ipynb), [27 Playground](notebooks/27_playground.ipynb) as a live demo |
-| 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries | [12 Absorbers](notebooks/12_absorbers.ipynb), `benchmarks/benchmark.py` |
-| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb), [09 Double well](notebooks/09_double_well.ipynb) |
-| 4 | Scattering and tunneling: flux, transmission spectra, resonances | [02 Tunneling](notebooks/02_tunneling.ipynb), [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb) |
+| 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries; Crank–Nicolson, Chebyshev and Lanczos propagators | [12 Absorbers](notebooks/12_absorbers.ipynb), [43 Comparing propagators](notebooks/43_comparing_propagators.ipynb), `benchmarks/benchmark.py` |
+| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb), [09 Double well](notebooks/09_double_well.ipynb), [45 Molecular wave packets](notebooks/45_molecular_wavepackets.ipynb) (Morse levels, pump–probe revivals, time of flight) |
+| 4 | Scattering and tunneling: flux, transmission spectra, resonances, Ramsauer–Townsend, tunneling times (Hartman effect, Larmor clock), the Goos–Hänchen shift | [02 Tunneling](notebooks/02_tunneling.ipynb), [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb), [44 Scattering times](notebooks/44_scattering_times.ipynb) |
 
 ## Quantum and classical
 
 | Week | Topic | Notebooks |
 | --- | --- | --- |
-| 5 | Interference, revivals and carpets | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb), [08 Double slit](notebooks/08_double_slit.ipynb), [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb) |
-| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time | [11 Phase space](notebooks/11_phase_space.ipynb) |
+| 5 | Interference, revivals and carpets; the optical analogue: paraxial beams, waveguide arrays, fibre solitons | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb), [08 Double slit](notebooks/08_double_slit.ipynb), [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb), [37 Paraxial optics](notebooks/37_paraxial_optics.ipynb) |
+| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time; the Bohmian picture: velocity field, quantum potential, trajectories | [11 Phase space](notebooks/11_phase_space.ipynb), [36 Bohmian trajectories](notebooks/36_bohmian_trajectories.ipynb) |
 | 7 | Waves in disorder and chaos: branched flow, localization, coherent backscattering, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb), [07 Anderson localization](notebooks/07_anderson_localization.ipynb), [05 Stadium](notebooks/05_stadium_billiard.ipynb), [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb), [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb), [13 Limaçon](notebooks/13_limacon_cavity.ipynb), [34 Coherent backscattering](notebooks/34_coherent_backscattering.ipynb) |
 
 ## Time-dependent Hamiltonians
@@ -36,9 +36,9 @@ and ends with exercises (solutions folded) and a summary.
 | Week | Topic | Notebooks |
 | --- | --- | --- |
 | 8 | Time-dependent perturbation theory, line shapes, Fermi's golden rule, Rabi oscillations | [28 Perturbation theory](notebooks/28_perturbation_theory.ipynb), [09 Double well](notebooks/09_double_well.ipynb) (Rabi part) |
-| 9 | Adiabatic theorem, shortcuts to adiabaticity, Landau–Zener, Berry and Aharonov–Bohm phases, quantum Hall edge states | [29 Adiabatic theorem and Berry phase](notebooks/29_adiabatic_berry_phase.ipynb), [23 Internal states](notebooks/23_internal_states.ipynb), [24 Magnetic fields](notebooks/24_magnetic_fields_rotation.ipynb) (flux through a ring), [33 Quantum Hall edges](notebooks/33_quantum_hall_edges.ipynb) |
-| 10 | Periodic driving: Floquet states, coherent destruction of tunneling, Kapitza pendulum, Bloch oscillations, dynamical localization, Bragg pulses and atom interferometry, the Thouless pump | [30 Floquet states](notebooks/30_floquet_states.ipynb), [17 Kapitza pendulum](notebooks/17_kapitza_pendulum.ipynb), [15 Bloch oscillations](notebooks/15_bloch_oscillations.ipynb), [10 Kicked rotor](notebooks/10_kicked_rotor.ipynb), [31 Atom optics](notebooks/31_atom_optics.ipynb), [32 Thouless pump](notebooks/32_thouless_pump.ipynb) |
-| 11 | Atoms in strong laser fields: ionization, three-step model, high harmonics | [21 Atom in a laser pulse](notebooks/21_atom_in_laser_pulse.ipynb) |
+| 9 | Adiabatic theorem, shortcuts to adiabaticity, Landau–Zener, Berry and Aharonov–Bohm phases, quantum Hall edge states; spin–orbit coupling, Zitterbewegung and Klein tunneling, Dirac cones of a honeycomb lattice | [29 Adiabatic theorem and Berry phase](notebooks/29_adiabatic_berry_phase.ipynb), [23 Internal states](notebooks/23_internal_states.ipynb), [40 Spin–orbit coupling and Dirac](notebooks/40_spin_orbit_and_dirac.ipynb), [47 Dirac cones and Rydberg atoms](notebooks/47_dirac_cones_rydberg_atoms.ipynb) (honeycomb lattice), [24 Magnetic fields](notebooks/24_magnetic_fields_rotation.ipynb) (flux through a ring), [33 Quantum Hall edges](notebooks/33_quantum_hall_edges.ipynb) |
+| 10 | Periodic driving: Floquet states, coherent destruction of tunneling, Kapitza pendulum, Bloch oscillations, dynamical localization and Fermi acceleration, squeezing, spin echo, Bragg pulses and atom interferometry, the Thouless pump | [30 Floquet states](notebooks/30_floquet_states.ipynb), [17 Kapitza pendulum](notebooks/17_kapitza_pendulum.ipynb), [15 Bloch oscillations](notebooks/15_bloch_oscillations.ipynb), [10 Kicked rotor](notebooks/10_kicked_rotor.ipynb), [46 Squeezing, Fermi acceleration and spin echo](notebooks/46_squeezing_fermi_echo.ipynb), [31 Atom optics](notebooks/31_atom_optics.ipynb), [32 Thouless pump](notebooks/32_thouless_pump.ipynb) |
+| 11 | Atoms in strong laser fields: ionization, three-step model, high harmonics, above-threshold ionization and the rescattering plateau; Rydberg wave packets, the Stark map and field ionization | [21 Atom in a laser pulse](notebooks/21_atom_in_laser_pulse.ipynb), [38 Photoelectron spectra](notebooks/38_photoelectron_spectra.ipynb), [47 Dirac cones and Rydberg atoms](notebooks/47_dirac_cones_rydberg_atoms.ipynb) (Rydberg atoms) |
 
 ## Open and many-body systems
 
@@ -46,7 +46,7 @@ and ends with exercises (solutions folded) and a summary.
 | --- | --- | --- |
 | 12 | Measurement and decoherence: Lindblad equation, quantum jumps, Zeno effect | [25 Quantum jumps](notebooks/25_quantum_jumps.ipynb) |
 | 13 | Two particles: exchange symmetry, correlations, entanglement | [18 Two particles](notebooks/18_two_particles.ipynb) |
-| 14 | Nonlinear dynamics: Gross–Pitaevskii equation, solitons, vortices, vortex nucleation in a damped, stirred condensate | [22 Bose–Einstein condensates](notebooks/22_bose_einstein_condensates.ipynb), [24 Magnetic fields and rotation](notebooks/24_magnetic_fields_rotation.ipynb) (vortex lattices), [35 Time-dependent fields](notebooks/35_time_dependent_fields.ipynb) (a stirred condensate) |
+| 14 | Nonlinear dynamics: Gross–Pitaevskii equation, solitons, vortices, vortex nucleation in a damped, stirred condensate, mixtures and internal Josephson junctions, dipolar condensates, rotons and quantum droplets | [22 Bose–Einstein condensates](notebooks/22_bose_einstein_condensates.ipynb), [24 Magnetic fields and rotation](notebooks/24_magnetic_fields_rotation.ipynb) (vortex lattices), [35 Time-dependent fields](notebooks/35_time_dependent_fields.ipynb) (a stirred condensate), [39 Condensate mixtures](notebooks/39_condensate_mixtures.ipynb), [41 Dipolar condensates](notebooks/41_dipolar_condensates.ipynb) |
 
 ## Projects
 
@@ -54,7 +54,9 @@ A four-week project in pairs fits well at the end of the course. Ideas,
 each starting from a notebook:
 
 - Optimal control: shape a pulse that moves a particle from one well of
-  [09](notebooks/09_double_well.ipynb) to the other with the highest fidelity.
+  [09](notebooks/09_double_well.ipynb) to the other with the highest fidelity;
+  [42 Optimal control](notebooks/42_optimal_control.ipynb) has the tools and a
+  first solution, to extend to robust pulses, other targets or a Morse molecule.
 - Scars and periodic orbits in a billiard of your own design, from
   `Shape.from_image` ([19](notebooks/19_billiard_shapes.ipynb), [20](notebooks/20_billiard_phase_space.ipynb)).
 - Dynamical localization in the kicked rotor with noise, and how decoherence

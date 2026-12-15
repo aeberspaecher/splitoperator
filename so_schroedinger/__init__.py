@@ -8,6 +8,9 @@ from . import (
     analyzers,
     bec,
     billiards,
+    bohm,
+    control,
+    dipolar,
     floquet,
     jumps,
     laser,
@@ -15,6 +18,7 @@ from . import (
     phasespace,
     playground,
     plotting,
+    propagators,
     twoparticles,
     units,
 )

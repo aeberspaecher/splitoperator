@@ -22,6 +22,25 @@ coupling (with a momentum-independent coupling).
 Grids, propagators, imaginary time (``so.ground_state``) and
 ``so.diagonalize`` work with these grids, as do analyzers that use the total
 density, like ``Observables`` and ``IntegratedDensity``.
+
+A mixture of condensates, or a spinor condensate with density-density
+interactions, adds the mean field of a symmetric interaction matrix $g_{ij}$,
+
+$$i\partial_t\psi_i = \Big[-\tfrac12\nabla^2 + \sum_j g_{ij}|\psi_j|^2\Big]\psi_i
++ \sum_j V_{ij}\psi_j ,$$
+
+with ``g=[[g11, g12], [g12, g22]]`` on the grid and $\psi$ normalized to 1 in
+total (so the $g_{ij}$ include the atom number). The potential step is then
+split symmetrically into half steps of the interaction, which keep each
+$|\psi_i|$ and are exact, around the step of the potential matrix, so the
+method stays second order also with a coupling between the components.
+
+A kinetic energy that couples the components, $T_{ij}(\mathbf k)$, such as
+spin-orbit coupling or the Dirac Hamiltonian, is given as a function of the
+wavenumbers with ``kinetic=``; :func:`spin_orbit_kinetic` and
+:func:`dirac_kinetic` build the common ones. The kinetic step then applies
+the matrix exponential $e^{-iT(\mathbf k)\Delta t}$ at each $\mathbf k$,
+again exactly.
 """
 
 import numpy as np
@@ -29,10 +48,51 @@ import numpy as np
 from .grid import Grid1d, Grid2d
 from .potentials import ConstantPotential, Potential
 
-__all__ = ["MatrixPotential", "MultiGrid1d", "MultiGrid2d", "pauli"]
+__all__ = ["MatrixPotential", "MultiGrid1d", "MultiGrid2d", "pauli", "spin_orbit_kinetic", "dirac_kinetic"]
 
 #: Pauli matrices $\sigma_x, \sigma_y, \sigma_z$ (and the identity as ``pauli[0]``)
 pauli = np.array([[[1, 0], [0, 1]], [[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]], dtype=complex)
+
+
+def _with_pauli(coefficients, shape):
+    """sum_a c_a sigma_a for coefficient arrays c_0..c_3, shape (2, 2) + shape."""
+    out = np.zeros((2, 2) + shape, dtype=complex)
+    for a, c in enumerate(coefficients):
+        if c is not None:
+            out += pauli[a].reshape((2, 2) + (1,) * len(shape)) * c
+    return out
+
+
+def spin_orbit_kinetic(k_recoil):
+    r"""Kinetic energy of Raman-induced spin-orbit coupling in 1d,
+    $T(k) = \frac12(k + k_R\sigma_z)^2$ (Lin, Jimenez-Garcia and Spielman,
+    Nature 471, 83 (2011)): the two states have their parabolas displaced by
+    $\mp k_R$. Add the Raman coupling $\frac\Omega2\sigma_x$ and a detuning
+    $\frac\delta2\sigma_z$ in the :class:`MatrixPotential`."""
+
+    def kinetic(k):
+        k = np.asarray(k)
+        return _with_pauli([(k**2 + k_recoil**2) / 2, None, None, k_recoil * k], k.shape)
+
+    return kinetic
+
+
+def dirac_kinetic(c=1.0, mass=1.0):
+    r"""Dirac Hamiltonian of a free particle with the speed of light $c$ and
+    mass $m$: $c\,k\,\sigma_x + mc^2\sigma_z$ in 1d and
+    $c(k_x\sigma_x + k_y\sigma_y) + mc^2\sigma_z$ in 2d (e.g. graphene
+    with a gap). Its spectrum $\pm\sqrt{c^2k^2 + m^2c^4}$ has a negative
+    branch, so it has no ground state: use it for real time propagation."""
+
+    def kinetic(k):
+        if isinstance(k, tuple):
+            kx, ky = np.asarray(k[0]), np.asarray(k[1])
+            shape = np.broadcast(kx, ky).shape
+            return _with_pauli([None, c * kx, c * ky, np.full(shape, mass * c**2)], shape)
+        k = np.asarray(k)
+        return _with_pauli([None, c * k, None, np.full(k.shape, mass * c**2)], k.shape)
+
+    return kinetic
 
 
 class MatrixPotential(Potential):
@@ -126,10 +186,32 @@ class _SpinHalf(MatrixPotential):
 class _MultiComponent:
     """Shared code of the multi-component grids: psi has shape (n, ...)."""
 
+    def _set_interaction(self, g):
+        n = self._potential.n
+        if g is None:
+            self.interaction = None
+            return
+        g = np.asarray(g, dtype=float)
+        if g.ndim == 0:
+            g = np.full((n, n), float(g))
+        if g.shape != (n, n) or not np.allclose(g, g.T):
+            raise ValueError(f"g must be a symmetric {n}x{n} matrix")
+        self.interaction = g
+
     def _initialize(self):
         n = self._potential.n
         self.n_components = n
         self.fft_axes = tuple(range(1, self.dim + 1))
+        self.kinetic_matrix = None
+        if self._kinetic_fn is not None:
+            k = self.k_vals if self.dim == 1 else (self.kx_vals[:, None], self.ky_vals[None, :])
+            shape = np.shape(self.k_squared)
+            T = np.asarray(self._kinetic_fn(k), dtype=complex)
+            T = np.broadcast_to(T, (n, n) + shape).copy()
+            if not np.allclose(T, np.conj(np.swapaxes(T, 0, 1))):
+                raise ValueError("the kinetic matrix must be Hermitian")
+            self.kinetic_matrix = T
+            self._kinetic_propagators = {}
         if self._absorber is not None:
             self._absorber0 = np.asarray(self._absorber.V(self._r, 0.0), dtype=complex)
         else:
@@ -184,7 +266,40 @@ class _MultiComponent:
         amplitudes = np.einsum("...ji,...j->...i", np.conj(vecs), psi)
         return np.sum(np.abs(amplitudes) ** 2, axis=tuple(range(amplitudes.ndim - 1))) * self.dV
 
+    def expectation_interaction(self):
+        r"""Mean field energy $\frac12\sum_{ij}g_{ij}\int|\psi_i|^2|\psi_j|^2\,\mathrm{d}V$,
+        for $\psi$ normalized to 1; zero without an interaction matrix."""
+        if self.interaction is None:
+            return 0.0
+        rho = np.abs(self._psi) ** 2
+        flat = rho.reshape(rho.shape[0], -1)
+        overlaps = flat @ flat.T * self.dV
+        return 0.5 * np.sum(self.interaction * overlaps) / (np.sum(rho) * self.dV) ** 2
+
+    def apply_kinetic(self, psi):
+        r"""$T\psi$, with the kinetic matrix if there is one."""
+        Psi = np.fft.fftn(psi, axes=self.fft_axes)
+        if self.kinetic_matrix is None:
+            return np.fft.ifftn(self.k_squared / 2 * Psi, axes=self.fft_axes)
+        return np.fft.ifftn(np.einsum("ij...,j...->i...", self.kinetic_matrix, Psi), axes=self.fft_axes)
+
+    def kinetic_propagator(self, dt):
+        r"""The matrices $e^{-iT(\mathbf k)\Delta t}$, shape ``k shape + (n, n)``; cached per ``dt``."""
+        if dt not in self._kinetic_propagators:
+            w, vecs = np.linalg.eigh(np.moveaxis(self.kinetic_matrix, (0, 1), (-2, -1)))
+            factor = np.einsum("...ik,...k,...jk->...ij", vecs, np.exp(-1j * w * dt), np.conj(vecs))
+            self._kinetic_propagators[dt] = factor.astype(self.dtype)
+        return self._kinetic_propagators[dt]
+
+    def apply_kinetic_step(self, dt):
+        """Apply $e^{-iT\\Delta t}$ in momentum space."""
+        Psi = np.fft.fftn(self._psi, axes=self.fft_axes)
+        Psi = np.moveaxis(np.einsum("...ij,j...->...i", self.kinetic_propagator(dt), Psi), -1, 0)
+        self._psi = np.fft.ifftn(Psi, axes=self.fft_axes)
+
     def expectation_kinetic(self):
+        if self.kinetic_matrix is not None:
+            return np.real(np.sum(np.conj(self._psi) * self.apply_kinetic(self._psi))) / np.sum(np.abs(self._psi) ** 2)
         rho_k = np.abs(np.fft.fftn(self._psi, axes=self.fft_axes)) ** 2
         return np.sum(self.k_squared / 2.0 * rho_k) / np.sum(rho_k)
 
@@ -211,9 +326,25 @@ class _MultiComponent:
         return self._propagators[dt]
 
     def apply_potential_step(self, dt):
-        """Multiply psi by $e^{-iV\\Delta t}$ at each grid point."""
+        """Multiply psi by $e^{-iV\\Delta t}$ at each grid point; with an
+        interaction matrix, between two half steps of the mean field."""
+        imaginary = np.imag(dt) != 0.0
+        if self.interaction is not None:
+            half = self._interaction_factor(dt / 2)
+            self._psi = self._psi * half
         factor = self.potential_propagator(dt)
         self._psi = np.moveaxis(np.einsum("...ij,j...->...i", factor, self._psi), -1, 0)
+        if self.interaction is not None:
+            # real time: the mean field of the new densities, which makes the step symmetric;
+            # imaginary time: the same factor again, as for a single component
+            self._psi = self._psi * (half if imaginary else self._interaction_factor(dt / 2))
+
+    def _interaction_factor(self, dt):
+        rho = np.abs(self._psi) ** 2
+        if np.imag(dt) != 0.0:  # imaginary time: the mean field of the normalized state
+            rho /= np.sum(rho) * self.dV
+        mean_field = np.einsum("ij,j...->i...", self.interaction, rho)
+        return np.exp(-1j * mean_field * dt).astype(self.dtype, copy=False)
 
 
 class MultiGrid1d(_MultiComponent, Grid1d):
@@ -230,11 +361,23 @@ class MultiGrid1d(_MultiComponent, Grid1d):
     absorber : Potential, optional
         A scalar absorber acting on all components.
     dtype : complex dtype, optional
+    g : array, optional
+        Symmetric $n\times n$ interaction matrix $g_{ij}$ of a condensate
+        mixture (a number means the same value for all pairs); None for no
+        interaction.
+    kinetic : callable, optional
+        ``kinetic(k)`` returns the Hermitian kinetic matrix $T_{ij}(k)$,
+        shape ``(n, n) + k.shape``, replacing $k^2/2$ on every component; in
+        2d it is called with ``k = (kx, ky)``. See :func:`spin_orbit_kinetic`
+        and :func:`dirac_kinetic`.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=None, kinetic=None):
         if not isinstance(potential, MatrixPotential):
             raise TypeError("a MultiGrid needs a MatrixPotential")
+        self._potential = potential
+        self._set_interaction(g)
+        self._kinetic_fn = kinetic
         super().__init__(size, grid_samples, potential, psi0, absorber, dtype)
 
 
@@ -242,7 +385,10 @@ class MultiGrid2d(_MultiComponent, Grid2d):
     r"""A 2d grid for an $n$-component wavefunction ``psi[i, x, y]``; see
     :class:`MultiGrid1d`."""
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=None, kinetic=None):
         if not isinstance(potential, MatrixPotential):
             raise TypeError("a MultiGrid needs a MatrixPotential")
+        self._potential = potential
+        self._set_interaction(g)
+        self._kinetic_fn = kinetic
         super().__init__(size, grid_samples, potential, psi0, absorber, dtype)

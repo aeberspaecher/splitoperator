@@ -24,15 +24,17 @@ LITE = "lite/lab/index.html?path="
 GROUPS = [
     (
         "First steps",
-        "Free motion, tunneling and bound states, with the tools used throughout: phase space pictures and "
-        "absorbing boundaries.",
-        ["01", "02", "03", "06", "11", "12"],
+        "Free motion, tunneling, bound states and molecular wave packets, with the tools used throughout: phase "
+        "space pictures, Bohmian trajectories, absorbing boundaries, and how the split operator compares with other "
+        "propagators.",
+        ["01", "02", "03", "45", "06", "11", "36", "12", "43"],
     ),
     (
         "One dimension",
-        "Transmission, lattices, gravity, double wells, driven systems and Floquet states, time-dependent "
-        "perturbation theory, atom optics and the Thouless pump.",
-        ["14", "15", "16", "17", "09", "28", "30", "10", "07", "31", "32"],
+        "Transmission and scattering times, lattices, gravity, double wells, driven systems and Floquet states, "
+        "squeezing, Fermi acceleration and spin echo, time-dependent perturbation theory, optimal control, atom "
+        "optics, the Thouless pump, and light beams in waveguides and fibres.",
+        ["14", "44", "15", "16", "17", "09", "28", "42", "30", "10", "46", "07", "31", "32", "37"],
     ),
     (
         "Two dimensions and billiards",
@@ -42,14 +44,17 @@ GROUPS = [
     ),
     (
         "Interacting particles",
-        "Two particles in one dimension, and the mean field of a Bose–Einstein condensate.",
-        ["18", "22"],
+        "Two particles in one dimension, the mean field of a Bose–Einstein condensate, condensate mixtures, and "
+        "dipolar condensates with quantum droplets.",
+        ["18", "22", "39", "41"],
     ),
     (
         "Fields and internal states",
         "Atoms in laser pulses, spin and level crossings, adiabatic following and the Berry phase, magnetic "
-        "fields, rotating frames, quantum Hall edge states, and fields switched on in time.",
-        ["21", "23", "29", "24", "33", "35"],
+        "fields, rotating frames, quantum Hall edge states, fields switched on in time, photoelectron spectra, "
+        "spin–orbit coupling and the Dirac equation, Dirac cones of a honeycomb lattice, and Rydberg atoms in "
+        "electric fields.",
+        ["21", "38", "23", "40", "47", "29", "24", "33", "35"],
     ),
     (
         "Open systems, three dimensions and play",

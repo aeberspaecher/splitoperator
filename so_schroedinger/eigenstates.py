@@ -81,7 +81,7 @@ def lowest_eigenstates(
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
-    if grid.g != 0.0 and n_states > 1:
+    if (grid.is_nonlinear or getattr(grid, "interaction", None) is not None) and n_states > 1:
         raise ValueError("With a nonlinearity g, only the ground state can be found (use ground_state).")
 
     rng = np.random.default_rng(rng)
@@ -195,7 +195,7 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
-    if grid.g != 0.0:
+    if grid.is_nonlinear or getattr(grid, "interaction", None) is not None:
         raise ValueError("diagonalize needs a linear Hamiltonian (g = 0).")
     shape = np.shape(grid.psi)
     size = int(np.prod(shape))
@@ -203,7 +203,8 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
     axes = getattr(grid, "fft_axes", None)
     if getattr(grid, "n_components", 1) > 1:
         # matrix potential: complex Hermitian unless all entries are real
-        real = not np.any(np.imag(grid.V))
+        complex_terms = getattr(grid, "kinetic_matrix", None) is not None or getattr(grid, "lz_coefficient", 0.0)
+        real = not (np.any(np.imag(grid.V)) or complex_terms)
         dtype = float if real else complex
 
         def apply_v(v):
@@ -219,9 +220,16 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
     if lz:
         dtype = complex  # -w L_z is imaginary in position space
 
+    custom_kinetic = getattr(grid, "kinetic_matrix", None) is not None
+    if custom_kinetic:
+        dtype = complex  # e.g. spin-orbit coupling: complex in position space
+
     def apply_h(v):
         v = v.reshape(shape)
-        kinetic = scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, axes=axes, workers=-1), axes=axes, workers=-1)
+        if custom_kinetic:
+            kinetic = grid.apply_kinetic(v)
+        else:
+            kinetic = scipy.fft.ifftn(half_k2 * scipy.fft.fftn(v, axes=axes, workers=-1), axes=axes, workers=-1)
         hv = (kinetic.real if dtype is float else kinetic) + apply_v(v)
         if lz:
             hv = hv - lz * grid.apply_lz(v)

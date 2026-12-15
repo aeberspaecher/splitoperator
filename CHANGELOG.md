@@ -18,6 +18,56 @@
   propagates the dissipative Gross-Pitaevskii equation. Notebook 35 (the
   Faraday kick of a switched-on field, and a stirred condensate that
   nucleates a vortex lattice).
+- `so.bohm`: Bohmian velocity field, quantum potential and force, and the
+  `BohmTrajectories` analyzer that follows trajectories during a
+  propagation. Notebook 36 (Bohmian trajectories in an oscillator, in
+  interference and tunneling, and the balance of quantum and Coulomb or
+  Lorentz forces in stationary states).
+- Notebook 37 (paraxial optics: Gaussian beams and the Gouy phase,
+  graded-index fibres, directional couplers and discrete diffraction in
+  waveguide arrays, fibre solitons and the self-focusing collapse).
+- `laser.photoelectron_spectrum`: energy spectra of 1d wavefunctions with
+  the window operator method. Notebook 38 (above-threshold ionization, the
+  2 Up and 10 Up cutoffs and the simple-man model).
+- `MultiGrid1d`/`MultiGrid2d(g=...)`: an interaction matrix g_ij for
+  condensate mixtures and pseudo-spin-1/2 condensates. Notebook 39
+  (miscibility, the spin-mode instability and domain formation, internal
+  Josephson oscillations and self-trapping).
+- `MultiGrid1d`/`MultiGrid2d(kinetic=...)`: a kinetic energy that is a
+  Hermitian matrix in k, with `spin_orbit_kinetic` (Raman spin-orbit
+  coupling) and `dirac_kinetic` (the Dirac equation in 1d and 2d); the
+  kinetic step stays exact, and `diagonalize` and `energy` use it. Fixed
+  `diagonalize` dropping the imaginary part of a real potential matrix
+  applied to complex vectors. Notebook 40 (spin-momentum locking,
+  Zitterbewegung of atoms and of a Dirac particle, Klein tunneling).
+- `so.dipolar`: the dipole-dipole interaction (3d with a spherical cutoff,
+  or a quasi-2d pancake) and the Lee-Huang-Yang correction as mean-field
+  terms, `Grid1d/2d/3d(mean_field=[...])`; `lhy_coefficient` and the
+  quasi-2d `dipolar_dispersion`. The propagator, `ground_state`, `energy`
+  and `chemical_potential` include them. Notebook 41 (magnetostriction
+  against Thomas-Fermi theory, the roton instability, mean-field collapse
+  against a crystal of quantum droplets).
+- `so.control`: state-to-state optimal control with `ControlProblem` (the
+  exact gradient of the discretized propagator from one forward and one
+  backward propagation) and `grape` (L-BFGS with bounds and a fluence
+  penalty). Notebook 42 (the 1/e limit of a linearly driven oscillator,
+  transfer between the wells of a double well and its speed limit).
+- `so.propagators`: `CrankNicolson` (1d, finite differences), `Chebyshev`
+  and `Lanczos` (short iterative Lanczos) with the `propagate` call of
+  `SplitOperator` and a count of Hamiltonian applications. Notebook 43
+  (work against precision on exact solutions, the spatial error of the
+  three-point Laplacian, time-dependent Hamiltonians).
+- Notebook 44 (Ramsauer-Townsend resonances, the Hartman effect and the
+  Larmor clock, each against exact stationary scattering; the Goos–Hänchen
+  shift of a 2d packet against Artmann's formula).
+- Notebook 45 (the Morse spectrum, a pumped vibrational packet with its
+  half and full revivals and a pump-probe signal, time of flight).
+- Notebook 46 (squeezing by frequency jumps and parametric driving, quantum
+  and classical Fermi acceleration on a vibrating mirror, the spin echo of a
+  moving particle with one and two pulses).
+- Notebook 47 (honeycomb bands and conical diffraction at a Dirac point,
+  compared with the 2d Dirac equation; Rydberg wave packets with Kepler
+  period and revivals; the Stark map and field ionization at 1/(9n^4)).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
