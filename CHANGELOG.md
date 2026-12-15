@@ -61,6 +61,9 @@
   Larmor clock, each against exact stationary scattering).
 - Notebook 45 (the Morse spectrum, a pumped vibrational packet with its
   half and full revivals and a pump-probe signal, time of flight).
+- Notebook 46 (squeezing by frequency jumps and parametric driving, quantum
+  and classical Fermi acceleration on a vibrating mirror, the spin echo of a
+  moving particle with one and two pulses).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
