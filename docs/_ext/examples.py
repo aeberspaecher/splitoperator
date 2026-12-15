@@ -30,8 +30,9 @@ GROUPS = [
     ),
     (
         "One dimension",
-        "Transmission, lattices, gravity, double wells and driven systems.",
-        ["14", "15", "16", "17", "09", "10", "07"],
+        "Transmission, lattices, gravity, double wells, driven systems and Floquet states, and time-dependent "
+        "perturbation theory.",
+        ["14", "15", "16", "17", "09", "28", "30", "10", "07"],
     ),
     (
         "Two dimensions and billiards",
@@ -46,8 +47,9 @@ GROUPS = [
     ),
     (
         "Fields and internal states",
-        "Atoms in laser pulses, spin and level crossings, magnetic fields and rotating frames.",
-        ["21", "23", "24"],
+        "Atoms in laser pulses, spin and level crossings, adiabatic following and the Berry phase, magnetic "
+        "fields and rotating frames.",
+        ["21", "23", "29", "24"],
     ),
     (
         "Open systems, three dimensions and play",

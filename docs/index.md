@@ -9,6 +9,7 @@
 :hidden:
 
 examples
+course
 Notebooks in the browser <https://aeberspaecher.github.io/splitoperator/lite/lab/index.html>
 api/index
 changelog

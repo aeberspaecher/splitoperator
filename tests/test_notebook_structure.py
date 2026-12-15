@@ -13,7 +13,7 @@ LINK = re.compile(re.escape(API) + r"([\w.]+)\.html(?:#([\w.]+))?")
 
 # Notebooks that follow the teaching template: a header with learning goals,
 # prerequisites, course week and the API used, then exercises and a summary.
-TEACHING = {"01", "02", "09"}
+TEACHING = {"01", "02", "09", "28", "29", "30"}
 
 
 def _markdown(path):
