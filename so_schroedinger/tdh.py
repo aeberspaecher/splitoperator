@@ -48,7 +48,9 @@ class Hartree:
         used.
     phi_x, phi_y : array, optional
         Initial factors on ``grid.x_vals`` and ``grid.y_vals``. By default,
-        the product closest to ``grid.psi`` (its leading singular vectors).
+        the normalized product closest to ``grid.psi`` (its leading singular
+        vectors), whose overlap with ``grid.psi`` is the largest singular
+        value $s_0$.
     """
 
     def __init__(self, grid, phi_x=None, phi_y=None):
@@ -60,11 +62,9 @@ class Hartree:
         self._half_kx = grid.kx_vals**2 / 2
         self._half_ky = grid.ky_vals**2 / 2
         if phi_x is None or phi_y is None:
-            u, s, vh = np.linalg.svd(np.asarray(grid.psi) * np.sqrt(grid.dV))
+            u, _, vh = np.linalg.svd(np.asarray(grid.psi) * np.sqrt(grid.dV))
             phi_x, phi_y = u[:, 0] / np.sqrt(self.dx), vh[0] / np.sqrt(self.dy)
-            self.amplitude = complex(s[0])
-        else:
-            self.amplitude = 1.0 + 0.0j
+        self.amplitude = 1.0 + 0.0j
         self.phi_x = np.array(phi_x, dtype=complex)
         self.phi_y = np.array(phi_y, dtype=complex)
         self.phi_x /= np.sqrt(np.sum(np.abs(self.phi_x) ** 2) * self.dx)

@@ -139,8 +139,8 @@ class CrossCorrelation(Analyzer):
 
         a_in, b_out = np.asarray(a_in), np.asarray(b_out)
         k_in, k_out = np.asarray(k_in, dtype=float), np.asarray(k_out, dtype=float)
-        weight = np.abs(a_in * b_out)
-        ok = (weight > 1e-8 * np.nanmax(weight)) & np.isfinite(k_in) & np.isfinite(k_out)
+        weight = np.nan_to_num(np.abs(a_in * b_out))
+        ok = (weight > 1e-8 * weight.max()) & np.isfinite(k_in) & np.isfinite(k_out)
         denominator = np.where(ok, 2 * np.pi * np.conj(b_out) * a_in, 1.0)
         s = np.sqrt(np.abs(k_in * k_out)) * self.transform(E)[:, index] / denominator
         return np.where(ok, s, np.nan)

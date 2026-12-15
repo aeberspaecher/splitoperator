@@ -31,7 +31,7 @@ integrated with the classical fourth order Runge-Kutta scheme.
 
 import numpy as np
 
-__all__ = ["ThawedGaussian", "HermanKluk", "coherent_state"]
+__all__ = ["ThawedGaussian", "HermanKluk", "coherent_state", "coherent_overlap"]
 
 
 def _potential_function(potential, h):
@@ -63,6 +63,15 @@ def coherent_state(x, q, p, gamma):
     return (gamma / np.pi) ** 0.25 * np.exp(-gamma / 2 * (x - q) ** 2 + 1j * p * (x - q))
 
 
+def coherent_overlap(q1, p1, q2, p2, gamma):
+    r"""$\langle g_\gamma(q_1, p_1)|g_\gamma(q_2, p_2)\rangle = \exp\big(
+    -\frac\gamma4(q_1 - q_2)^2 - \frac{(p_1 - p_2)^2}{4\gamma} +
+    \frac i2(p_1 + p_2)(q_1 - q_2)\big)$."""
+
+    dq, dp = np.subtract(q1, q2), np.subtract(p1, p2)
+    return np.exp(-gamma * dq**2 / 4 - dp**2 / (4 * gamma) + 0.5j * np.add(p1, p2) * dq)
+
+
 class ThawedGaussian:
     r"""Heller's thawed Gaussian wavepacket.
 
@@ -72,8 +81,15 @@ class ThawedGaussian:
     \tfrac12 V''(q),\quad \dot\gamma = i\alpha + \tfrac12 p^2 - V(q).$$
 
     It starts as ``so.Gaussian1d(x0, sigma, p0)``, i.e. $\alpha_0 =
-    i/(2\sigma^2)$. The norm is conserved exactly; the energy is not, since
-    the potential is replaced by its local quadratic expansion.
+    i/(2\sigma^2)$. The width equation is solved in its linear form,
+    $\alpha = P/(2Q)$ with $\dot Q = P$, $\dot P = -V''(q)\,Q$ (the
+    stability matrix acting on the complex vector $(Q, P)$), which stays
+    regular where the Riccati equation for $\alpha$ is stiff; then
+    $\gamma_t = \gamma_0 + S_t + \frac i2\ln Q_t$ with the classical action
+    $S_t = \int(\frac12 p^2 - V)\,\mathrm{d}t$ and the branch of the
+    logarithm followed in time. The norm is conserved exactly; the energy
+    is not, since the potential is replaced by its local quadratic
+    expansion.
 
     Parameters
     ----------
@@ -89,21 +105,32 @@ class ThawedGaussian:
     def __init__(self, potential, x0, sigma, p0, h=1e-4):
         self._derivatives = _potential_function(potential, h)
         self.t = 0.0
-        self.q, self.p = float(x0), float(p0)
-        self.alpha = 0.5j / float(sigma) ** 2
-        self.gamma = 0.25j * np.log(np.pi * float(sigma) ** 2)
+        self.q, self.p, self.S = float(x0), float(p0), 0.0
+        self._QP = np.array([1.0, 1j / float(sigma) ** 2])  # Q, P with P/(2Q) = alpha
+        self._gamma0 = 0.25j * np.log(np.pi * float(sigma) ** 2)
+        self._phase_q = 0.0  # continuous arg Q
+
+    @property
+    def alpha(self):
+        r"""Complex width parameter $\alpha_t$."""
+        return self._QP[1] / (2 * self._QP[0])
+
+    @property
+    def gamma(self):
+        r"""Complex phase $\gamma_t$ (its imaginary part keeps the norm)."""
+        return self._gamma0 + self.S + 0.5j * (np.log(np.abs(self._QP[0])) + 1j * self._phase_q)
 
     def _rhs(self, y, t):
-        q, p, alpha, gamma = y
+        q, p, _, big_q, big_p = y
         v, dv, d2v = self._derivatives(np.real(q), t)
-        return np.array([p, -dv, -2 * alpha**2 - d2v / 2, 1j * alpha + p**2 / 2 - v])
+        return np.array([p, -dv, p**2 / 2 - v, big_p, -d2v * big_q])
 
     def propagate(self, dt, n_steps, callback=None, every=1):
         """Do ``n_steps`` Runge-Kutta steps of length ``dt``;
         ``callback(self)`` after every ``every`` steps."""
 
         callbacks = [] if callback is None else [callback] if callable(callback) else list(callback)
-        y = np.array([self.q, self.p, self.alpha, self.gamma], dtype=complex)
+        y = np.array([self.q, self.p, self.S, *self._QP], dtype=complex)
         for i in range(int(n_steps)):
             t = self.t
             k1 = self._rhs(y, t)
@@ -112,7 +139,10 @@ class ThawedGaussian:
             k4 = self._rhs(y + dt * k3, t + dt)
             y = y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
             self.t = t + dt
-            self.q, self.p, self.alpha, self.gamma = float(y[0].real), float(y[1].real), y[2], y[3]
+            self.q, self.p, self.S = float(y[0].real), float(y[1].real), float(y[2].real)
+            step = np.angle(y[3] / self._QP[0])  # arg Q changes by less than pi per step
+            self._QP = y[3:].copy()
+            self._phase_q += step
             if callbacks and (i + 1) % every == 0:
                 for cb in callbacks:
                     cb(self)
@@ -255,6 +285,14 @@ class HermanKluk:
             if callbacks and (i + 1) % every == 0:
                 for cb in callbacks:
                     cb(self)
+
+    def project(self, q, p):
+        r"""$\langle g_\gamma(q, p)|\psi(t)\rangle$, the overlap with a coherent
+        state, computed analytically; for $\psi_0 = g_\gamma(q_0, p_0)$ the
+        autocorrelation is ``project(q0, p0)``."""
+
+        amplitude = self.weights * np.exp(1j * self.S) * (self.C if self.prefactor else 1.0)
+        return complex(np.sum(amplitude * coherent_overlap(q, p, self.q, self.p, self.gamma)))
 
     def psi(self, x=None, chunk=2048):
         r"""$\psi(x, t)$ at the positions ``x`` (default: those of the

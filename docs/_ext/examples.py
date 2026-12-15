@@ -25,9 +25,9 @@ GROUPS = [
     (
         "First steps",
         "Free motion, tunneling, bound states and molecular wave packets, with the tools used throughout: phase "
-        "space pictures, Bohmian trajectories, absorbing boundaries, and how the split operator compares with other "
-        "propagators.",
-        ["01", "02", "03", "45", "06", "11", "36", "48", "12", "43"],
+        "space pictures, Bohmian trajectories, semiclassical wave packets, absorbing boundaries, and how the split "
+        "operator compares with other propagators, basis sets and approximations.",
+        ["01", "02", "03", "45", "06", "11", "36", "48", "50", "12", "43", "51"],
     ),
     (
         "One dimension",
@@ -39,8 +39,8 @@ GROUPS = [
     (
         "Two dimensions and billiards",
         "Waves in random potentials, behind slits and in cavities of any shape, how classical chaos shows "
-        "in eigenstates and spectra, and coherent backscattering.",
-        ["04", "08", "05", "19", "20", "13", "34"],
+        "in eigenstates and spectra, coherent backscattering, and a chemical reaction.",
+        ["04", "08", "05", "19", "20", "13", "34", "49"],
     ),
     (
         "Interacting particles",
