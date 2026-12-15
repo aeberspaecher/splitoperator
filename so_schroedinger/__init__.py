@@ -11,6 +11,7 @@ from . import (
     bohm,
     control,
     dipolar,
+    dvr,
     floquet,
     jumps,
     laser,
@@ -19,6 +20,8 @@ from . import (
     playground,
     plotting,
     propagators,
+    semiclassical,
+    tdh,
     twoparticles,
     units,
 )

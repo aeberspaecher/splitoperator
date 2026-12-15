@@ -31,6 +31,7 @@ __all__ = [
     "Ramp1d",
     "MovingRamp1d",
     "HarmOscPot",
+    "MorsePotential1d",
     "LinearPotential1d",
     "CosinePotential1d",
     "InterpolatingPotential1d",
@@ -584,6 +585,68 @@ class HarmOscPot(Potential1d):
 
     def V(self, x, t):
         return 0.5 * self._omega0**2 * (np.asarray(x) - self._x0) ** 2 + 0.0j
+
+
+class MorsePotential1d(Potential1d):
+    r"""The Morse potential $V = D\,\big(1 - e^{-a(x - x_e)}\big)^2$ of a
+    diatomic molecule, with dissociation energy $D$ and range $1/a$.
+
+    Its bound levels are known exactly (for the reduced mass $m = 1$):
+
+    $$E_n = \omega\,(n + \tfrac12) - \chi\,(n + \tfrac12)^2,\qquad
+    \omega = a\sqrt{2D},\quad \chi = a^2/2,$$
+
+    for $n + \frac12 < \sqrt{2D}/a$; see :meth:`levels`.
+    """
+
+    is_time_dependent = False
+
+    def __init__(self, D, a, x_e=0.0):  # noqa: N803 (D as in the literature)
+        """Create a Morse potential.
+
+        Parameters
+        ----------
+        D : float
+            Dissociation energy (depth of the well), > 0.
+        a : float
+            Inverse range, > 0.
+        x_e : float, optional
+            Equilibrium position (bottom of the well).
+
+        Notes
+        -----
+        Reference: Morse, Phys. Rev. 34, 57 (1929).
+        """
+
+        if D <= 0 or a <= 0:
+            raise ValueError("D and a must be positive")
+        self.D, self.a, self.x_e = float(D), float(a), float(x_e)
+
+    @property
+    def omega(self):
+        r"""Harmonic frequency $\omega = a\sqrt{2D}$ at the bottom of the well."""
+        return self.a * np.sqrt(2 * self.D)
+
+    @property
+    def chi(self):
+        r"""Anharmonicity $\chi = a^2/2$."""
+        return self.a**2 / 2
+
+    @property
+    def n_bound(self):
+        r"""Number of bound levels, $\lfloor\sqrt{2D}/a - \frac12\rfloor + 1$."""
+        return int(np.floor(np.sqrt(2 * self.D) / self.a - 0.5)) + 1
+
+    def levels(self, n=None):
+        r"""Exact energies $E_0, E_1, \dots$ of the first ``n`` bound levels
+        (all of them by default), measured from the bottom of the well."""
+
+        n = self.n_bound if n is None else min(int(n), self.n_bound)
+        m = np.arange(n) + 0.5
+        return self.omega * m - self.chi * m**2
+
+    def V(self, x, t):
+        return self.D * (1.0 - np.exp(-self.a * (np.asarray(x) - self.x_e))) ** 2 + 0.0j
 
 
 class LinearPotential1d(Potential1d):

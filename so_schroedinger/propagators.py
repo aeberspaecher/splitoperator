@@ -30,7 +30,7 @@ import scipy.sparse.linalg
 from scipy.linalg import eigh_tridiagonal
 from scipy.special import jv
 
-__all__ = ["CrankNicolson", "Chebyshev", "Lanczos"]
+__all__ = ["CrankNicolson", "Chebyshev", "Lanczos", "Magnus4"]
 
 
 def _check(grid, dt):
@@ -59,11 +59,12 @@ class _Propagator:
                 for cb in callbacks:
                     cb(grid)
 
-    def _apply_h(self, grid, psi):
-        """$H\\psi$ with the kinetic energy applied by FFT."""
+    def _apply_h(self, grid, psi, V=None):
+        """$H\\psi$ with the kinetic energy applied by FFT; ``V`` replaces the
+        grid's potential if given."""
         self.n_hamiltonian += 1
         kinetic = scipy.fft.ifftn(grid.k_squared / 2 * scipy.fft.fftn(psi))
-        return kinetic + grid.V * psi
+        return kinetic + (grid.V if V is None else V) * psi
 
 
 class CrankNicolson(_Propagator):
@@ -159,13 +160,13 @@ class Lanczos(_Propagator):
         self.max_dim = int(max_dim)
         self.dimensions = []
 
-    def _step(self, grid, psi, dt):
+    def _step(self, grid, psi, dt, V=None):
         norm = np.sqrt(np.vdot(psi, psi).real)
         basis = [psi / norm]
         alphas, betas = [], []
         previous, beta = 0.0, 0.0
         for m in range(1, self.max_dim + 1):
-            w = self._apply_h(grid, basis[-1]) - beta * previous
+            w = self._apply_h(grid, basis[-1], V) - beta * previous
             alpha = np.vdot(basis[-1], w).real
             w = w - alpha * basis[-1]
             for b in basis:  # full reorthogonalization keeps the basis orthonormal
@@ -187,3 +188,68 @@ class Lanczos(_Propagator):
             basis.append(w / beta_next)
         self.dimensions.append(m)
         return norm * sum(c * b for c, b in zip(coefficients, basis, strict=True))
+
+
+class Magnus4(_Propagator):
+    r"""Fourth order commutator-free Magnus integrator.
+
+    For $H(t) = T + V(t)$, one step is
+
+    $$\psi(t + \Delta t) = e^{-i\Delta t(\alpha_1 H_1 + \alpha_2 H_2)}\,
+    e^{-i\Delta t(\alpha_2 H_1 + \alpha_1 H_2)}\,\psi(t),$$
+
+    with $H_{1,2} = H(t + (\frac12 \mp \frac{\sqrt3}{6})\Delta t)$ at the
+    Gauss points and $\alpha_{1,2} = \frac14 \mp \frac{\sqrt3}{6}$.
+    Each exponential holds a fixed Hamiltonian
+    $\frac12 T + \alpha V_1 + \alpha' V_2$ and is applied by short
+    iterative Lanczos. The global error is $O(\Delta t^4)$, against
+    $O(\Delta t^2)$ for the exponential midpoint rule of the other
+    propagators here and for the Strang splitting; no commutators of $H$
+    are needed. For a static potential, it is exact like :class:`Lanczos`.
+
+    Parameters
+    ----------
+    tol, max_dim
+        Passed on to the Lanczos exponentials, see :class:`Lanczos`.
+    """
+
+    c1, c2 = 0.5 - np.sqrt(3) / 6, 0.5 + np.sqrt(3) / 6
+    alpha1, alpha2 = 0.25 - np.sqrt(3) / 6, 0.25 + np.sqrt(3) / 6
+
+    def __init__(self, tol=1e-12, max_dim=60):
+        super().__init__()
+        self._lanczos = Lanczos(tol, max_dim)
+
+    @property
+    def n_hamiltonian(self):
+        """Applications of $H$ so far."""
+        return self._lanczos.n_hamiltonian
+
+    @n_hamiltonian.setter
+    def n_hamiltonian(self, value):
+        if hasattr(self, "_lanczos"):
+            self._lanczos.n_hamiltonian = value
+
+    def propagate(self, grid, dt, n_steps, callback=None, every=1):
+        """Do ``n_steps`` steps of length ``dt``; ``callback(grid)`` after
+        every ``every`` steps."""
+        _check(grid, dt)
+        callbacks = [] if callback is None else [callback] if callable(callback) else list(callback)
+        dt = float(np.real(dt))
+        for i in range(int(n_steps)):
+            if grid.update_pot:
+                grid.update_potential(grid.t + self.c1 * dt)
+                v1 = np.array(grid.V)
+                grid.update_potential(grid.t + self.c2 * dt)
+                v2 = np.array(grid.V)
+            else:
+                v1 = v2 = np.asarray(grid.V)
+            # exp(-i dt (a2 H1 + a1 H2)) first; a1 + a2 = 1/2, so each holds T/2
+            psi = np.asarray(grid.psi)
+            psi = self._lanczos._step(grid, psi, dt / 2, 2 * (self.alpha2 * v1 + self.alpha1 * v2))
+            psi = self._lanczos._step(grid, psi, dt / 2, 2 * (self.alpha1 * v1 + self.alpha2 * v2))
+            grid._psi = psi
+            grid.t = grid.t + dt
+            if callbacks and (i + 1) % every == 0:
+                for cb in callbacks:
+                    cb(grid)
