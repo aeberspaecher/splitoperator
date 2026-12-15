@@ -64,3 +64,30 @@ def test_harmonic_spectrum_finds_frequency():
     assert order[np.argmax(power)] == pytest.approx(3.0, abs=0.02)
     with pytest.raises(ValueError):
         laser.harmonic_spectrum(t**1.1, t)
+
+
+@pytest.mark.parametrize("n", [1, 2, 3])
+def test_photoelectron_spectrum_of_a_bound_state_and_a_free_packet(n):
+    from so_schroedinger.laser import photoelectron_spectrum
+
+    grid = so.Grid1d((-200, 200), 2048, so.SoftCoulomb(), so.Gaussian1d(0, 1, 0))
+    E0 = so.ground_state(grid)
+    E = np.linspace(-0.8, -0.2, 1201)
+    P = photoelectron_spectrum(grid, E, width=0.01, n=n)
+    assert E[np.argmax(P)] == pytest.approx(E0, abs=1e-3)
+    if n > 1:  # the Lorentzian window of n = 1 has long tails
+        assert np.trapezoid(P, E) == pytest.approx(1.0, abs=1e-3)
+
+    packet = so.Grid1d((-400, 400), 8192, so.ConstantPotential(0.0), so.Gaussian1d(0, 20, 1.0))
+    E = np.linspace(0, 1.2, 601)
+    P = photoelectron_spectrum(packet, E, width=0.02, n=max(n, 2))  # wider than the box level spacing
+    assert np.trapezoid(P, E) == pytest.approx(1.0, abs=1e-4)
+    assert np.trapezoid(E * P, E) == pytest.approx(packet.energy(), abs=1e-4)
+
+
+def test_photoelectron_spectrum_needs_1d():
+    from so_schroedinger.laser import photoelectron_spectrum
+
+    grid = so.Grid2d(((-4, 4), (-4, 4)), 16, so.HarmOscPot2d(1.0), so.Gaussian2d(0, 0, 1))
+    with pytest.raises(ValueError):
+        photoelectron_spectrum(grid, [0.0], 0.1)

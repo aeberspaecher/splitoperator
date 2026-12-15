@@ -26,6 +26,9 @@
 - Notebook 37 (paraxial optics: Gaussian beams and the Gouy phase,
   graded-index fibres, directional couplers and discrete diffraction in
   waveguide arrays, fibre solitons and the self-focusing collapse).
+- `laser.photoelectron_spectrum`: energy spectra of 1d wavefunctions with
+  the window operator method. Notebook 38 (above-threshold ionization, the
+  2 Up and 10 Up cutoffs and the simple-man model).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
