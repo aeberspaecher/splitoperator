@@ -217,6 +217,29 @@ probabilities (\cref{ch:scattering}), and the wavefunction removed by a
 mask can be collected and transformed into a momentum distribution, as
 in the photoelectron spectra of \cref{ch:strong_fields}.
 
+The grid is a finite, periodic world, and \cref{fig:grids} shows
+what that means. On a periodic grid, what leaves on the right comes back
+on the left: the parts of a packet reflected and transmitted by a barrier
+return after one trip around the box and interfere with each other,
+filling the box with a pattern that has nothing to do with the physics
+of an open system (panel a). An absorber removes them at the edges
+(panel b). The momentum grid is periodic too: a packet accelerated by a
+constant force reaches $k = \pi/\dx$ and reappears at $-\pi/\dx$
+(panel c), the numerical twin of a Bloch oscillation. The cure is a finer
+grid, or a frame that moves with the packet.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch02_grids}
+  \caption{What a grid does to a wave. (a) A packet on a barrier in a periodic box
+    of length 80 (density on a logarithmic scale): reflected and
+    transmitted parts wrap around and meet again. (b) The same with
+    Manolopoulos absorbers at the edges. (c) A packet under a constant
+    force in momentum space: its momentum grows linearly until it reaches
+    the edge of the grid at $\pi/\dx$ (dotted) and wraps around.}
+  \label{fig:grids}
+\end{figure}
+
 \section{Other propagators}\label{sec:other_propagators}
 
 The split-operator method needs a potential that is local in position

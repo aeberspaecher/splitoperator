@@ -68,6 +68,25 @@ density: each point of phase space moves along a classical trajectory.
 For anharmonic potentials, the quantum terms generate the interference
 structures that classical densities do not have.
 
+\Cref{fig:wigner_movie} follows a Wigner function in the anharmonic
+well $V = x^4/40$. At first, the blob moves along the classical orbit,
+and Liouville flow stretches it, because the period depends on the
+energy. Soon it is wound into a spiral whose turns lie closer together
+than $\hbar$; there, the classical picture fails, and the turns interfere,
+filling the inside of the orbit with fringes of alternating sign. The
+negative regions are the signature of the quantum state: no classical
+ensemble looks like this.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch06_wigner_movie}
+  \caption{Wigner function of a Gaussian released at $x = 4$ in the quartic well
+    $V = x^4/40$, at four times (red positive, blue negative, $\abs x <
+    6.5$, $\abs p < 5$): the blob shears into a spiral that interferes
+    with itself.}
+  \label{fig:wigner_movie}
+\end{figure}
+
 \section{The Husimi function}\label{sec:husimi}
 
 Negative values and fine fringes make the Wigner function hard to read
@@ -199,13 +218,46 @@ trajectories are a useful way to visualize probability flow, and the
 hydrodynamic picture underlies quantum trajectory methods in chemistry
 \parencite{Wyatt2005} and the superfluid hydrodynamics of condensates.
 
+Bohmian trajectories make interference look like hydrodynamics
+(\cref{fig:bohm_two,fig:bohm_talbot}). Trajectories never cross, since the
+velocity field is single-valued, so the particles that start in the
+upper packet stay in the upper half; where the packets overlap, the
+trajectories bunch into the bright fringes and are pushed quickly through
+the dark ones by the quantum potential. In a Talbot carpet, the
+trajectories trace the carpet's channels: they weave back and forth
+across a period of the grating and return to their starting points at
+the Talbot time.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch06_bohm}
+  \caption{Bohmian trajectories (orange) for two overlapping Gaussians started at
+    rest at $x = \pm 5$, over the density (grey). The starting points
+    sample the initial density, so the trajectories stay distributed as
+    $\abs\psi^2$; none crosses $x = 0$.}
+  \label{fig:bohm_two}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch06_bohm_talbot}
+  \caption{Bohmian trajectories in a Talbot carpet, over one period $d$ of an
+    infinite grating of narrow slits and one Talbot time $T_\mathrm T =
+    md^2/\pi\hbar$ (time running up). The trajectories follow the channels
+    of the carpet and return at $T_\mathrm T$.}
+  \label{fig:bohm_talbot}
+\end{figure}
+
 \begin{computebox}
   \Notebook{11} computes Wigner and Husimi functions of Gaussians, cat
   states and eigenstates, and compares the Wigner function in an
   anharmonic potential with a classical ensemble, as in
   \cref{fig:wigner}c. \Notebook{36} computes the velocity field and the
   quantum potential of a packet and integrates Bohmian trajectories
-  through a barrier and a double slit. Try a cat state in the harmonic
+  through a barrier and a double slit. \Notebook{48} goes further: the
+  trajectories of a Talbot carpet (\cref{fig:bohm_talbot}), arrival and
+  tunneling times, empty waves, Bohmian chaos and the relaxation of
+  non-equilibrium distributions to $\abs\psi^2$. Try a cat state in the harmonic
   oscillator: what happens to the fringes of its Wigner function after a
   quarter period?
 \end{computebox}

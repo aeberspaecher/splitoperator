@@ -14,10 +14,10 @@ Every notebook follows the same teaching template: it starts with learning
 goals, prerequisites and the API it uses, explains its numerical choices,
 and ends with exercises (solutions folded) and a summary.
 
-Lecture notes (*Quantum Mechanics in Motion*, one chapter per week, with
-references and problems) and a slide deck for each lecture are in
-[`lecture-notes/`](https://github.com/aeberspaecher/splitoperator/tree/main/lecture-notes)
-of the repository.
+The [lecture notes and slides](lecture_notes.md) follow the same 14
+weeks: *Quantum Mechanics in Motion*
+({download}`PDF <../lecture-notes/qm-in-motion.pdf>`), one chapter per
+week with references and problems, and a slide deck for each lecture.
 
 ## Foundations
 

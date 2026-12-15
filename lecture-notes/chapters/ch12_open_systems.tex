@@ -138,6 +138,25 @@ the master equation.
   \label{fig:jumps}
 \end{figure}
 
+\Cref{fig:cat_trajectories} shows a quantum trajectory in space. A cat
+state of two packets in a harmonic trap, left alone, swings so that the
+halves meet at the centre every half period and interfere. Watched by an
+environment that localizes the particle at random times, it suddenly
+collapses into one branch, at a moment and on a side that differ from run
+to run, and then swings as a single packet that no longer interferes.
+Averaged over many runs, the fringes fade; in each run, the outcome is
+definite.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch12_cat_trajectories}
+  \caption{A cat state (packets at $x = \pm 5$) in a harmonic trap. (a) Unitary
+    evolution: the halves meet and interfere every half period. (b, c)
+    Two quantum trajectories with position localization (rate $0.3$,
+    width $1.5$): at a random time, one branch is picked.}
+  \label{fig:cat_trajectories}
+\end{figure}
+
 \section{The quantum Zeno effect}\label{sec:zeno}
 
 The survival probability of any state falls quadratically at short times,
@@ -176,6 +195,22 @@ selection of classical states. Experiments with photons in a cavity
 \parencite{Brune1996} and with large molecules \parencite{Hornberger2003}
 have watched it happen, controlling the number of photons or the pressure
 of the gas that carries the information away.
+
+In phase space, decoherence acts on the interference term alone
+(\cref{fig:cat_wigner}): the two Gaussian blobs, which describe where the
+particle could be, are untouched, while the oscillating fringes between
+them, which carry the coherence, fade, and what remains is a classical
+mixture.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch12_cat_wigner}
+  \caption{Wigner function of the cat state $\ket{\alpha} + \ket{-\alpha}$, pure
+    (left), with the interference term reduced by $\ee^{-0.7}$ (middle)
+    and by $\ee^{-4}$ (right): the fringes, with negative values (blue),
+    disappear.}
+  \label{fig:cat_wigner}
+\end{figure}
 
 \begin{computebox}
   \Notebook{25} computes quantum jump trajectories of a driven atom with

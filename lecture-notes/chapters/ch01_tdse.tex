@@ -241,6 +241,42 @@ of a condensate released from an optical lattice, the first evidence of a
 superfluid--Mott-insulator transition \parencite{Greiner2002}, is such a
 time-of-flight image of a momentum distribution.
 
+\begin{asidebox}{How to read the pictures in these notes}
+  Most figures show a wavefunction in motion. A \emph{space--time carpet}
+  has position across and time running up (or across), and the colour is
+  the density $\abs{\psi(x, t)}^2$: a moving packet is a slanted band, a
+  spreading one a widening fan, a standing wave a set of vertical stripes.
+  Faint features are often shown on a logarithmic scale, so that a
+  reflected or tunnelled part of $10^{-4}$ is as visible as the main packet.
+  In \emph{phase-coloured} pictures, the brightness is $\abs\psi$ and the
+  hue is the phase $\arg\psi$, read off the colour wheel in
+  \cref{fig:carpets_free}: a plane wave $\ee^{\ii kx}$ is a rainbow that
+  repeats every wavelength, so the spacing of the colour bands is the local
+  momentum, and colour bands that bend are a momentum that changes.
+\end{asidebox}
+
+\Cref{fig:carpets_free} shows what the formulas of this section look
+like. The packet in panel (a) drifts with the group velocity $p_0$ and
+spreads in a fan whose edges are the classical trajectories with
+momenta $p_0 \pm \sigma_p$; its colour bands tilt and crowd together at the
+front, because the fast components outrun the slow ones and the local
+momentum grows with $x/t$, the \emph{chirp} of \eqref{eq:gaussian_evolved}.
+Panel (b) sends two packets towards each other. Where they overlap,
+fringes appear with the spacing $\pi/p_0$, and afterwards the packets
+pass through each other unchanged: free waves do not interact, they only
+interfere.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch01_carpets}
+  \caption{Free packets as phase-coloured space--time carpets (brightness
+    $\abs\psi$, hue $\arg\psi$, colour wheel inset). (a) A narrow packet
+    ($\sigma = 0.7$, $p_0 = 1.5$) drifts along the classical path (dotted),
+    spreads and chirps. (b) Two packets with momenta $\pm 2$ meet,
+    interfere and separate again unchanged.}
+  \label{fig:carpets_free}
+\end{figure}
+
 \section{Ehrenfest's theorem}\label{sec:ehrenfest}
 
 How classical is the motion of a wavepacket? The Heisenberg equations of
@@ -315,6 +351,27 @@ to a global phase after one period, $\psi(x, 2\pi/\omega) =
 \ee^{-\ii\pi/2}\psi(-x, 0)$, after half a period. The propagator of the
 oscillator, Mehler's kernel, becomes a Fourier transform at a quarter
 period: the oscillator is the lens of quantum mechanics.
+
+In a harmonic trap, a Gaussian of the width $\sigma = 1/\sqrt\omega$ of
+the ground state, a \emph{coherent state}, swings like a classical
+particle and keeps its shape forever (\cref{fig:trap_carpets}a). A
+narrower or wider Gaussian, a \emph{squeezed state}, swings along the
+same path, since $\avg x$ obeys the classical equation exactly in a
+quadratic potential, but its width breathes twice per period: a packet
+narrow in $x$ is broad in $p$, spreads, and is refocused by the trap a
+quarter period later, when the momentum spread has turned into position
+spread and vice versa.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch01_trap_carpets}
+  \caption{Gaussians released at $x = 4$ in the harmonic trap $\omega = 1$:
+    density against $x$ and $t$, with the classical path dotted. (a) The
+    coherent state keeps its width. (b, c) Squeezed states with $\sigma =
+    0.4$ and $\sigma = 2.2$ breathe at $2\omega$; each is focused where the
+    other is widest.}
+  \label{fig:trap_carpets}
+\end{figure}
 
 \section{How fast can a state change?}\label{sec:speed_limit}
 

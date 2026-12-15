@@ -93,3 +93,70 @@ SLIDEWIDTH = 5.6  # inches
 def label(ax, text, x=-0.16, y=1.0):
     """Panel label (a), (b), ... in the upper left corner outside the axes."""
     ax.text(x, y, f"({text})", transform=ax.transAxes, ha="left", va="top")
+
+
+# --- Helpers for "intuition" figures: phase colouring and space-time carpets.
+
+
+def phase_rgb(psi, vmax=None, gamma=0.6, background="black"):
+    """Domain colouring of a complex field: hue = phase, brightness = |psi|.
+
+    ``gamma`` < 1 lifts faint tails so that interference stays visible;
+    ``background`` is the colour of psi = 0 ("black" or "white").
+    """
+    import numpy as np
+    from matplotlib.colors import hsv_to_rgb
+
+    psi = np.asarray(psi)
+    a = np.abs(psi)
+    vmax = a.max() if vmax is None else vmax
+    v = np.clip(a / vmax, 0, 1) ** gamma
+    h = (np.angle(psi) / (2 * np.pi)) % 1.0
+    if background == "white":
+        hsv = np.stack([h, v, np.ones_like(v)], axis=-1)
+    else:
+        hsv = np.stack([h, np.full_like(v, 0.85), v], axis=-1)
+    return hsv_to_rgb(hsv)
+
+
+def phase_wheel(ax, size=0.16, loc=(0.82, 0.62), background="black"):
+    """A small colour wheel legend for phase colouring, inset into ``ax``."""
+    import numpy as np
+
+    ins = ax.inset_axes([loc[0], loc[1], size, size * ax.bbox.width / ax.bbox.height])
+    u = np.linspace(-1, 1, 101)
+    X, Y = np.meshgrid(u, u)
+    z = (X + 1j * Y) * (np.abs(X + 1j * Y) <= 1)
+    ins.imshow(phase_rgb(z, 1.0, gamma=1.0, background=background), origin="lower", extent=(-1, 1, -1, 1))
+    ins.set_axis_off()
+    return ins
+
+
+def carpet(ax, data, extent, cmap="magma", log=None, xlabel="$x$", ylabel="$t$", **kw):
+    """Space-time image of a density, time running upwards.
+
+    ``data[i_t, i_x]``; with ``log=vmin`` the colour scale is logarithmic.
+    """
+    from matplotlib.colors import LogNorm
+
+    norm = LogNorm(vmin=log, vmax=data.max()) if log else None
+    im = ax.imshow(data, origin="lower", aspect="auto", extent=extent, cmap=cmap, norm=norm, rasterized=True, **kw)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    return im
+
+
+def evolve(grid, dt, every, n_frames, prop=None, field="density"):
+    """Propagate and return frames (``density``, ``psi``) and their times."""
+    import numpy as np
+
+    import so_schroedinger as so
+
+    prop = prop or so.SplitOperator()
+    frames, times = [], []
+    for _ in range(n_frames):
+        psi = np.array(grid.psi)
+        frames.append(np.abs(psi) ** 2 if field == "density" else psi.copy())
+        times.append(grid.t)
+        prop.propagate(grid, dt, every)
+    return np.array(frames), np.array(times)

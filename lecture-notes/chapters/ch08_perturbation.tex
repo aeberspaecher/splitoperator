@@ -182,6 +182,28 @@ the two-level system enters the Floquet regime of \cref{ch:periodic}.
   \label{fig:perturbation}
 \end{figure}
 
+\Cref{fig:chevron} shows both regimes as pictures. The \emph{Rabi
+chevron} (a) plots the excited population against detuning and time: on
+resonance, full oscillations at $\Omega$; off resonance, faster and
+smaller ones, which bend the fringes into nested arcs. Panel (b) couples
+one level to a dense, evenly spaced band of levels. At short times, the
+population spreads over a broad range of energies, as the time--energy
+uncertainty demands; the distribution then narrows to a Lorentzian of
+width $\Gamma = 2\pi v^2/\delta$, and the survival probability decays
+exponentially at the golden-rule rate (inset).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch08_chevron}
+  \caption{(a) Rabi chevron: excited-state probability $(\Omega/\Omega_R)^2
+    \sin^2(\Omega_R t/2)$ against detuning and time. (b) A level coupled
+    with strength $v = 0.02$ to 801 levels spaced by $\delta = 0.01$:
+    population of the band against energy and time, narrowing to the
+    Lorentzian of width $\Gamma$; inset: survival probability (white) and
+    $\ee^{-\Gamma t}$ (dashed), on a logarithmic scale.}
+  \label{fig:chevron}
+\end{figure}
+
 \section{Rabi oscillations in a double well}\label{sec:rabi_double_well}
 
 The two-level picture applies to any pair of states that a drive
@@ -195,6 +217,24 @@ and antisymmetric states; they can be watched in position space as a
 slowly modulated tunneling oscillation. Since the matrix element is large
 and the splitting small, the RWA fails quickly here, which makes the
 double well a good laboratory for the limits of perturbation theory.
+
+On a grid, a resonantly driven anharmonic well shows what a Rabi
+oscillation is in real space (\cref{fig:rabi_well}): the density, which
+starts as the single hump of the ground state, oscillates back and forth
+at the driving frequency with a growing amplitude, while its shape turns
+into the double hump of the first excited state after half a Rabi period,
+and back.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch08_rabi_well}
+  \caption{Rabi oscillation in real space: the ground state of $V = x^2/2 +
+    0.05x^4$ driven by $0.03\,x\cos(\omega_{01}t)$ at the frequency of
+    the lowest transition, density against time in units of the Rabi
+    period. The fast stripes are the dipole oscillation at $\omega_{01}$;
+    at $t = T_R/2$, the density is that of the first excited state.}
+  \label{fig:rabi_well}
+\end{figure}
 
 \begin{computebox}
   \Notebook{28} compares the numerical excitation of an oscillator and a

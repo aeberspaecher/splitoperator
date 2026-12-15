@@ -70,6 +70,24 @@ even invert the tunneling between sites by shaking the lattice
 wells averages the tunneling amplitude over a cycle, and the Bessel
 function is that average.
 
+\Cref{fig:cdt} shows the effect in a double well on a grid. Undriven,
+the particle tunnels back and forth. A drive with $S/\omega = 1.5$ slows
+tunneling down, as $J_0(1.5) \approx 0.51$ predicts; at the first zero of
+$J_0$, the particle stays in the left well although the drive shakes it
+violently: the fine stripes are the forced oscillation within the well.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch10_cdt}
+  \caption{Coherent destruction of tunneling in the double well $V = 0.02(x^2 -
+    9)^2$, starting in the left well, time in units of the undriven
+    tunneling time $T$. (a) No drive. (b, c) A drive $Ax\cos\omega t$
+    with $\omega = 0.25$ and $S/\omega = 1.5$ and $2.405$, the first zero
+    of $J_0$, where $S = 2Ax_0$ is the modulation of the energy difference
+    between the wells.}
+  \label{fig:cdt}
+\end{figure}
+
 \section{The Kapitza pendulum}\label{sec:kapitza}
 
 A rigid pendulum whose pivot is shaken rapidly up and down can be stable
@@ -116,6 +134,24 @@ Although the force is constant, Bloch oscillations belong here: in the
 gauge in which the force is a time-dependent vector potential, the
 Hamiltonian is periodic in time with the Bloch period, and the
 Wannier--Stark levels are its quasienergies.
+
+In real space, a Bloch oscillation is a particle that refuses to fall
+(\cref{fig:bloch}). A broad packet, which has a well-defined
+quasimomentum, swings back and forth against the force with amplitude
+$W/2F$ and returns after $T_\mathrm B$. A narrow packet, a superposition
+of all quasimomenta, breathes instead: it spreads symmetrically, uphill
+and downhill, and refocuses at every Bloch period.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch10_bloch}
+  \caption{Bloch oscillations in the lattice $0.6\cos(\pi x)$ (period 2) tilted by
+    the force $F = 0.04$, time in units of $T_\mathrm B = 2\pi/Fd$. (a)
+    A broad packet ($\sigma = 12$) oscillates in position. (b) A narrow
+    packet ($\sigma = 1.5$) breathes and refocuses at multiples of
+    $T_\mathrm B$.}
+  \label{fig:bloch}
+\end{figure}
 
 \section{The kicked rotor and dynamical localization}\label{sec:kicked_rotor}
 
