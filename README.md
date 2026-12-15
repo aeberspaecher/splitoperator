@@ -267,6 +267,20 @@ spin = mc.MatrixPotential.spin_half((None, None, so.FunctionPotential(lambda r: 
 
 `so.ground_state`, `so.diagonalize` and `Observables` work on these grids too.
 
+## Periodic driving
+
+`so.floquet` computes quasienergies and Floquet states of a time-periodic
+Hamiltonian from the one-period propagator, in a basis such as the lowest
+eigenstates of the undriven system:
+
+```python
+from so_schroedinger.floquet import floquet_populations, floquet_states
+
+_, basis = so.diagonalize(undriven_grid, 8)
+eps, states = floquet_states(driven_grid, period, n_steps=300, basis=basis)
+floquet_populations(driven_grid, states, basis[0])  # weights of a state in the Floquet states
+```
+
 ## Measurement and decoherence
 
 `so.jumps` follows single runs of a watched or disturbed system as quantum

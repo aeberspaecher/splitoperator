@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `so.floquet`: quasienergies and Floquet states from the one-period
+  propagator (`floquet_states`), `floquet_populations` and
+  `fold_quasienergy`.
+- Notebooks 28 (time-dependent perturbation theory and Fermi's golden rule),
+  29 (adiabatic theorem, shortcuts to adiabaticity and the Berry phase) and
+  30 (Floquet states and coherent destruction of tunneling).
+- Teaching template for notebooks 01–09, 11–14, 16, 19, 20 and 28–30: learning goals,
+  prerequisites, links to the API reference, numerics notes, exercises with
+  solutions and a summary; a "Course" page in the documentation that maps
+  the notebooks onto a 14-week course.
 - Potential algebra: `V1 + V2`, `V1 - V2`, `c * V`, `f(t) * V` for a
   modulated potential (`ScaledPotential`), `V.shifted(s)` with a constant or
   time-dependent displacement (`ShiftedPotential`), and `sum()` of

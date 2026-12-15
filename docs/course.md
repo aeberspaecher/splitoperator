@@ -1,0 +1,66 @@
+# A course on time-dependent quantum mechanics
+
+The example notebooks cover a one-semester course (14 weeks, a lecture and
+a computer lab each week) that teaches quantum mechanics as dynamics:
+wavepackets that move, spread, tunnel, are driven, measured and interact.
+Each week lists the notebooks for its lab. All of them run in the browser
+([JupyterLite](lite/lab/index.html)), so the lab needs no installation.
+
+The course is aimed at Master's students and strong final-year Bachelor's
+students in physics or physical chemistry who have taken a first course in
+quantum mechanics and know some Python and NumPy.
+
+Notebooks marked ✎ follow the teaching template: they start with learning
+goals, prerequisites and the API they use, explain their numerical choices,
+and end with exercises (solutions folded) and a summary. The others will
+follow.
+
+## Foundations
+
+| Week | Topic | Notebooks |
+| --- | --- | --- |
+| 1 | The time-dependent Schrödinger equation: propagator, free spreading, Ehrenfest theorem | [01 Free wavepacket](notebooks/01_free_wavepacket.ipynb) ✎, [27 Playground](notebooks/27_playground.ipynb) as a live demo |
+| 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries | [12 Absorbers](notebooks/12_absorbers.ipynb) ✎, `benchmarks/benchmark.py` |
+| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb) ✎, [09 Double well](notebooks/09_double_well.ipynb) ✎ |
+| 4 | Scattering and tunneling: flux, transmission spectra, resonances | [02 Tunneling](notebooks/02_tunneling.ipynb) ✎, [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb) ✎ |
+
+## Quantum and classical
+
+| Week | Topic | Notebooks |
+| --- | --- | --- |
+| 5 | Interference, revivals and carpets | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb) ✎, [08 Double slit](notebooks/08_double_slit.ipynb) ✎, [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb) ✎ |
+| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time | [11 Phase space](notebooks/11_phase_space.ipynb) ✎ |
+| 7 | Waves in disorder and chaos: branched flow, localization, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb) ✎, [07 Anderson localization](notebooks/07_anderson_localization.ipynb) ✎, [05 Stadium](notebooks/05_stadium_billiard.ipynb) ✎, [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb) ✎, [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb) ✎, [13 Limaçon](notebooks/13_limacon_cavity.ipynb) ✎ |
+
+## Time-dependent Hamiltonians
+
+| Week | Topic | Notebooks |
+| --- | --- | --- |
+| 8 | Time-dependent perturbation theory, line shapes, Fermi's golden rule, Rabi oscillations | [28 Perturbation theory](notebooks/28_perturbation_theory.ipynb) ✎, [09 Double well](notebooks/09_double_well.ipynb) ✎ (Rabi part) |
+| 9 | Adiabatic theorem, shortcuts to adiabaticity, Landau–Zener, Berry and Aharonov–Bohm phases | [29 Adiabatic theorem and Berry phase](notebooks/29_adiabatic_berry_phase.ipynb) ✎, [23 Internal states](notebooks/23_internal_states.ipynb), [24 Magnetic fields](notebooks/24_magnetic_fields_rotation.ipynb) (flux through a ring) |
+| 10 | Periodic driving: Floquet states, coherent destruction of tunneling, Kapitza pendulum, Bloch oscillations, dynamical localization | [30 Floquet states](notebooks/30_floquet_states.ipynb) ✎, [17 Kapitza pendulum](notebooks/17_kapitza_pendulum.ipynb), [15 Bloch oscillations](notebooks/15_bloch_oscillations.ipynb), [10 Kicked rotor](notebooks/10_kicked_rotor.ipynb) |
+| 11 | Atoms in strong laser fields: ionization, three-step model, high harmonics | [21 Atom in a laser pulse](notebooks/21_atom_in_laser_pulse.ipynb) |
+
+## Open and many-body systems
+
+| Week | Topic | Notebooks |
+| --- | --- | --- |
+| 12 | Measurement and decoherence: Lindblad equation, quantum jumps, Zeno effect | [25 Quantum jumps](notebooks/25_quantum_jumps.ipynb) |
+| 13 | Two particles: exchange symmetry, correlations, entanglement | [18 Two particles](notebooks/18_two_particles.ipynb) |
+| 14 | Nonlinear dynamics: Gross–Pitaevskii equation, solitons, vortices | [22 Bose–Einstein condensates](notebooks/22_bose_einstein_condensates.ipynb), [24 Magnetic fields and rotation](notebooks/24_magnetic_fields_rotation.ipynb) (vortex lattices) |
+
+## Projects
+
+A four-week project in pairs fits well at the end of the course. Ideas,
+each starting from a notebook:
+
+- Optimal control: shape a pulse that moves a particle from one well of
+  [09](notebooks/09_double_well.ipynb) to the other with the highest fidelity.
+- Scars and periodic orbits in a billiard of your own design, from
+  `Shape.from_image` ([19](notebooks/19_billiard_shapes.ipynb), [20](notebooks/20_billiard_phase_space.ipynb)).
+- Dynamical localization in the kicked rotor with noise, and how decoherence
+  restores diffusion ([10](notebooks/10_kicked_rotor.ipynb), [25](notebooks/25_quantum_jumps.ipynb)).
+- High harmonics of a 2D model atom in elliptically polarized light, on a GPU
+  ([21](notebooks/21_atom_in_laser_pulse.ipynb), [26](notebooks/26_three_dimensions.ipynb)).
+- The snake instability of a dark soliton in a 2D condensate
+  ([22](notebooks/22_bose_einstein_condensates.ipynb)).
