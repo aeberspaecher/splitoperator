@@ -32,15 +32,15 @@ GROUPS = [
     (
         "One dimension",
         "Transmission and scattering times, lattices, gravity, double wells, driven systems and Floquet states, "
-        "squeezing, Fermi acceleration and spin echo, time-dependent perturbation theory, optimal control, atom "
-        "optics, the Thouless pump, and light beams in waveguides and fibres.",
-        ["14", "44", "15", "16", "17", "09", "28", "42", "30", "10", "46", "07", "31", "32", "37"],
+        "squeezing, Fermi acceleration and spin echo, time-dependent perturbation theory, electronic spectra, "
+        "optimal control, atom optics, the Thouless pump, and light beams in waveguides and fibres.",
+        ["14", "44", "15", "16", "17", "09", "28", "52", "42", "30", "10", "46", "07", "31", "32", "37"],
     ),
     (
         "Two dimensions and billiards",
         "Waves in random potentials, behind slits and in cavities of any shape, how classical chaos shows "
-        "in eigenstates and spectra, coherent backscattering, and a chemical reaction.",
-        ["04", "08", "05", "19", "20", "13", "34", "49"],
+        "in eigenstates and spectra, coherent backscattering, a chemical reaction, and a molecule breaking apart.",
+        ["04", "08", "05", "19", "20", "13", "34", "49", "53"],
     ),
     (
         "Interacting particles",

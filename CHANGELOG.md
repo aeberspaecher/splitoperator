@@ -15,6 +15,14 @@
 - `so.scattering`: S-matrix elements from wave packet cross-correlations
   (`CrossCorrelation`), collinear atom-diatom reactions in mass-scaled Jacobi
   coordinates (`CollinearReaction`) and the LEPS surface (`LEPSPotential`).
+- `so.spectroscopy`: line shapes, absorption spectra and resonance Raman
+  amplitudes and cross sections from wave packet correlations.
+  `CrossCorrelation.projection`: overlaps with the scattering states of
+  incoming boundary conditions (photodissociation amplitudes).
+- Notebooks 52 (absorption, emission and resonance Raman spectra of a
+  diatomic from wave packets, short-time envelope, non-Condon effects) and 53
+  (photodissociation: Møller operators, partial cross sections and their sum
+  rule, the reflection principle, product state distributions).
 - Notebooks 49 (S-matrices from cross-correlations, the collinear H + H2
   reaction, cumulative reaction probability against transition state
   theory), 50 (thawed Gaussians and Herman-Kluk against exact propagation,

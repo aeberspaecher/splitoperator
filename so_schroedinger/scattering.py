@@ -145,6 +145,49 @@ class CrossCorrelation(Analyzer):
         s = np.sqrt(np.abs(k_in * k_out)) * self.transform(E)[:, index] / denominator
         return np.where(ok, s, np.nan)
 
+    def projection(self, E, b_out, k_out, index=0):
+        r"""Overlaps $\langle\psi^-_{E,\beta}|\phi\rangle$ of the initial
+        state with the energy-normalized scattering states that leave in the
+        channel of reference ``index``, with incoming boundary conditions.
+
+        This is the photodissociation amplitude (Tannor, ch. 17): with
+        $\phi = \mu\,\varphi_i$ the initial state lifted to a dissociative
+        surface, $|\langle\psi^-_{E,\beta}|\phi\rangle|^2$ is the partial
+        cross section into fragment channel $\beta$, up to the factor
+        $\propto\omega$ of the photon energy, and the sum over channels is the
+        spectral density $\langle\phi|\delta(E - H)|\phi\rangle$. Only the
+        outgoing reference packet is needed: $\phi$ may start anywhere, e.g.
+        in the Franck-Condon region,
+
+        $$\langle\psi^-_{E,\beta}|\phi\rangle = \frac{\sqrt{|k_\beta|}}
+        {2\pi\,b^*(k_\beta)}\int_0^\infty e^{iEt}\,C(t)\,\mathrm{d}t,$$
+
+        provided that $C(t)$ vanishes for $t < 0$ (the reference only meets
+        waves that leave).
+
+        Parameters
+        ----------
+        E : array
+            Energies.
+        b_out, k_out : array
+            Momentum amplitude of the reference packet at the channel momentum,
+            and that momentum.
+
+        Returns
+        -------
+        amplitude : array
+            Complex overlaps; NaN where the reference has no weight or the
+            channel is closed.
+        """
+
+        b_out = np.asarray(b_out)
+        k_out = np.asarray(k_out, dtype=float)
+        weight = np.nan_to_num(np.abs(b_out))
+        ok = (weight > 1e-8 * weight.max()) & np.isfinite(k_out)
+        denominator = np.where(ok, 2 * np.pi * np.conj(b_out), 1.0)
+        amplitude = np.sqrt(np.abs(k_out)) * self.transform(E)[:, index] / denominator
+        return np.where(ok, amplitude, np.nan)
+
 
 def _channel_momentum(E, threshold, sign):
     E = np.asarray(E, dtype=float)

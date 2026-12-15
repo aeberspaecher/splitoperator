@@ -22,6 +22,7 @@ from . import (
     propagators,
     scattering,
     semiclassical,
+    spectroscopy,
     tdh,
     twoparticles,
     units,
