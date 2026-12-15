@@ -12,6 +12,12 @@
   interferometer measuring gravity), 32 (Thouless pump in a sliding
   superlattice), 33 (quantum Hall edge states) and 34 (coherent
   backscattering in a 2d random potential).
+- `Grid2d(rotation=..., magnetic_field=...)` accept functions of time: a
+  frame that spins up, or a field switched on with its induced electric
+  field; the splitting stays second order. `SplitOperator(damping=gamma)`
+  propagates the dissipative Gross-Pitaevskii equation. Notebook 35 (the
+  Faraday kick of a switched-on field, and a stirred condensate that
+  nucleates a vortex lattice).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

@@ -398,11 +398,12 @@ class Grid2d(Grid):
             (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
             to 1 (so $g$ includes the number of atoms); 0 for the linear
             Schroedinger equation.
-        rotation : float, optional
+        rotation : float or callable, optional
             Angular velocity $\Omega$ of a frame rotating about the origin:
             adds $-\Omega L_z$ to the Hamiltonian, e.g. for a stirred
-            condensate.
-        magnetic_field : float, optional
+            condensate. A callable ``rotation(t)`` gives a time-dependent
+            $\Omega(t)$, e.g. a ramp that spins up a condensate.
+        magnetic_field : float or callable, optional
             Uniform magnetic field $B$ along $z$ for a particle of charge 1,
             in the symmetric gauge $\mathbf{A} = \frac{B}{2}(-y, x)$ about the
             origin: $H = \frac12(\mathbf{p} - \mathbf{A})^2 + V = T + V +
@@ -412,9 +413,25 @@ class Grid2d(Grid):
             splitting of the kinetic step, with exact steps for
             $p_x^2/2 + w\,y\,p_x$ and $p_y^2/2 - w\,x\,p_y$, where
             $w = \Omega + B/2$; the wave should vanish at the grid edges.
+            A callable ``magnetic_field(t)`` gives a time-dependent field
+            $B(t)$; its induced electric field
+            $\mathbf{E} = -\partial_t\mathbf{A} = \frac{\dot B}{2}(y, -x)$
+            (Faraday's law) is contained in the time-dependent Hamiltonian.
+
+            With a callable rotation or field, the current values are
+            ``grid.rotation`` and ``grid.magnetic_field``. Each kinetic step
+            uses the value at its start, which is first order accurate in the
+            rate of change: use time steps over which $\Omega$ and $B$ change
+            little.
         """
 
         super().__init__(2, potential, psi0, absorber, dtype, g)
+        self._rotation_fn = rotation if callable(rotation) else None
+        self._field_fn = magnetic_field if callable(magnetic_field) else None
+        if self._rotation_fn or self._field_fn:
+            self.update_pot = True
+            rotation = self._rotation_fn(0.0) if self._rotation_fn else rotation
+            magnetic_field = self._field_fn(0.0) if self._field_fn else magnetic_field
         self.rotation, self.magnetic_field = float(rotation), float(magnetic_field)
         self.lz_coefficient = self.rotation + self.magnetic_field / 2
         if np.ndim(grid_samples) == 0:
@@ -432,9 +449,34 @@ class Grid2d(Grid):
         self.ky_vals = 2 * np.pi * np.fft.fftfreq(self.grid_samples[1], self.dy)
         self.k_squared = self.kx_vals[:, None] ** 2 + self.ky_vals[None, :] ** 2
         self._r = (self.X, self.Y)
-        if self.magnetic_field:
-            self._extra_potential = self.magnetic_field**2 / 8 * (self.X**2 + self.Y**2)
+        self._r_squared = self.X**2 + self.Y**2
+        if self.magnetic_field or self._field_fn:
+            self._extra_potential = self.magnetic_field**2 / 8 * self._r_squared
         self._initialize()
+
+    def update_potential(self, t):
+        """Update potential, and a time-dependent rotation or field, for time $t$."""
+
+        if self._rotation_fn is not None:
+            self.rotation = float(self._rotation_fn(t))
+        if self._field_fn is not None:
+            self.magnetic_field = float(self._field_fn(t))
+            self._extra_potential = self.magnetic_field**2 / 8 * self._r_squared
+        self.lz_coefficient = self.rotation + self.magnetic_field / 2
+        super().update_potential(t)
+
+    @property
+    def time_dependent_lz(self):
+        """True if the rotation or the magnetic field depends on time."""
+        return self._rotation_fn is not None or self._field_fn is not None
+
+    def set_lz_time(self, t):
+        r"""Set the $L_z$ coefficient $\Omega(t) + B(t)/2$ for a kinetic step
+        centred at time $t$; :meth:`update_potential` resets it."""
+
+        rotation = self._rotation_fn(t) if self._rotation_fn is not None else self.rotation
+        field = self._field_fn(t) if self._field_fn is not None else self.magnetic_field
+        self.lz_coefficient = float(rotation) + float(field) / 2
 
     @property
     def extent(self):
