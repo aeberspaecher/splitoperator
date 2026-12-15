@@ -46,7 +46,7 @@ and ends with exercises (solutions folded) and a summary.
 | --- | --- | --- |
 | 12 | Measurement and decoherence: Lindblad equation, quantum jumps, Zeno effect | [25 Quantum jumps](notebooks/25_quantum_jumps.ipynb) |
 | 13 | Two particles: exchange symmetry, correlations, entanglement | [18 Two particles](notebooks/18_two_particles.ipynb) |
-| 14 | Nonlinear dynamics: Gross–Pitaevskii equation, solitons, vortices, vortex nucleation in a damped, stirred condensate, mixtures and internal Josephson junctions | [22 Bose–Einstein condensates](notebooks/22_bose_einstein_condensates.ipynb), [24 Magnetic fields and rotation](notebooks/24_magnetic_fields_rotation.ipynb) (vortex lattices), [35 Time-dependent fields](notebooks/35_time_dependent_fields.ipynb) (a stirred condensate), [39 Condensate mixtures](notebooks/39_condensate_mixtures.ipynb) |
+| 14 | Nonlinear dynamics: Gross–Pitaevskii equation, solitons, vortices, vortex nucleation in a damped, stirred condensate, mixtures and internal Josephson junctions, dipolar condensates, rotons and quantum droplets | [22 Bose–Einstein condensates](notebooks/22_bose_einstein_condensates.ipynb), [24 Magnetic fields and rotation](notebooks/24_magnetic_fields_rotation.ipynb) (vortex lattices), [35 Time-dependent fields](notebooks/35_time_dependent_fields.ipynb) (a stirred condensate), [39 Condensate mixtures](notebooks/39_condensate_mixtures.ipynb), [41 Dipolar condensates](notebooks/41_dipolar_condensates.ipynb) |
 
 ## Projects
 

@@ -89,7 +89,7 @@ def floquet_states(grid, period, n_steps, basis=None, propagator=None, return_ei
         $\lambda_n$, in the same order.
     """
 
-    if grid.g != 0.0:
+    if grid.is_nonlinear:
         raise ValueError("Floquet states need a linear Hamiltonian (g = 0).")
     propagator = SplitOperator() if propagator is None else propagator
     n_steps = int(n_steps)

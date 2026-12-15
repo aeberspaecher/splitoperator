@@ -213,7 +213,7 @@ class SplitOperator(Propagator):
         if getattr(grid, "n_components", 1) > 1:
             grid.apply_potential_step(dt)
             return
-        if grid.g != 0.0:
+        if grid.is_nonlinear:
             # Gross-Pitaevskii: |psi| does not change in this step, so the
             # nonlinear phase is exact; in imaginary time the density is
             # taken normalized, as for the renormalized state
@@ -221,7 +221,8 @@ class SplitOperator(Propagator):
             rho = xp.abs(grid.psi) ** 2
             if np.imag(dt) != 0.0:
                 rho /= xp.sum(rho) * grid.dV
-            grid.psi *= xp.exp(-1j * (grid.V + grid.g * rho) * dt).astype(grid.dtype, copy=False)
+            potential = grid.V + (grid.g * rho if not grid.mean_field else grid.mean_field_potential(rho))
+            grid.psi *= xp.exp(-1j * potential * dt).astype(grid.dtype, copy=False)
             return
         V, factors = self._pot_cache
         if V is not grid.V:  # the grid creates a new array on each update

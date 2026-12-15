@@ -48,6 +48,7 @@ Physics modules
    so_schroedinger.twoparticles
    so_schroedinger.laser
    so_schroedinger.bec
+   so_schroedinger.dipolar
    so_schroedinger.multicomponent
    so_schroedinger.jumps
    so_schroedinger.floquet

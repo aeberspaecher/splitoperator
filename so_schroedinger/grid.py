@@ -47,6 +47,7 @@ class Grid:
         self.t = 0.0
         self.update_pot = potential.is_time_dependent
         self.g = float(g)
+        self.mean_field = []  # further terms of the energy functional, e.g. dipolar interactions
         self.lz_coefficient = 0.0  # H contains -lz_coefficient * L_z (2d rotation or magnetic field)
         self._extra_potential = 0.0  # e.g. the diamagnetic term of a magnetic field
         self.xp = np  # array module of psi and V: numpy, or e.g. cupy after to_device()
@@ -141,14 +142,32 @@ class Grid:
         rho = self.density
         return np.sum(np.real(self._pot) * rho) / np.sum(rho)
 
+    @property
+    def is_nonlinear(self):
+        """Whether the grid has a mean field, $g \ne 0$ or terms in ``mean_field``."""
+        return self.g != 0.0 or bool(self.mean_field)
+
+    def mean_field_potential(self, rho):
+        r"""The mean-field potential $g\rho + \sum_i U_i[\rho]$ for the density
+        ``rho`` (normalized to 1)."""
+        potential = self.g * rho
+        for term in self.mean_field:
+            potential = potential + term.potential(self, rho)
+        return potential
+
     def expectation_interaction(self):
         r"""Mean field interaction energy $\frac{g}{2}\int|\psi|^4\,\mathrm{d}V$
-        of the Gross-Pitaevskii equation, for $\psi$ normalized to 1; zero
-        for $g = 0$."""
-        if self.g == 0.0:
+        of the Gross-Pitaevskii equation, plus the energies of the
+        ``mean_field`` terms, for $\psi$ normalized to 1; zero for a linear
+        grid."""
+        if not self.is_nonlinear:
             return 0.0
         rho = self.density
-        return 0.5 * self.g * np.sum(rho**2) * self.dV / (np.sum(rho) * self.dV) ** 2
+        rho = rho / (np.sum(rho) * self.dV)
+        energy = 0.5 * self.g * np.sum(rho**2) * self.dV
+        for term in self.mean_field:
+            energy += term.energy(self, rho)
+        return float(energy)
 
     def energy(self):
         r"""Energy $\langle H\rangle = \langle T\rangle + \langle V\rangle$, plus
@@ -162,9 +181,15 @@ class Grid:
 
     def chemical_potential(self):
         r"""Chemical potential $\mu = \langle T\rangle + \langle V\rangle +
-        g\int|\psi|^4\,\mathrm{d}V$, the eigenvalue of a stationary state of the
-        Gross-Pitaevskii equation; equal to the energy for $g = 0$."""
-        return self.energy() + self.expectation_interaction()
+        \int U[\rho]\,\rho\,\mathrm{d}V$, with the mean-field potential $U$
+        ($g\rho$ for the Gross-Pitaevskii equation): the eigenvalue of a
+        stationary state; equal to the energy for a linear grid."""
+        if not self.mean_field:  # quadratic interactions only: mu = E + E_int
+            return self.energy() + self.expectation_interaction()
+        rho = self.density
+        rho = rho / (np.sum(rho) * self.dV)
+        interaction = float(np.sum(self.mean_field_potential(rho) * rho) * self.dV)
+        return self.energy() - self.expectation_interaction() + interaction
 
     def update_potential(self, t):
         """Update potential for time $t$."""
@@ -289,7 +314,7 @@ class Grid1d(Grid):
     included, as appropriate for the periodicity implied by the FFT.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0, mean_field=None):
         r"""Create a 1d grid.
 
         Parameters
@@ -313,9 +338,14 @@ class Grid1d(Grid):
             (T + V + g|\psi|^2)\psi$, for a condensate with $\psi$ normalized
             to 1 (so $g$ includes the number of atoms); 0 for the linear
             Schroedinger equation.
+        mean_field : list, optional
+            Further terms of the condensate's energy functional, such as
+            :class:`~so_schroedinger.dipolar.DipolarInteraction` and
+            :class:`~so_schroedinger.dipolar.QuantumFluctuations`.
         """
 
         super().__init__(1, potential, psi0, absorber, dtype, g)
+        self.mean_field = list(mean_field or [])
         if np.ndim(grid_samples) > 0:
             grid_samples = grid_samples[0]
         self.grid_samples = int(grid_samples)
@@ -374,6 +404,7 @@ class Grid2d(Grid):
         g=0.0,
         rotation=0.0,
         magnetic_field=0.0,
+        mean_field=None,
     ):
         r"""Create a 2d grid.
 
@@ -423,9 +454,14 @@ class Grid2d(Grid):
             uses the value at its start, which is first order accurate in the
             rate of change: use time steps over which $\Omega$ and $B$ change
             little.
+        mean_field : list, optional
+            Further terms of the condensate's energy functional, such as
+            :class:`~so_schroedinger.dipolar.DipolarInteraction` and
+            :class:`~so_schroedinger.dipolar.QuantumFluctuations`.
         """
 
         super().__init__(2, potential, psi0, absorber, dtype, g)
+        self.mean_field = list(mean_field or [])
         self._rotation_fn = rotation if callable(rotation) else None
         self._field_fn = magnetic_field if callable(magnetic_field) else None
         if self._rotation_fn or self._field_fn:
@@ -522,7 +558,7 @@ class Grid3d(Grid):
     :meth:`~Grid.to_device` help for large grids.
     """
 
-    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0):
+    def __init__(self, size, grid_samples, potential, psi0, absorber=None, dtype=np.complex128, g=0.0, mean_field=None):
         r"""Create a 3d grid.
 
         Parameters
@@ -541,9 +577,14 @@ class Grid3d(Grid):
             Precision of the wavefunction and the potential.
         g : float, optional
             Nonlinearity of the Gross-Pitaevskii equation.
+        mean_field : list, optional
+            Further terms of the condensate's energy functional, such as
+            :class:`~so_schroedinger.dipolar.DipolarInteraction` and
+            :class:`~so_schroedinger.dipolar.QuantumFluctuations`.
         """
 
         super().__init__(3, potential, psi0, absorber, dtype, g)
+        self.mean_field = list(mean_field or [])
         if np.ndim(grid_samples) == 0:
             grid_samples = (grid_samples,) * 3
         self.grid_samples = tuple(int(n) for n in grid_samples)

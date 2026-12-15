@@ -81,7 +81,7 @@ def lowest_eigenstates(
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
-    if (grid.g != 0.0 or getattr(grid, "interaction", None) is not None) and n_states > 1:
+    if (grid.is_nonlinear or getattr(grid, "interaction", None) is not None) and n_states > 1:
         raise ValueError("With a nonlinearity g, only the ground state can be found (use ground_state).")
 
     rng = np.random.default_rng(rng)
@@ -195,7 +195,7 @@ def diagonalize(grid, n_states, tol=1e-10, return_states=True):
 
     if grid.update_pot:
         raise ValueError("Eigenstates need a time-independent potential.")
-    if grid.g != 0.0 or getattr(grid, "interaction", None) is not None:
+    if grid.is_nonlinear or getattr(grid, "interaction", None) is not None:
         raise ValueError("diagonalize needs a linear Hamiltonian (g = 0).")
     shape = np.shape(grid.psi)
     size = int(np.prod(shape))

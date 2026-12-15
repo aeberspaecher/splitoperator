@@ -40,6 +40,13 @@
   `diagonalize` dropping the imaginary part of a real potential matrix
   applied to complex vectors. Notebook 40 (spin-momentum locking,
   Zitterbewegung of atoms and of a Dirac particle, Klein tunneling).
+- `so.dipolar`: the dipole-dipole interaction (3d with a spherical cutoff,
+  or a quasi-2d pancake) and the Lee-Huang-Yang correction as mean-field
+  terms, `Grid1d/2d/3d(mean_field=[...])`; `lhy_coefficient` and the
+  quasi-2d `dipolar_dispersion`. The propagator, `ground_state`, `energy`
+  and `chemical_potential` include them. Notebook 41 (magnetostriction
+  against Thomas-Fermi theory, the roton instability, mean-field collapse
+  against a crystal of quantum droplets).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
