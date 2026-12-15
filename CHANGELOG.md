@@ -23,6 +23,9 @@
   propagation. Notebook 36 (Bohmian trajectories in an oscillator, in
   interference and tunneling, and the balance of quantum and Coulomb or
   Lorentz forces in stationary states).
+- Notebook 37 (paraxial optics: Gaussian beams and the Gouy phase,
+  graded-index fibres, directional couplers and discrete diffraction in
+  waveguide arrays, fibre solitons and the self-focusing collapse).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
