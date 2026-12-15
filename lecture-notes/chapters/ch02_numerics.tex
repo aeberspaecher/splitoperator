@@ -1,0 +1,352 @@
+\chapter{Solving the Schrödinger equation on a computer}\label{ch:numerics}
+
+The Schrödinger equation of a single particle in one or two dimensions is
+a small problem for a modern computer. A wavefunction on a grid of a few
+thousand points in one dimension, or a few hundred thousand in two, fits
+easily in memory, and a good method advances it by a time step in
+microseconds to milliseconds. What makes the problem interesting is not
+its size but its \emph{structure}. The equation is unitary, and a method
+that is not loses or gains probability; it is dispersive, and a method
+that gets the dispersion slightly wrong lets fast components run at the
+wrong speed; and it is posed on all of space, while the computer has only
+a finite box.
+
+This lecture develops the method used throughout the course, the
+\emph{split-operator Fourier method}, and the two ingredients that make it
+work, a spectral representation of the wavefunction on a grid and a
+splitting of the propagator into exactly solvable pieces. It then treats
+absorbing boundaries, which let waves leave the box, and compares the
+split-operator method with the other standard propagators.
+
+\section{The wavefunction on a grid}\label{sec:grid}
+
+A wavefunction $\psi(x)$ on the interval $[x_\mathrm{min}, x_\mathrm{max})$
+of length $L$ is represented by its values $\psi_j = \psi(x_j)$ on $N$
+equally spaced points $x_j = x_\mathrm{min} + j\dx$, $\dx = L/N$. The
+discrete Fourier transform
+\begin{equation}
+  \tilde\psi_k = \sum_{j=0}^{N-1}\psi_j\,\ee^{-\ii k_mx_j}, \qquad
+  k_m = \frac{2\pi m}{L}, \quad m = -\tfrac N2, \dots, \tfrac N2 - 1 ,
+  \label{eq:dft}
+\end{equation}
+which the fast Fourier transform (FFT) computes in $\Order{N\log N}$
+operations \parencite{CooleyTukey1965}, maps the samples to the
+amplitudes of $N$ plane waves. The grid thereby defines a
+\emph{momentum grid} with spacing and range
+\begin{equation}
+  \Delta k = \frac{2\pi}{L} , \qquad
+  k_\mathrm{max} = \frac{\pi}{\dx} .
+  \label{eq:k_grid}
+\end{equation}
+The two grids are reciprocal: a finer position grid reaches higher
+momenta, a larger box resolves finer momenta. The number of points equals
+the area $L\cdot2k_\mathrm{max}/(2\pi)$ of the phase-space rectangle
+that the grid covers, in units of Planck's cell $2\pi\hbar$. A grid can
+represent a state only if the state fits into this rectangle, and
+choosing a grid is choosing the rectangle (\cref{ch:fourier_grids}).
+
+The DFT treats the wavefunction as periodic with period $L$. A packet that
+leaves the box on the right re-enters on the left, and one whose momentum
+exceeds $k_\mathrm{max}$ reappears at $k - 2k_\mathrm{max}$, moving the
+other way. Both are forms of \emph{aliasing}, and both are avoided by
+choosing the rectangle large enough, or by absorbing what would leave it
+(\cref{sec:absorbers}).
+
+The reward for periodicity is accuracy. In the Fourier representation the
+kinetic energy of every plane wave on the grid is exactly $k^2/2$,
+whereas the familiar three-point finite difference gives $(1 - \cos
+k\dx)/\dx^2$, which is accurate only for $k\dx \ll 1$. For a smooth,
+well-resolved wavefunction, the error of the Fourier representation falls
+faster than any power of $\dx$. This \emph{spectral accuracy} is why a few
+points per wavelength suffice, where finite differences need dozens
+\parencite{KosloffKosloff1983}.
+
+\section{Splitting the propagator}\label{sec:splitting}
+
+The Hamiltonian $\Ham = \op T + \op V$ is the sum of two parts, each of
+which is easy in one representation. The kinetic energy $\op T =
+\hp^2/2$ is diagonal in momentum, the potential $\op V = V(\hx)$ in
+position, and the FFT switches between them. The exponential of either
+part alone is therefore just a multiplication by a phase on the grid. The
+exponential of the sum is not, because $\op T$ and $\op V$ do not commute.
+The \emph{splitting} idea is to approximate it, for a short step $\dt$, by
+a product of the two exponentials.
+
+\subsection{Lie--Trotter and Strang}
+
+The simplest product is $\ee^{-\ii\op V\dt}\ee^{-\ii\op T\dt}$. The
+Baker--Campbell--Hausdorff formula
+\begin{equation}
+  \ee^{A}\ee^{B} = \exp\left(A + B + \tfrac12\commutator AB
+  + \tfrac1{12}\commutator{A}{\commutator AB}
+  - \tfrac1{12}\commutator{B}{\commutator AB} + \dots\right)
+  \label{eq:bch}
+\end{equation}
+with $A = -\ii\op V\dt$, $B = -\ii\op T\dt$ shows that it differs from
+$\ee^{-\ii\Ham\dt}$ by a term $\frac12\commutator AB = -\frac12\dt^2
+\commutator{\op V}{\op T}$ in the exponent. This local error of order
+$\dt^2$ accumulates over $t/\dt$ steps to a global error of order $\dt$:
+the \emph{Lie--Trotter} splitting is first order \parencite{Trotter1959}.
+
+The symmetric product
+\begin{equation}
+  \ee^{-\ii\Ham\dt} \approx
+  \ee^{-\ii\op V\dt/2}\,\ee^{-\ii\op T\dt}\,\ee^{-\ii\op V\dt/2}
+  \label{eq:strang}
+\end{equation}
+is much better. A symmetric product $S(\dt)$ satisfies $S(\dt)S(-\dt) = 1$,
+so the expansion of its logarithm contains only odd powers of $\dt$, and
+the $\dt^2$ term is gone:
+\begin{equation}
+  \ee^{A/2}\ee^{B}\ee^{A/2} = \exp\left(A + B
+  - \tfrac1{24}\commutator{A}{\commutator AB}
+  + \tfrac1{12}\commutator{B}{\commutator BA} + \Order{\dt^5}\right) .
+  \label{eq:strang_bch}
+\end{equation}
+The local error is of order $\dt^3$, the global error of order $\dt^2$.
+This is the \emph{Strang splitting} \parencite{Strang1968}, and with the
+FFT it is the \emph{split-operator Fourier method} of Feit, Fleck and
+Steiger \parencite{FeitFleck1982}, who introduced it for the Schrödinger
+equation after Fleck had used it for the propagation of laser beams, and
+of Hardin and Tappert, who used it for the nonlinear Schrödinger equation
+of fibre optics \parencite{HardinTappert1973}. One step consists of
+\begin{enumerate}
+  \item multiplying $\psi_j$ by $\ee^{-\ii V(x_j)\dt/2}$,
+  \item transforming to momentum space by an FFT,
+  \item multiplying $\tilde\psi_m$ by $\ee^{-\ii k_m^2\dt/2}$,
+  \item transforming back by an inverse FFT,
+  \item multiplying again by $\ee^{-\ii V(x_j)\dt/2}$.
+\end{enumerate}
+In a sequence of steps with a time-independent potential, the two
+potential half steps between consecutive kinetic steps merge into one, so
+a step costs one multiplication in each space and one pair of FFTs. A
+time-dependent potential enters as $V(t)$ in the first half step and
+$V(t + \dt)$ in the second, which keeps the method of second order.
+
+Every factor of \eqref{eq:strang} is unitary, so the method conserves the
+norm exactly, up to rounding, for any time step. It is not exact in
+energy, but \eqref{eq:strang_bch} shows that it is the \emph{exact}
+evolution under a nearby Hamiltonian $\tilde H = \Ham + \Order{\dt^2}$,
+the \emph{shadow Hamiltonian}. The numerical energy therefore oscillates
+around a constant value but does not drift, however long the run. This is
+the quantum analogue of the symplectic integrators of classical mechanics
+\parencite{HairerLubichWanner}, and the reason why split-operator runs of
+millions of steps stay faithful.
+
+\subsection{Higher orders}
+
+Because the Strang step $S_2(\dt)$ is symmetric, it can be composed into
+methods of higher order. Yoshida's \emph{triple jump}
+\begin{equation}
+  S_4(\dt) = S_2(w_1\dt)\,S_2(w_0\dt)\,S_2(w_1\dt) ,\qquad
+  w_1 = \frac{1}{2 - 2^{1/3}},\quad w_0 = -\frac{2^{1/3}}{2 - 2^{1/3}} ,
+  \label{eq:triple_jump}
+\end{equation}
+cancels the $\dt^3$ error terms and is of fourth order; applying the same
+construction to $S_4$ gives a sixth-order method of nine Strang steps
+\parencite{Yoshida1990,Suzuki1990}. The middle step goes backwards in
+time ($w_0 \approx -1.70$), which is harmless in real time but fatal for
+the dissipative imaginary-time evolution of \cref{sec:imaginary_time}.
+A theorem of Sheng and Suzuki shows that any splitting of order higher
+than two needs negative steps \parencite{BlanesCasas}. Each step of order
+four costs three FFT pairs, but its error falls as $\dt^4$, and for
+accuracies better than about $10^{-6}$ it is cheaper than the Strang
+splitting at the same accuracy (\cref{fig:propagator_orders}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch02_orders}
+  \caption{Accuracy of the split-operator method. A coherent state in the
+    harmonic oscillator, displaced to $x_0 = 2$, is propagated over one
+    period $2\pi$ and compared with the exact result. (a) The error
+    $\norm{\psi - \psi_\mathrm{exact}}$ against the time step for orders 2,
+    4 and 6; the slopes of the lines are 2, 4 and 6. (b) The same errors
+    against the number of FFT pairs: at high accuracy the higher orders
+    are cheaper.}
+  \label{fig:propagator_orders}
+\end{figure}
+
+\subsection{Choosing the time step}
+
+The method is unconditionally stable, but stability is not accuracy. Two
+conditions limit the step. First, the error terms of \eqref{eq:strang_bch}
+must be small, which requires $\dt$ to be small compared with the time on
+which the potential seen by the packet changes; in practice, $\dt\,\Delta E
+\ll 1$, where $\Delta E$ is the spread of energies in the state. Second,
+each stationary state of energy $E$ acquires the phase $\ee^{-\ii E\dt}$ per
+step, and energies that differ by $2\pi/\dt$ become indistinguishable. The
+largest kinetic energy on the grid is $k_\mathrm{max}^2/2$, and keeping
+$\dt\,k_\mathrm{max}^2/2 < \pi$ avoids this temporal aliasing for every
+state the grid can hold. For a well-resolved state the first condition is
+usually the stricter one.
+
+\section{Absorbing boundaries}\label{sec:absorbers}
+
+Many problems have outgoing waves: an ionized electron, a transmitted
+wavepacket, a particle leaking from a trap. On a periodic grid they
+return. A larger box delays their return at a cost proportional to its
+size; an \emph{absorbing boundary} removes them at a fixed cost.
+
+The most common absorber is a \emph{complex absorbing potential} (CAP),
+an imaginary potential $-\ii W(x)$ with $W \ge 0$ in a layer at the edges
+of the grid. By \cref{sec:current} it is a sink of probability: a plane
+wave travelling through it decays as $\exp(-\int W\,\dd x/v)$. The CAP
+must be strong enough to absorb a slow wave before it reaches the end of
+the layer, and smooth enough not to reflect a fast one, since any change
+of the potential on the scale of the wavelength reflects. A layer of
+length $\ell$ with a smooth profile, such as $W \propto (x/\ell)^n$, works
+well for wavelengths shorter than about $\ell$ and fails for longer ones
+\parencite{Muga2004}. Manolopoulos constructed a CAP that is free of
+transmission by design and whose reflection is small for all energies
+above a threshold set by its length \parencite{Manolopoulos2002}.
+
+An alternative is a \emph{mask}: after each step the wavefunction is
+multiplied by a function that falls smoothly from one to zero in the
+layer, for example $\cos^{1/8}$ \parencite{KrauseSchaferKulander1992}.
+A mask is equivalent to a CAP with $W = -\ln(\text{mask})/\dt$, and the
+same trade-off between absorption and reflection applies. More elaborate
+methods, exterior complex scaling and perfectly matched layers, rotate the
+coordinate into the complex plane outside the region of interest and are
+reflectionless in principle; they need care with the kinetic operator and
+are rarely used with the FFT.
+
+The absorbed probability is not lost information. The current into the
+absorber is exactly the flux of outgoing waves, so the time-integrated
+current at the entrance of the layer gives transmission and ionization
+probabilities (\cref{ch:scattering}), and the wavefunction removed by a
+mask can be collected and transformed into a momentum distribution, as
+in the photoelectron spectra of \cref{ch:strong_fields}.
+
+\section{Other propagators}\label{sec:other_propagators}
+
+The split-operator method needs a potential that is local in position
+and a kinetic energy that is local in momentum. Three other methods are
+widely used, and each has its domain \parencite{Leforestier1991}.
+
+The \emph{Crank--Nicolson} method replaces the exponential by its Cayley
+form,
+\begin{equation}
+  \left(1 + \tfrac{\ii}{2}\Ham\dt\right)\psi(t + \dt) =
+  \left(1 - \tfrac{\ii}{2}\Ham\dt\right)\psi(t) ,
+  \label{eq:crank_nicolson}
+\end{equation}
+which is unitary and of second order. With a finite-difference Laplacian
+the left side is a sparse linear system, solved in $\Order N$ operations
+in one dimension. It handles any boundary condition and nonuniform grids,
+but its accuracy in space is limited by the finite-difference kinetic
+energy.
+
+The \emph{Chebyshev} propagator expands $\ee^{-\ii\Ham\dt}$ in Chebyshev
+polynomials of the Hamiltonian, scaled to its spectral range
+\parencite{TalEzerKosloff1984}. The coefficients are Bessel functions,
+which decay exponentially once their order exceeds the product of the
+spectral range and $\dt$, so the expansion converges to machine precision
+for any $\dt$. It is the method of choice for long steps with a
+time-independent Hamiltonian; its cost grows with the spectral range,
+which grows as $1/\dx^2$.
+
+The \emph{short iterative Lanczos} method builds a small Krylov space
+$\{\psi, \Ham\psi, \Ham^2\psi, \dots\}$ in each step and exponentiates the
+Hamiltonian exactly within it \parencite{ParkLight1986}. It adapts to the
+state, needs only the action of $\Ham$, and handles Hamiltonians that do
+not split.
+
+For time-dependent Hamiltonians, Chebyshev and Lanczos lose their
+exactness, because $\ee^{-\ii\Ham(t)\dt}$ is no longer the propagator over
+a step; the simplest fix, evaluating $\Ham$ at the middle of the step, is
+again of second order. The split-operator method, by contrast, takes
+time-dependent, nonlinear and matrix-valued potentials in its stride, and
+these make up most of this course.
+
+\begin{table}[t]
+  \centering\small
+  \caption{The four propagators of \cref{sec:other_propagators}.}
+  \label{tab:propagators}
+  \begin{tabularx}{\linewidth}{@{}lXXX@{}}
+    \toprule
+    Method & Best for & Cost per step & Limits \\
+    \midrule
+    Split operator & time-dependent, nonlinear and matrix potentials; long runs
+      & 1, 3 or 9 FFT pairs (order 2, 4, 6) & $V$ local in $x$, $T$ local in $p$ \\
+    Chebyshev & long steps, time-independent $\Ham$, high accuracy
+      & $\approx$ spectral range $\times\dt$ applications of $\Ham$ & no time dependence \\
+    Lanczos & time-independent $\Ham$; Hamiltonians that do not split
+      & 10--60 applications of $\Ham$ & memory for the Krylov space \\
+    Crank--Nicolson & sparse $\Ham$, nonuniform grids, any boundary
+      & one sparse solve & low-order Laplacian \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Cost in more dimensions}\label{sec:cost}
+
+The FFT generalizes to any number of dimensions, and the cost of a step
+on a grid of $N^d$ points is $\Order{N^d\log N^d}$. A two-dimensional grid
+of $512\times512$ points takes a few milliseconds per step on a laptop,
+so a run of ten thousand steps takes a minute. In three dimensions the
+same resolution needs $10^8$ points, two gigabytes of complex numbers,
+and the method is limited by memory; graphics processors, whose FFTs are
+an order of magnitude faster than those of a CPU, then pay off. The
+exponential growth with dimension is the reason why exact grid methods
+stop at a few degrees of freedom, and why the two-particle problem of
+\cref{ch:two_particles} is already a challenge in two dimensions per
+particle.
+
+\begin{computebox}
+  \Notebook{43} measures the orders of the split-operator method, as in
+  \cref{fig:propagator_orders}, and compares it with Crank--Nicolson,
+  Chebyshev and Lanczos for a time-independent and a time-dependent
+  Hamiltonian. \Notebook{12} measures the reflection and transmission of
+  absorbing potentials and masks as a function of the energy. The script
+  \ttt{benchmarks/benchmark.py} times steps in one and two dimensions.
+  Try halving $\dx$ while keeping $L$ fixed: what happens to the accuracy
+  of a well-resolved state, and to the cost of the Chebyshev method?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite[Chapter~11]{Tannor} and \textcite{Lubich2008} treat the
+numerical propagation of wavepackets, the latter with full error
+analysis. The comparison by \textcite{Leforestier1991} is still
+useful. \textcite{McLachlanQuispel2002} and \textcite{BlanesCasas}
+review splitting methods in general, and \textcite{HairerLubichWanner} is
+the standard work on geometric integration. \textcite{Muga2004} review
+complex absorbing potentials.
+
+\begin{problems}
+\item \emph{Lie--Trotter is first order.} Expand
+  $\ee^{-\ii\op V\dt}\ee^{-\ii\op T\dt}$ and $\ee^{-\ii(\op T + \op V)\dt}$
+  to second order in $\dt$ and show that they differ by
+  $-\frac12\dt^2\commutator{\op V}{\op T}$. Evaluate this commutator in
+  the position representation for $V = \frac12x^2$.
+
+\item\label{prob:strang_symmetric} \emph{Symmetric splittings.} Show
+  that a product $S(\dt)$ with $S(\dt)S(-\dt) = 1$ has a logarithm that
+  contains only odd powers of $\dt$. Conclude that the Strang splitting is
+  of even order, and that the triple jump \eqref{eq:triple_jump} with
+  $2w_1 + w_0 = 1$ and $2w_1^3 + w_0^3 = 0$ is of fourth order.
+
+\item \emph{Phase-space rectangle.} A wavepacket with $\sigma = 1$ and
+  $p_0 = 5$ is to move freely from $x = -20$ to $x = 20$. Choose the box
+  and the number of points, with a margin of three widths in position and
+  momentum. How do your choices change if the packet hits a barrier and
+  splits?
+
+\item \emph{Finite differences.} Show that the three-point Laplacian
+  gives a plane wave the kinetic energy $(1 - \cos k\dx)/\dx^2$ and the
+  group velocity $\sin(k\dx)/\dx$. With how many points per wavelength is
+  the group velocity accurate to \SI{1}{\percent}? Compare with the
+  Fourier method.
+
+\item \emph{Temporal aliasing.} A state is a superposition of
+  eigenstates of energies $E_n$. Show that a split-operator run with step
+  $\dt$ cannot distinguish $E_n$ from $E_n + 2\pi/\dt$ in a spectrum
+  obtained from $\psi(t)$. What is the largest step that resolves the
+  spectrum of a grid with $\dx = 0.1$?
+
+\item \emph{A CAP.} A plane wave of wavenumber $k$ enters a linear CAP,
+  $W(x) = W_0x/\ell$ for $0 < x < \ell$. In the WKB approximation, find
+  its amplitude at $x = \ell$. For which $k$ is the transmission below
+  $10^{-3}$? Why does the WKB approximation, which neglects reflection,
+  fail for small $k$?
+\end{problems}

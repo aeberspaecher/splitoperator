@@ -1,0 +1,31 @@
+% Quantum Mechanics in Motion: lecture notes for a course on
+% time-dependent quantum mechanics.
+% Build with `make` (latexmk + pdflatex + biber); see README.md.
+\documentclass[
+  a4paper, 11pt, twoside, openright,
+  BCOR=8mm, DIV=11, headinclude=true,
+  parskip=false, numbers=noenddot,
+  bibliography=totoc, index=totoc,
+  chapterprefix=false
+]{scrbook}
+
+\input{tex/preamble}
+
+\title{Quantum Mechanics in Motion}
+\subtitle{Lecture notes on time-dependent quantum mechanics}
+\author{Alexander Eberspächer}
+\date{Draft of \today}
+
+\begin{document}
+\frontmatter
+\input{frontmatter/titlepage}
+\tableofcontents
+\include{frontmatter/preface}
+\include{frontmatter/notation}
+
+\mainmatter
+\input{tex/chapters}
+
+\backmatter
+\printbibliography[heading=bibintoc,title={Bibliography}]
+\end{document}

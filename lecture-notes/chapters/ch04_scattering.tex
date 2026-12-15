@@ -1,0 +1,272 @@
+\chapter{Scattering and tunneling}\label{ch:scattering}
+
+Scattering is how most of what we know about quantum systems was
+learned: Rutherford's nucleus, the Ramsauer--Townsend minimum of electron
+scattering in noble gases, the resonances of nuclear physics, the
+transmission of electrons through semiconductor heterostructures. In the
+textbook treatment, scattering is a stationary problem. An incoming plane
+wave of fixed energy meets a potential, and one solves for the amplitudes
+of reflected and transmitted waves. In the laboratory, and on the
+computer, scattering is an event in time: a wavepacket arrives, interacts
+and leaves.
+
+This lecture connects the two pictures. It derives transmission
+probabilities from wavepackets and from probability currents, shows how a
+single run gives a whole transmission spectrum, discusses resonances as
+long-lived states that decay, and then turns to a question that the
+stationary picture cannot even pose, how long a particle takes to tunnel.
+
+\section{Wavepackets and stationary states}\label{sec:packets_vs_stationary}
+
+In one dimension, consider a potential $V(x)$ that vanishes outside a
+finite region. For each energy $E = k^2/2 > 0$ there is a scattering
+state that, far to the left and right, has the form
+\begin{equation}
+  \phi_k(x) = \begin{cases}
+    \ee^{\ii kx} + r(k)\,\ee^{-\ii kx} , & x \to -\infty , \\
+    t(k)\,\ee^{\ii kx} , & x \to +\infty ,
+  \end{cases}
+  \label{eq:scattering_state}
+\end{equation}
+with the reflection and transmission amplitudes $r$ and $t$, and the
+probabilities $R = \abs r^2$, $T = \abs t^2$. Conservation of the current
+gives $R + T = 1$. A wavepacket coming in from the left is a superposition
+of scattering states,
+\begin{equation}
+  \psi(x, t) = \int a(k)\,\phi_k(x)\,\ee^{-\ii k^2t/2}\,\dd k ,
+\end{equation}
+where $a(k)$ is the momentum amplitude of the incoming packet. Long after
+the collision, the transmitted and reflected parts separate, and the
+probability of transmission is the average of $T$ over the momentum
+distribution,
+\begin{equation}
+  P_T = \int\abs{a(k)}^2\,T(k)\,\dd k .
+  \label{eq:packet_transmission}
+\end{equation}
+A wavepacket is thus an energy-averaged probe. Narrow resonances in
+$T(E)$ are washed out unless the packet is long in space, that is, narrow
+in energy. This is not a defect but the physics of every real experiment,
+whose beam has a finite energy spread.
+
+\subsection{Transmission from the current}
+
+On the grid, the transmitted probability is measured by integrating the
+probability current at a point $x_d$ behind the barrier,
+\begin{equation}
+  P_T = \int_0^\infty j(x_d, t)\,\dd t ,
+  \label{eq:flux_transmission}
+\end{equation}
+which by the continuity equation \eqref{eq:continuity} equals the
+probability that has passed $x_d$. Combined with an absorber beyond
+$x_d$, this gives the transmission without having to wait for the packets
+to separate, and without a large box.
+
+\subsection{A whole spectrum from one run}
+
+More is possible. The wavefunction at $x_d$ as a function of time contains
+all energies of the packet. Its Fourier transform in time,
+\begin{equation}
+  \tilde\psi(x_d, E) = \int\psi(x_d, t)\,\ee^{\ii Et}\,\dd t ,
+\end{equation}
+is the amplitude of the stationary component of energy $E$ at $x_d$, and
+since behind the barrier only the transmitted wave $a\,t\,\ee^{\ii kx}$
+remains, $\abs{\tilde\psi(x_d, E)}^2 \propto \abs{a(k)}^2T(E)/k$. Dividing
+by the same quantity for a free run gives $T(E)$ over the whole energy
+range of the packet from a single propagation. This is the
+time-dependent counterpart of the spectral method of
+\cref{ch:spectra} and the standard way of computing reaction
+probabilities in chemical physics \parencite[Chapter~12]{Tannor}. In
+optics, the same idea underlies the computation of a transmission
+spectrum from a single pulse in the finite-difference time-domain method.
+
+\section{Barriers}\label{sec:barriers}
+
+The rectangular barrier of height $V_0$ and width $a$ is the textbook
+example. Matching the wavefunction and its derivative at the edges gives
+\begin{equation}
+  T(E) = \left[1 + \frac{V_0^2\sinh^2(\kappa a)}{4E(V_0 - E)}\right]^{-1} ,
+  \qquad \kappa = \sqrt{2(V_0 - E)} ,
+  \label{eq:rect_barrier}
+\end{equation}
+for $E < V_0$, and the same with $\sinh(\kappa a) \to \sin(qa)$, $V_0 - E
+\to E - V_0$ and $q = \sqrt{2(E - V_0)}$ above the barrier. Below the
+barrier the transmission falls as $\ee^{-2\kappa a}$ for $\kappa a \gg 1$:
+tunneling is exponentially sensitive to the width and to the square root
+of the height, which is the basis of the scanning tunneling microscope,
+where a change of the tip distance by an ångström changes the current
+tenfold. Above the barrier, the transmission is not one but oscillates,
+and reaches one when $qa = n\pi$, when the barrier holds an integer
+number of half wavelengths and the reflections from its two edges cancel.
+For a well, $V_0 < 0$, the same resonances give the
+\emph{Ramsauer--Townsend effect}: slow electrons pass through argon and
+xenon atoms almost without scattering at an energy of about
+\SI{1}{eV}, where the attractive potential of the atom holds a whole
+wavelength.
+
+For smooth barriers the WKB approximation gives
+\begin{equation}
+  T(E) \approx \exp\left(-2\int_{x_1}^{x_2}\sqrt{2(V(x) - E)}\,\dd x\right)
+  \label{eq:wkb_transmission}
+\end{equation}
+between the classical turning points $x_1$ and $x_2$. Applied to the
+Coulomb barrier of a nucleus, this is Gamow's theory of $\alpha$ decay,
+which explained why half-lives range over more than twenty orders of
+magnitude for energies that differ by a factor of two. Applied to the
+triangular barrier of a metal in a strong field, it is Fowler--Nordheim
+field emission, and applied to an atom in a strong laser field, it is the
+tunnel ionization of \cref{ch:strong_fields}. Smooth barriers with exact
+solutions, such as the Eckart barrier $V_0/\cosh^2(x/a)$, are useful tests
+of numerical methods.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch04_barrier}
+  \caption{A Gaussian wavepacket hits a Gaussian barrier. (a) The density
+    $\abs{\psi(x, t)}^2$ in the $x$--$t$ plane (logarithmic colour
+    scale): the incoming packet splits into a transmitted and a reflected
+    one, and interferes with its own reflection before the barrier.
+    (b) Transmission of a rectangular barrier \eqref{eq:rect_barrier} and
+    of two such barriers in a row, whose resonances are the quasi-bound
+    states between them.}
+  \label{fig:barrier}
+\end{figure}
+
+\section{Resonances}\label{sec:resonances}
+
+Two barriers in a row form a well that can hold \emph{quasi-bound}
+states. A particle in such a state leaks out through the barriers, so it
+is not an eigenstate, but it lives long if the barriers are opaque. The
+transmission near the energy $E_r$ of such a state is the Breit--Wigner
+line
+\begin{equation}
+  T(E) \approx \frac{\Gamma_\mathrm L\Gamma_\mathrm R}{(E - E_r)^2 + \Gamma^2/4} ,
+  \qquad \Gamma = \Gamma_\mathrm L + \Gamma_\mathrm R ,
+  \label{eq:breit_wigner}
+\end{equation}
+where $\Gamma_\mathrm{L,R}$ are the decay rates through the left and right
+barrier. For a symmetric structure, $\Gamma_\mathrm L = \Gamma_\mathrm R$
+and the transmission on resonance is one, however opaque the barriers:
+the particle builds up in the well until the wave leaking out to the
+right equals the incoming one, and the reflections from the two barriers
+cancel. This \emph{resonant tunneling} is the principle of the resonant
+tunneling diode and of the Fabry--Perot interferometer.
+
+In the time domain a resonance is a state that decays. A packet that
+populates it leaks out exponentially, $P(t) \propto \ee^{-\Gamma t}$, and
+the transmitted wave has a long exponential tail. In the complex energy
+plane the resonance is a pole of $t(E)$ at $E_r - \ii\Gamma/2$; the
+corresponding solution, which is purely outgoing, is a \emph{Gamow state}
+that grows exponentially in space, the price of decaying in time. Complex
+scaling and complex absorbing potentials turn these poles into
+eigenvalues of a non-Hermitian Hamiltonian and are the standard tools to
+compute them \parencite{Moiseyev2011}. In the spectrum of
+\cref{ch:spectra}, a resonance appears as a line of width $\Gamma$, and
+harmonic inversion gives $E_r$ and $\Gamma$ directly.
+
+\section{How long does tunneling take?}\label{sec:tunneling_time}
+
+The question of how long a particle spends inside a barrier has been
+debated since the early days of quantum mechanics, and it is not settled.
+The reason is that time is not an observable: there is no operator whose
+eigenvalue is the time spent in a region, and different operational
+definitions give different answers.
+
+The oldest definition follows the peak of the packet. Its delay relative
+to free motion is given, for a narrow energy distribution, by the
+derivative of the phase $\phi$ of the transmission amplitude,
+\begin{equation}
+  \tau_\phi = \firstderiv{\phi}{E} + \frac{a}{v} ,
+  \label{eq:phase_time}
+\end{equation}
+the \emph{phase time} or Wigner time of the transmitted packet over the
+width $a$ of the barrier \parencite{Wigner1955}. For an opaque rectangular
+barrier it saturates at $\tau_\phi \approx 2/(k\kappa)$, independent of
+the width \parencite{Hartman1962}. A thicker barrier does not delay the
+peak more, and the implied velocity $a/\tau_\phi$ exceeds any bound for a
+wide barrier. This \emph{Hartman effect} does not violate causality: the
+transmitted packet is formed mostly from the front of the incident packet,
+whose fast components are transmitted preferentially, and its peak is not
+the image of the incident peak. Similar superluminal group delays are
+observed for photons tunneling through photonic band gaps.
+
+The \emph{dwell time}, the probability inside the barrier divided by the
+incident flux, measures how long the particle stays there regardless of
+whether it is transmitted or reflected. The \emph{Larmor clock} attaches a
+clock to the particle itself: a weak magnetic field confined to the barrier
+rotates the spin of a particle while it is inside, and the rotation angle
+of the transmitted spin measures the time spent there
+\parencite{Baz1967,Buttiker1983}. Büttiker showed that the spin both
+precesses in the plane perpendicular to the field and turns towards it,
+and that the two rotations define two times whose quadrature is the
+traversal time of \textcite{ButtikerLandauer1982}. With a Bose--Einstein
+condensate of rubidium atoms tunneling through an optical barrier,
+\textcite{Ramos2020} measured the Larmor time and found it shorter than
+the time to cross the barrier region at the speed of a classically
+allowed particle. \Notebook{44} implements the Larmor clock with a
+two-component wavefunction.
+
+In two dimensions, a related delay appears as a displacement. A beam
+totally reflected from a step, or from the interface between two media,
+penetrates as an evanescent wave and is displaced along the interface by
+the \emph{Goos--Hänchen shift}
+\begin{equation}
+  \Delta y = -\firstderiv{\phi_r}{k_y} ,
+\end{equation}
+the derivative of the phase of the reflection amplitude with respect to
+the parallel wavenumber \parencite{GoosHanchen1947,Artmann1948}. It is of
+the order of the penetration depth $1/\kappa$ and was first measured
+with light.
+
+\begin{computebox}
+  \Notebook{02} sends a Gaussian through a barrier, as in
+  \cref{fig:barrier}a, and measures the transmission from the current.
+  \Notebook{14} computes the transmission spectrum of single and double
+  barriers from one run and compares it with \eqref{eq:rect_barrier} and
+  \eqref{eq:breit_wigner}. \Notebook{44} measures phase times, shows the
+  Hartman effect, runs a Larmor clock and the Ramsauer--Townsend effect,
+  and displaces a totally reflected two-dimensional packet by the
+  Goos--Hänchen shift. Try making the double barrier asymmetric: what
+  happens to the peak transmission?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite[Chapter~6]{Sakurai} and \textcite{Taylor1972} treat stationary
+scattering theory; \textcite[Chapter~12]{Tannor} the time-dependent
+approach. \textcite{LandauerMartin1994} review tunneling times, and
+\textcite{Muga2008} collect the different concepts of time in quantum
+mechanics. \textcite{Moiseyev2011} is the reference on resonances and
+non-Hermitian quantum mechanics.
+
+\begin{problems}
+\item \emph{Current conservation.} Show that $R + T = 1$ for any real
+  potential by evaluating the current of \eqref{eq:scattering_state} on
+  both sides. What changes for a potential with an imaginary part?
+
+\item \emph{The rectangular barrier.} Derive \eqref{eq:rect_barrier}.
+  For an electron of \SI{1}{eV} and a barrier of \SI{2}{eV}, how does the
+  transmission change when the width grows from 5 to 6 ångström?
+
+\item \emph{Packet averaging.} A Gaussian packet of mean energy $E_0$ and
+  energy spread $\delta E$ hits a symmetric double barrier with a
+  resonance of width $\Gamma$ at $E_0$. Estimate $P_T$ from
+  \eqref{eq:packet_transmission} for $\delta E \gg \Gamma$ and for $\delta E
+  \ll \Gamma$. Which is the length of the packet in space in the second
+  case?
+
+\item \emph{Alpha decay.} With the WKB formula \eqref{eq:wkb_transmission}
+  for the Coulomb barrier $V = 2Ze^2/(4\pi\eps_0r)$ outside the nuclear
+  radius, show that $\ln T \approx -2\pi\cdot2Z\alpha\,c/v$ for energies far
+  below the barrier top (Gamow's law). Estimate how the half-life changes
+  if the energy of the $\alpha$ particle doubles.
+
+\item \emph{Resonance lifetime.} A packet is placed in the well of a
+  symmetric double barrier and decays as $\ee^{-\Gamma t}$. How is
+  $\Gamma$ related to the width of the transmission peak? Check the
+  relation numerically with \notebook{14}.
+
+\item \emph{Hartman effect.} From the phase of the transmission amplitude
+  of a rectangular barrier, show that $\tau_\phi \to 2/(k\kappa)$ for
+  $\kappa a \to \infty$. Compare with the time $a/v$ that a free particle
+  needs to cross the barrier region.
+\end{problems}

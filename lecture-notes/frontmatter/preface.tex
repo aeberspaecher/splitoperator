@@ -1,0 +1,96 @@
+\chapter{Preface}
+
+Most first courses in quantum mechanics are courses in eigenvalue problems.
+The time-dependent Schrödinger equation is written down in the first week,
+separated into a stationary equation in the second, and from then on the
+student solves for energies: the box, the oscillator, the hydrogen atom,
+the spin in a field. Time returns briefly with perturbation theory and
+Fermi's golden rule, and the course ends. A student who has passed it can
+compute the levels of the hydrogen atom but has rarely seen a wavefunction
+move.
+
+This course takes the other road. It treats quantum mechanics as
+\emph{dynamics}: wavepackets that move and spread, that tunnel through
+barriers and scatter from disorder, that are driven by lasers and stirred
+by rotating traps, that are measured and lose their coherence, and that
+interact. Spectra appear in it too, but as what they are in the
+laboratory, the Fourier transform of something that happens in time.
+
+\section*{Why now}
+
+Two developments make this approach natural today. The first is
+experimental. Ultracold atoms, ultrashort laser pulses and mesoscopic
+electron devices have turned the time-dependent Schrödinger equation from
+a formal starting point into something one watches. Matter waves are
+imaged as they localize in a disordered potential, electron wavepackets
+are timed with attosecond precision as they leave an atom, and the
+branched flow of electrons through a two-dimensional electron gas is
+photographed with a scanning probe. The second is computational. A laptop
+solves the Schrödinger equation of a particle in one or two dimensions in
+seconds, with a method, the split-operator Fourier method, that is short
+enough to write down on a blackboard and accurate enough for research.
+The student can therefore do what the textbook only describes.
+
+\section*{How the course is organized}
+
+The notes follow a fourteen-week course with one lecture and one
+computer lab each week. Each chapter is one lecture, and each lecture has
+a slide deck that follows it. The chapters are grouped into four parts.
+
+\Cref{part:foundations} lays the foundations: the time-dependent
+Schrödinger equation and its propagator, the numerical methods that solve
+it, how spectra are obtained from dynamics, and scattering and tunneling
+as time-dependent processes. \Cref{part:classical} compares quantum and
+classical motion: interference and revivals, phase-space pictures of the
+wavefunction, and waves in disordered and chaotic systems.
+\Cref{part:driven} turns to time-dependent Hamiltonians, from weak
+perturbations through adiabatic and periodic driving to atoms in strong
+laser fields. \Cref{part:open} leaves the single closed particle behind:
+open systems and measurement, two interacting particles, and the
+nonlinear dynamics of Bose--Einstein condensates.
+
+The chapters build on each other, but less strictly than in a course on
+stationary quantum mechanics. After \cref{ch:tdse,ch:numerics}, most
+chapters can be read on their own, and a shorter course can choose among
+them.
+
+\section*{Prerequisites}
+
+The notes are written for advanced undergraduates and beginning graduate
+students in physics, chemistry or a neighbouring field. They assume a
+first course in quantum mechanics at the level of
+\textcite{Griffiths} or \textcite{Sakurai}: wavefunctions and Dirac
+notation, the oscillator and the hydrogen atom, angular momentum and
+spin, and some perturbation theory. They also assume Fourier transforms
+and linear algebra, and enough Python and NumPy to read a short script.
+Where the notes need more, such as classical Hamiltonian mechanics or
+the density operator, they supply it.
+
+\section*{Computing along}
+
+Every lecture comes with a computer lab, and the labs use the Python
+library \pyth{so\_schroedinger}, a compact implementation of the
+split-operator method in one, two and three dimensions. Its notebooks are
+referred to as, for example, \notebook{01}. The library is not the
+subject of the course, and the notes can be read without a computer, but
+most of the figures are computed with it, and each chapter ends with a
+box \emph{Compute it yourself} that names the notebooks of the lab and
+what to try in them. \Cref{ch:library} is a short guide to the library.
+All notebooks run in a web browser without installation.
+
+\section*{Units and conventions}
+
+The notes use atomic units, $\hbar = m_\mathrm e = e = 4\pi\eps_0 = 1$,
+throughout, and set the mass of the particle to one unless it matters;
+\cref{ch:units} explains how to convert to SI units and to the natural
+units of other systems, such as the harmonic oscillator length of a trap
+of cold atoms. Notation is listed on the following pages.
+
+\section*{References}
+
+Each chapter ends with a short section of further reading. The textbooks
+closest to the spirit of these notes are \textcite{Tannor}, which
+develops chemical physics from the time-dependent point of view, and
+\textcite{HellerBook}, which does the same for semiclassical physics.
+Original papers are cited where a result is first established or where a
+reader will find a clear account of it.

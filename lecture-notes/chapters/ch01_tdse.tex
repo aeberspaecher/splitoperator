@@ -1,0 +1,412 @@
+\chapter{The time-dependent Schrödinger equation}\label{ch:tdse}
+
+Schrödinger's first paper on wave mechanics, in January 1926, found the
+energy levels of hydrogen as the eigenvalues of a differential equation.
+The equation that tells how a wave \emph{moves} came only in the fourth
+paper, in June of the same year, and with it the problem that has occupied
+quantum mechanics ever since: what the wave is a wave of. Born answered
+in the same summer that $\abs{\psi}^2$ is a probability density, and the
+question of how that density flows and spreads became the question of
+quantum dynamics.
+
+This lecture sets up the tools of the whole course: the time-dependent
+Schrödinger equation, its propagator, the conservation of probability and
+the current that carries it, and the two exactly solvable cases on which
+much intuition rests, the free particle and the harmonic oscillator. It
+ends with Ehrenfest's theorem, which says when a wavepacket moves like a
+classical particle, and with the time--energy uncertainty relation, which
+says how fast it can move at all.
+
+\section{The equation and its propagator}\label{sec:tdse}
+
+A particle of mass $m$ in a potential $V(\vec r, t)$ is described by a
+wavefunction $\psi(\vec r, t)$ that obeys
+\begin{equation}
+  \ii\hbar\,\partial_t\psi(\vec r, t) = \Ham\psi(\vec r, t)
+  = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec r, t)\right]\psi(\vec r, t) .
+  \label{eq:tdse}
+\end{equation}
+In atomic units with $m = 1$, which these notes use (\cref{ch:units}), the
+Hamiltonian is simply $\Ham = -\frac12\nabla^2 + V$. Three properties of
+\eqref{eq:tdse} shape everything that follows. It is \emph{first order} in
+time, so the wavefunction at one instant determines it at all later times;
+there is no separate initial velocity as for a classical wave. It is
+\emph{linear}, so superpositions of solutions are solutions. And it is
+\emph{unitary}: the Hamiltonian is Hermitian, so the norm
+$\int\abs\psi^2\dd^3r$ is conserved.
+
+These properties are expressed by the \emph{propagator} or time-evolution
+operator $\Uop(t, t_0)$, defined by
+\begin{equation}
+  \ket{\psi(t)} = \Uop(t, t_0)\ket{\psi(t_0)} .
+\end{equation}
+It obeys \eqref{eq:tdse} itself, $\ii\partial_t\Uop(t, t_0) = \Ham(t)\Uop(t,
+t_0)$ with $\Uop(t_0, t_0) = 1$; it is unitary, $\Uop^\dagger\Uop = 1$; and
+it composes, $\Uop(t_2, t_0) = \Uop(t_2, t_1)\Uop(t_1, t_0)$. For a
+Hamiltonian that does not depend on time,
+\begin{equation}
+  \Uop(t) = \ee^{-\ii\Ham t} = \sum_n \ee^{-\ii E_nt}\ket{n}\bra{n} ,
+  \label{eq:propagator_spectral}
+\end{equation}
+where $\Ham\ket n = E_n\ket n$, with an integral over the continuous part
+of the spectrum. Expanding the initial state in eigenstates,
+$\ket{\psi(0)} = \sum_n c_n\ket n$, gives
+\begin{equation}
+  \ket{\psi(t)} = \sum_n c_n\,\ee^{-\ii E_nt}\ket n .
+  \label{eq:eigenexpansion}
+\end{equation}
+This is the bridge between the two halves of quantum mechanics. A
+stationary state only rotates its phase; all dynamics comes from the
+interference of stationary states with different energies, and every
+frequency in the motion is a difference $E_n - E_m$ of energies.
+\Cref{ch:spectra} runs the bridge in the opposite direction and obtains
+energies from motion.
+
+For a time-dependent Hamiltonian the exponential is replaced by the
+\emph{time-ordered exponential}
+\begin{equation}
+  \Uop(t, t_0) = \Tord\exp\left[-\ii\int_{t_0}^t\Ham(t')\,\dd t'\right]
+  = \lim_{\dt\to0}\ee^{-\ii\Ham(t_{N-1})\dt}\cdots
+  \ee^{-\ii\Ham(t_1)\dt}\,\ee^{-\ii\Ham(t_0)\dt} ,
+  \label{eq:time_ordered}
+\end{equation}
+in which operators at later times stand to the left. The product form on
+the right is the definition that matters in practice: it says that the
+evolution over a long time is a product of evolutions over short steps.
+Numerical propagation (\cref{ch:numerics}) is nothing but a good
+approximation for one of these factors. The Dyson series, the expansion
+of \eqref{eq:time_ordered} in powers of the Hamiltonian, is the basis of
+time-dependent perturbation theory in \cref{ch:perturbation}.
+
+In the position representation the propagator becomes an integral kernel,
+\begin{equation}
+  \psi(\vec r, t) = \int K(\vec r, t; \vec r', t_0)\,\psi(\vec r', t_0)\,\dd^3r' ,
+  \qquad K(\vec r, t; \vec r', t_0) = \matrixel{\vec r}{\Uop(t, t_0)}{\vec r'} .
+  \label{eq:kernel}
+\end{equation}
+$K$ is the amplitude to arrive at $\vec r$ at time $t$ if the particle
+started at $\vec r'$ at time $t_0$; it is the Green's function of the
+Schrödinger equation. Feynman's path integral writes it as a sum over all
+paths from $\vec r'$ to $\vec r$ weighted by $\ee^{\ii S/\hbar}$, with the
+classical action $S$ \parencite{FeynmanHibbs}. Its stationary-phase
+approximation, the sum over classical paths alone, is the semiclassical
+propagator of Van Vleck, which returns in \cref{ch:phase_space}.
+
+\begin{asidebox}{The Heisenberg picture}
+  Instead of letting states evolve, one may let operators evolve,
+  $\op A_\mathrm H(t) = \Uop^\dagger(t)\op A\,\Uop(t)$, with the equation
+  of motion $\dd\op A_\mathrm H/\dd t = \ii\commutator{\Ham}{\op
+  A_\mathrm H}$ (for $\op A$ without explicit time dependence). Both
+  pictures give the same expectation values. The Heisenberg picture makes
+  the analogy with classical mechanics explicit, since the commutator
+  takes the place of the Poisson bracket; the Schrödinger picture is the
+  natural one for computing, since a state is a single vector, whereas an
+  operator is a matrix.
+\end{asidebox}
+
+\section{Probability and its current}\label{sec:current}
+
+Born's rule interprets $\rho = \abs{\psi}^2$ as a probability density.
+For it to be consistent, the total probability must be conserved, and
+more than that, probability must flow locally, from one place to its
+neighbour. Multiplying \eqref{eq:tdse} by $\psi\cc$, subtracting the
+complex conjugate and using a real potential gives the \emph{continuity
+equation}
+\begin{equation}
+  \partial_t\rho + \nabla\cdot\vec j = 0 ,
+  \qquad
+  \vec j = \frac{\hbar}{m}\Im\left(\psi\cc\nabla\psi\right) .
+  \label{eq:continuity}
+\end{equation}
+The \emph{probability current} $\vec j$ is the flux of probability per
+unit area and time. Writing the wavefunction in polar form, $\psi =
+\sqrt\rho\,\ee^{\ii S/\hbar}$, the current is
+\begin{equation}
+  \vec j = \rho\,\frac{\nabla S}{m} = \rho\,\vec v ,
+  \label{eq:current_velocity}
+\end{equation}
+so the gradient of the phase is a local velocity field. A plane wave
+$\ee^{\ii kx}$ has $j = \hbar k/m$, the classical flux of a beam of unit
+density. The current is the quantity that is measured in scattering: a
+transmission probability is the time integral of the current at a point
+behind a barrier (\cref{ch:scattering}). The velocity field
+\eqref{eq:current_velocity} is also the starting point of the
+hydrodynamic or Bohmian picture of \cref{ch:phase_space}, and of the
+superfluid flow of a condensate in \cref{ch:nonlinear}.
+
+If the potential has an imaginary part, $V = V_\mathrm R - \ii W$, the
+continuity equation acquires a sink, $\partial_t\rho + \nabla\cdot\vec j =
+-2W\rho/\hbar$. This is the principle of the absorbing boundaries of
+\cref{sec:absorbers}, which remove outgoing waves at the edges of a
+numerical grid.
+
+\section{The free particle}\label{sec:free_particle}
+
+Without a potential the Hamiltonian is diagonal in momentum, and the
+propagator acts by multiplying each plane wave with its phase,
+\begin{equation}
+  \tilde\psi(p, t) = \ee^{-\ii p^2t/2}\,\tilde\psi(p, 0) .
+  \label{eq:free_momentum}
+\end{equation}
+The momentum distribution $\abs{\tilde\psi(p)}^2$ never changes, but the
+phases of the components drift apart quadratically in $p$. This
+\emph{dispersion} is the whole content of free motion. Transforming
+\eqref{eq:free_momentum} back to position space gives the free propagator
+in one dimension,
+\begin{equation}
+  K_0(x, t; x', 0) = \frac{1}{\sqrt{2\pi\ii t}}\,
+  \exp\left[\frac{\ii(x - x')^2}{2t}\right] ,
+  \label{eq:free_kernel}
+\end{equation}
+a chirped wave whose local wavenumber $(x - x')/t$ is the velocity needed
+to get from $x'$ to $x$ in the time $t$. Its phase is the classical
+action $S = (x - x')^2/(2t)$ of that motion: for the free particle the
+semiclassical propagator is exact.
+
+\subsection{The spreading Gaussian}
+
+The Gaussian wavepacket
+\begin{equation}
+  \psi(x, 0) = (\pi\sigma^2)^{-1/4}\,
+  \exp\left[-\frac{(x - x_0)^2}{2\sigma^2} + \ii p_0(x - x_0)\right]
+  \label{eq:gaussian_packet}
+\end{equation}
+is centred at $x_0$ with mean momentum $p_0$, and has the widths $\Delta x =
+\sigma/\sqrt2$ and $\Delta p = 1/(\sigma\sqrt2)$, so that $\Delta x\Delta
+p = \frac12$, the minimum allowed by the uncertainty relation. The
+Gaussian integral of \eqref{eq:free_kernel} with \eqref{eq:gaussian_packet}
+gives
+\begin{equation}
+  \psi(x, t) = \frac{(\pi\sigma^2)^{-1/4}}{\sqrt{1 + \ii t/\sigma^2}}
+  \exp\left[-\frac{(x - x_0 - p_0t)^2}{2\sigma^2(1 + \ii t/\sigma^2)}
+  + \ii p_0(x - x_0) - \frac{\ii p_0^2t}{2}\right] .
+  \label{eq:gaussian_evolved}
+\end{equation}
+The centre moves with the group velocity $p_0$, and the density
+remains Gaussian with the width
+\begin{equation}
+  \sigma(t) = \sigma\sqrt{1 + \frac{t^2}{\sigma^4}} ,
+  \qquad\text{in SI units}\quad
+  \sigma(t) = \sigma\sqrt{1 + \left(\frac{\hbar t}{m\sigma^2}\right)^2} .
+  \label{eq:spreading}
+\end{equation}
+For $t \ll \sigma^2$ (in SI units $t \ll m\sigma^2/\hbar$) the packet keeps
+its shape; for $t \gg \sigma^2$ it spreads linearly with the velocity
+$1/\sigma$, the spread of velocities it contains. A narrow packet spreads
+fast, a wide one slowly: an electron localized to an ångström spreads to a
+millimetre in about $10^{-9}$\,s, a dust grain of a microgram localized to
+a micrometre needs longer than the age of the universe.
+
+Spreading is not loss of information. The width grows because the
+wavepacket develops a \emph{chirp}: the imaginary part of the exponent in
+\eqref{eq:gaussian_evolved} contains a phase quadratic in $x$, whose local
+wavenumber grows linearly across the packet. Its fast components have run
+ahead and its slow ones have fallen behind (\cref{fig:free_spreading}). A
+potential that reverses the chirp, such as a quarter period of a harmonic
+oscillator or a pulsed lens of light for atoms, refocuses the packet; this
+is the principle of delta-kick cooling of atoms and of the time lens in
+optics.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch01_free_spreading}
+  \caption{A free Gaussian wavepacket with $\sigma = 1$ and $p_0 = 2$.
+    (a) The density $\abs{\psi(x, t)}^2$ at $t = 0, 2, 4, 6$; the dashed
+    line is the width \eqref{eq:spreading}. (b) The real part of $\psi$
+    at $t = 6$: the local wavelength is shorter at the front of the packet
+    than at its back. The packet is chirped, and its fast components lead.}
+  \label{fig:free_spreading}
+\end{figure}
+
+\subsection{Time of flight}
+
+At long times the quadratic phase dominates, and the free evolution
+becomes a Fourier transform. Expanding $(x - x')^2 = x^2 - 2xx' + x'^2$ in
+\eqref{eq:free_kernel} and dropping $x'^2/(2t)$, which is allowed once
+$t$ is large compared with $L^2$ for a packet of size $L$, gives
+\begin{equation}
+  \psi(x, t) \approx \frac{\ee^{\ii x^2/(2t)}}{\sqrt{\ii t}}\,
+  \tilde\psi\!\left(\frac{x}{t}, 0\right) ,
+  \qquad
+  \abs{\psi(x, t)}^2 \approx \frac{1}{t}\abs{\tilde\psi\!\left(\frac{x}{t}\right)}^2 .
+  \label{eq:time_of_flight}
+\end{equation}
+The position distribution after a long free flight is the momentum
+distribution of the initial state, scaled by $t$. This is the quantum
+version of the Fraunhofer limit of optics, with $t$ in the role of the
+propagation distance, and it is how the momentum distributions of cold
+atoms are measured: the trap is switched off, the cloud expands, and an
+image is taken after some tens of milliseconds. The interference pattern
+of a condensate released from an optical lattice, the first evidence of a
+superfluid--Mott-insulator transition \parencite{Greiner2002}, is such a
+time-of-flight image of a momentum distribution.
+
+\section{Ehrenfest's theorem}\label{sec:ehrenfest}
+
+How classical is the motion of a wavepacket? The Heisenberg equations of
+motion for position and momentum are $\dd\hx/\dd t = \hp$ and $\dd\hp/\dd
+t = -V'(\hx)$, and taking expectation values gives \emph{Ehrenfest's
+theorem} \parencite{Ehrenfest1927},
+\begin{equation}
+  \firstderiv{\avg x}{t} = \avg p , \qquad
+  \firstderiv{\avg p}{t} = -\avg{V'(x)} .
+  \label{eq:ehrenfest}
+\end{equation}
+The mean position obeys Newton's equation only if $\avg{V'(x)} =
+V'(\avg x)$, that is, if the force is linear in $x$ over the width of
+the packet. Expanding the force about the centre,
+\begin{equation}
+  \avg{V'(x)} = V'(\avg x) + \tfrac12V'''(\avg x)\,(\Delta x)^2 + \dots ,
+\end{equation}
+shows the first quantum correction: the packet feels the force averaged
+over its width. For potentials that are at most quadratic, a constant
+force or a harmonic oscillator, the correction vanishes and the centre of
+any wavepacket moves exactly on a classical trajectory. For any other
+potential the correction grows as the packet spreads, and the time after
+which it becomes large, the \emph{Ehrenfest time}, is one of the central
+scales of quantum dynamics. In a chaotic system the packet is stretched
+exponentially by the instability of the classical motion, and the
+Ehrenfest time grows only logarithmically with $1/\hbar$
+(\cref{sec:ehrenfest_time}).
+
+Ehrenfest's theorem does not say that quantum mechanics becomes
+classical for heavy particles. It says that the \emph{mean values} follow
+classical equations as long as the packet is small; a wavepacket split
+by a barrier into a transmitted and a reflected part has a mean position
+in the barrier, where the particle is never found.
+
+\section{Quadratic potentials and coherent states}\label{sec:quadratic}
+
+In a potential that is at most quadratic, a Gaussian stays a Gaussian.
+The reason is that the Hamiltonian is quadratic in $\hx$ and $\hp$, so
+the Heisenberg equations are linear and the propagator is the exponential
+of a quadratic form; its action on a Gaussian is a Gaussian integral.
+Heller used this to propose the \emph{thawed Gaussian} approximation, in
+which a wavepacket in any smooth potential is approximated by a Gaussian
+whose centre follows a classical trajectory and whose width follows the
+linearized motion around it \parencite{Heller1975}. It is exact for
+quadratic potentials and the first step of many semiclassical methods.
+
+The harmonic oscillator $V = \frac12\omega^2x^2$ has a special family of
+Gaussians, the \emph{coherent states}, with the width of the ground state,
+$\sigma = 1/\sqrt\omega$. In terms of the ladder operator $\op a =
+\sqrt{\omega/2}\,(\hx + \ii\hp/\omega)$ they are the eigenstates $\op
+a\ket\alpha = \alpha\ket\alpha$, and they are displaced ground states,
+\begin{equation}
+  \ket\alpha = \ee^{-\abs\alpha^2/2}\sum_{n=0}^\infty\frac{\alpha^n}{\sqrt{n!}}\ket n ,
+  \qquad
+  \ket{\alpha(t)} = \ee^{-\ii\omega t/2}\ket{\alpha\,\ee^{-\ii\omega t}} .
+  \label{eq:coherent_state}
+\end{equation}
+A coherent state moves on the classical orbit, $\alpha(t) = \alpha\,\ee^{-\ii
+\omega t}$, with $\Re\alpha \propto \avg x$ and $\Im\alpha \propto \avg
+p$, and keeps its shape forever. The occupation of the levels is a
+Poisson distribution with mean $\abs\alpha^2$. Schrödinger found these
+states in 1926 in his attempt to show that wave mechanics contains
+classical mechanics \parencite{Schroedinger1926}; Glauber made them the
+basis of quantum optics. A Gaussian with any other width oscillates in
+width at twice the frequency of the oscillator; it is a \emph{squeezed
+state}, which appears in \cref{sec:squeezing}.
+
+The oscillator is special in a second way: all its levels are equally
+spaced, so by \eqref{eq:eigenexpansion} every state returns to itself up
+to a global phase after one period, $\psi(x, 2\pi/\omega) =
+-\psi(x, 0)$, and appears mirrored, $\psi(x, \pi/\omega) =
+\ee^{-\ii\pi/2}\psi(-x, 0)$, after half a period. The propagator of the
+oscillator, Mehler's kernel, becomes a Fourier transform at a quarter
+period: the oscillator is the lens of quantum mechanics.
+
+\section{How fast can a state change?}\label{sec:speed_limit}
+
+The uncertainty relation between time and energy is not of the same kind
+as that between position and momentum, since time is a parameter and not
+an operator. It has a precise meaning nonetheless. For any observable
+$\op A$, the Heisenberg equation and the Robertson inequality give
+\begin{equation}
+  \Delta E\,\Delta A \ge \frac{\hbar}{2}\abs{\firstderiv{\avg A}{t}} ,
+\end{equation}
+so the time $\tau_A = \Delta A/\abs{\dd\avg A/\dd t}$ in which the mean
+of $A$ changes by one standard deviation satisfies $\tau_A\,\Delta E \ge
+\hbar/2$ \parencite{MandelstamTamm1945}. Applied to the projector onto the
+initial state, the same argument bounds the \emph{survival probability}
+$P(t) = \abs{\braket{\psi(0)}{\psi(t)}}^2$ and gives the quantum speed
+limit: a state needs at least the time
+\begin{equation}
+  \tau_\perp \ge \frac{\pi\hbar}{2\Delta E}
+  \label{eq:mandelstam_tamm}
+\end{equation}
+to evolve into an orthogonal state. A complementary bound by Margolus and
+Levitin replaces $\Delta E$ by the mean energy above the ground state
+\parencite{MargolusLevitin1998}. At short times the survival probability
+always falls quadratically,
+\begin{equation}
+  P(t) = 1 - (\Delta E)^2t^2/\hbar^2 + \Order{t^4} ,
+  \label{eq:short_time}
+\end{equation}
+never exponentially. Exponential decay is a property of intermediate
+times, and the quadratic start is the root of the quantum Zeno effect of
+\cref{sec:zeno}.
+
+\begin{computebox}
+  \Notebook{01} propagates the free Gaussian of \cref{sec:free_particle},
+  compares the width with \eqref{eq:spreading}, and shows the chirp of
+  \cref{fig:free_spreading}. Try a packet with $\sigma = 0.3$ and one
+  with $\sigma = 3$ and compare their spreading times. Then complex
+  conjugate $\psi$ at $t = 5$, which reverses every momentum, and watch
+  the packet run back and refocus to its initial width.
+  \Notebook{27} is a two-dimensional playground in which walls can be
+  drawn and packets launched; it serves throughout the course as a live
+  demonstration.
+\end{computebox}
+
+\section*{Further reading}
+
+The time-dependent viewpoint is developed systematically by
+\textcite[Chapters~1--3]{Tannor} and by \textcite{HellerBook}.
+\textcite[Chapter~2]{Sakurai} treats the propagator, the Heisenberg
+picture and the path integral; \textcite{FeynmanHibbs} is the classic on
+path integrals. \textcite{Gottfried} discusses the time--energy
+uncertainty relation carefully, and \textcite{Deffner2017} review quantum
+speed limits. \textcite{Gerry} cover coherent and squeezed states.
+
+\begin{problems}
+\item \emph{Unitarity and current.} Derive the continuity equation
+  \eqref{eq:continuity} and show that it implies conservation of the norm
+  for a wavefunction that vanishes at infinity. Compute the current of
+  the Gaussian \eqref{eq:gaussian_evolved} and show that the local
+  velocity at $x$ is $p_0 + (x - x_0 - p_0t)\,t/(\sigma^4 + t^2)$.
+
+\item\label{prob:free_kernel} \emph{The free propagator.} Derive
+  \eqref{eq:free_kernel} from \eqref{eq:free_momentum} by a Gaussian
+  integral, regularizing $t \to t - \ii0$. Check that $K_0$ obeys the
+  free Schrödinger equation and that $K_0 \to \delta(x - x')$ for $t \to
+  0$.
+
+\item \emph{Spreading in SI units.} How long does it take for the
+  width of a free wavepacket to double for (a) an electron with $\sigma =
+  \SI{0.1}{nm}$, (b) a rubidium atom with $\sigma = \SI{1}{\micro m}$,
+  (c) a C$_{60}$ molecule with $\sigma = \SI{10}{nm}$, (d) a grain of sand of
+  \SI{1}{mg} with $\sigma = \SI{1}{\micro m}$?
+
+\item \emph{Ehrenfest beyond the harmonic oscillator.} For $V = \lambda
+  x^4$, derive the equations of motion for $\avg x$, $\avg p$, $\avg{x^2}$,
+  $\avg{p^2}$ and $\avg{xp + px}$, and show that they do not close.
+  Close them by assuming that the state stays Gaussian, and compare the
+  result with the classical motion.
+
+\item \emph{Breathing Gaussians.} A Gaussian with width $\sigma \neq
+  1/\sqrt\omega$ is placed at rest at the centre of the harmonic
+  oscillator. Show that its width oscillates between $\sigma$ and
+  $1/(\omega\sigma)$ at the frequency $2\omega$. Why does the width at
+  a quarter period depend on the \emph{momentum} width at $t = 0$?
+
+\item \emph{Survival probability.} Show \eqref{eq:short_time}. Compute
+  $P(t)$ exactly for a coherent state of the oscillator and for the free
+  Gaussian. Which one decays like a Gaussian in time, which one like a
+  power law, and why does neither decay exponentially?
+
+\item \emph{A quantum speed limit.} An equal superposition of the ground
+  and first excited state of an oscillator becomes orthogonal to itself
+  after half a period. Show that it saturates the bound
+  \eqref{eq:mandelstam_tamm}.
+\end{problems}
