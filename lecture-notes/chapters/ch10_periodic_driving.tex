@@ -1,1 +1,277 @@
-\chapter{ch10_periodic_driving}\label{ch:periodic}
+\chapter{Periodic driving}\label{ch:periodic}
+
+A drive that repeats itself is the most common way to control a quantum
+system. Lasers and microwaves drive atoms periodically, shaken optical
+lattices move cold atoms, and an alternating voltage drives electrons in
+a semiconductor. Periodic driving can do far more than induce transitions
+between levels: it can switch off tunneling, stabilize an inverted
+pendulum, stop the diffusion of a chaotic rotor, pump particles by a
+quantized amount, and split and recombine matter waves. This lecture
+introduces the Floquet theory of periodically driven systems and then
+tours these effects, each of which is a lab of its own.
+
+\section{Floquet theory}\label{sec:floquet}
+
+For a Hamiltonian with period $T = 2\pi/\omega$, $\Ham(t + T) = \Ham(t)$, the
+\emph{Floquet theorem} states that the Schrödinger equation has a complete
+set of solutions of the form
+\begin{equation}
+  \ket{\psi_\alpha(t)} = \ee^{-\ii\eps_\alpha t}\ket{u_\alpha(t)} ,
+  \qquad \ket{u_\alpha(t + T)} = \ket{u_\alpha(t)} ,
+  \label{eq:floquet}
+\end{equation}
+the analogue in time of Bloch's theorem in space \parencite{Shirley1965}.
+The real numbers $\eps_\alpha$ are the \emph{quasienergies}; like
+quasimomenta, they are defined only modulo $\omega$, since multiplying
+$\ket{u_\alpha}$ by $\ee^{\ii m\omega t}$ shifts $\eps_\alpha$ by $m\omega$. The
+\emph{Floquet states} are the eigenstates of the one-period propagator,
+\begin{equation}
+  \Uop(T)\ket{u_\alpha(0)} = \ee^{-\ii\eps_\alpha T}\ket{u_\alpha(0)} ,
+  \label{eq:floquet_operator}
+\end{equation}
+so the long-time dynamics is that of a time-independent problem viewed
+stroboscopically, with the \emph{effective Hamiltonian} $\Ham_\mathrm{eff}
+= \frac{\ii}{T}\ln\Uop(T)$. Numerically, the Floquet states follow either
+from diagonalizing $\Uop(T)$, computed column by column by propagation, or
+by Fourier analysis of a long stroboscopic run, as in \cref{ch:spectra}.
+
+When the drive frequency is large compared with the other scales of the
+system, $\Ham_\mathrm{eff}$ can be expanded in powers of $1/\omega$. The
+leading term is the time average of $\Ham(t)$; the next terms contain
+commutators of its Fourier components \parencite{GoldmanDalibard2014,Eckardt2017}.
+Much of the art of \emph{Floquet engineering}, the design of effective
+Hamiltonians by driving, consists in choosing drives whose expansion
+produces a desired term, such as a gauge field or a reduced tunneling.
+Driven many-body systems also absorb energy and heat up, which the
+expansion misses; for single particles, as in this course, it does not
+arise.
+
+\section{Coherent destruction of tunneling}\label{sec:cdt}
+
+Drive the double well of \cref{sec:tunneling_splitting} with a force
+that tilts it periodically. In the two-level approximation,
+\begin{equation}
+  \Ham(t) = -\frac\Delta2\sigma_x + \frac A2\cos(\omega t)\,\sigma_z ,
+\end{equation}
+with $\sigma_z = \pm1$ for the left and right well. For $\omega \gg \Delta$ the
+effective Hamiltonian is again a tunneling term, but with the
+renormalized splitting
+\begin{equation}
+  \Delta_\mathrm{eff} = \Delta\,J_0\!\left(\frac A\omega\right) ,
+  \label{eq:cdt}
+\end{equation}
+where $J_0$ is the Bessel function. At the zeros of $J_0$, the first at
+$A/\omega \approx 2.405$, tunneling stops altogether: a particle placed in
+one well stays there although the static wells are degenerate. This
+\emph{coherent destruction of tunneling} was found by
+\textcite{Grossmann1991}; in optical lattices it is used to renormalize and
+even invert the tunneling between sites by shaking the lattice
+\parencite{Lignier2007}. The phase that the drive imprints between the
+wells averages the tunneling amplitude over a cycle, and the Bessel
+function is that average.
+
+\section{The Kapitza pendulum}\label{sec:kapitza}
+
+A rigid pendulum whose pivot is shaken rapidly up and down can be stable
+upside down. Kapitza explained this by separating the motion into a slow
+part and a fast jitter: the jitter, of amplitude $\propto F/\omega^2$ in a
+force $F\cos\omega t$ that varies in space, adds to the slow motion the
+\emph{ponderomotive potential}
+\begin{equation}
+  V_\mathrm{eff}(x) = V(x) + \frac{\avg{F(x, t)^2}}{2\omega^2}
+  = V(x) + \frac{F_0(x)^2}{4\omega^2}
+  \label{eq:ponderomotive}
+\end{equation}
+for $F(x, t) = F_0(x)\cos\omega t$ \parencite[§30]{LandauLifshitzMechanics}.
+The same effective potential traps ions in the oscillating quadrupole
+field of a Paul trap \parencite{Paul1990} and pushes electrons out of the
+focus of a laser; in quantum mechanics, it is the leading term of the
+high-frequency expansion of \cref{sec:floquet} beyond the time average.
+A quantum particle in a rapidly oscillating potential is therefore
+trapped at a maximum of the static potential, with a ground state that
+\notebook{17} computes.
+
+\section{Bloch oscillations}\label{sec:bloch}
+
+A particle in a lattice of period $d$ under a constant force $F$ does not
+accelerate indefinitely. Its quasimomentum grows linearly, $k(t) = k_0 +
+Ft$, but the velocity $\partial E/\partial k$ of the band is periodic in
+$k$, so the particle oscillates in space with the \emph{Bloch period}
+\begin{equation}
+  T_\mathrm B = \frac{2\pi}{Fd}
+  \label{eq:bloch_period}
+\end{equation}
+and an amplitude $W/(2F)$, where $W$ is the width of the band. The
+spectrum of the tilted lattice is the \emph{Wannier--Stark ladder} of
+equally spaced levels $E_n = E_0 + nFd$, whose spacing is the frequency of
+the oscillation. Bloch oscillations were predicted in 1929 but are
+destroyed in solids by scattering long before one period; they were
+observed in semiconductor superlattices and with cold atoms in optical
+lattices \parencite{BenDahan1996}, and with light in waveguide arrays. A
+strong force drives the particle across the gap to the next band at each
+passage of the zone edge, with the Landau--Zener probability
+\eqref{eq:lz_probability}.
+
+Although the force is constant, Bloch oscillations belong here: in the
+gauge in which the force is a time-dependent vector potential, the
+Hamiltonian is periodic in time with the Bloch period, and the
+Wannier--Stark levels are its quasienergies.
+
+\section{The kicked rotor and dynamical localization}\label{sec:kicked_rotor}
+
+A rotor that receives periodic kicks whose strength depends on its angle,
+\begin{equation}
+  \Ham = \frac{p^2}{2} + K\cos\theta\sum_n\delta(t - n) ,
+  \label{eq:kicked_rotor}
+\end{equation}
+is the simplest chaotic system. Classically, it is the \emph{standard
+map} $p_{n+1} = p_n + K\sin\theta_n$, $\theta_{n+1} = \theta_n + p_{n+1}$,
+which is chaotic for $K \gtrsim 1$, and for large $K$ the momentum
+diffuses, $\avg{p^2} \approx K^2n/2$: the kicks act like random forces, and
+the rotor heats up without bound.
+
+Quantum mechanically, with an effective Planck constant $\hbar_\mathrm{eff}$
+set by the period of the kicks, the momentum diffuses only up to the
+\emph{break time} $n^*$, after which it
+saturates, and the momentum distribution freezes into an exponential
+$\ee^{-\abs p/\ell}$ (\cref{fig:kicked_rotor}). \textcite{Casati1979}
+discovered this \emph{dynamical localization} numerically, and
+\textcite{Fishman1982} explained it by mapping the quantum kicked rotor
+onto the Anderson model of \cref{sec:anderson}, with momentum as the
+lattice coordinate and pseudorandom on-site energies from the free
+phases $\hbar_\mathrm{eff}m^2/2$. It is Anderson localization in
+momentum space. The localization length, in units of $\hbar_\mathrm{eff}$,
+is about half the classical diffusion constant per kick,
+$\ell \approx K^2/(4\hbar_\mathrm{eff}^2)$, and the break time is of the
+same order \parencite{Shepelyansky1987}. Moore and colleagues observed it with
+cold atoms kicked by a pulsed standing wave of light \parencite{Moore1995}.
+Noise or decoherence destroys the interference and restores diffusion,
+which was also observed. At rational values of
+$\hbar_\mathrm{eff}/4\pi$ the free phases are periodic, and the energy grows
+quadratically instead: quantum resonances.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch10_kicked_rotor}
+  \caption{Dynamical localization in the kicked rotor with $K = 5$ and
+    $\hbar_\mathrm{eff} = 1$. (a) The kinetic energy $\avg{p^2}/2$ against
+    the number of kicks: classical diffusion (an ensemble of
+    \num{10000} trajectories) and quantum saturation after a few tens of
+    kicks. (b) The quantum momentum distribution after 1000 kicks, on a
+    logarithmic scale: an exponential, the signature of localization.}
+  \label{fig:kicked_rotor}
+\end{figure}
+
+\section{Squeezing, Fermi acceleration and the spin echo}\label{sec:squeezing}
+
+Three more effects of periodic driving appear in the lab of this week.
+Modulating the frequency of a harmonic oscillator at twice its natural
+frequency, \emph{parametric driving}, amplifies one quadrature and
+de-amplifies the other: a coherent state becomes a \emph{squeezed state},
+an ellipse in phase space whose narrow axis is below the ground-state
+width. A particle between a fixed and an oscillating wall, the Fermi--Ulam
+model, gains energy from the moving wall as cosmic rays gain energy from
+moving magnetic clouds; its classical phase space is mixed, and the
+quantum version shows localization like the kicked rotor.
+
+\label{sec:spin_echo}
+The \emph{spin echo} \parencite{Hahn1950} undoes dephasing. An ensemble of
+spins with slightly different precession frequencies, prepared along $x$
+by a $\pi/2$ pulse, fans out in the $xy$ plane; a $\pi$ pulse at time
+$\tau$ flips the fan, so that the fast spins are now behind, and at $2\tau$
+all spins are realigned. The echo removes any static spread of
+frequencies, but not fluctuations faster than $\tau$, and the decay of the
+echo with $\tau$ measures the true decoherence time $T_2$. Sequences of
+many $\pi$ pulses (dynamical decoupling) extend the coherence of qubits
+further. The same idea, reversing the sign of a Hamiltonian, underlies
+the Loschmidt echo of \cref{sec:billiards}.
+
+\section{Atom optics with light}\label{sec:atom_optics}
+
+A standing wave of light, $V(x, t) = V_0(t)\cos^2(k_\mathrm Lx)$, is a
+lattice for atoms that can be pulsed. A short pulse is a thin phase
+grating, and an atomic plane wave is diffracted into orders that differ
+in momentum by $2\hbar k_\mathrm L$ with amplitudes $J_n(V_0\tau/2)$: the
+\emph{Kapitza--Dirac effect} \parencite{Gould1986}. A longer, weaker pulse
+is in the \emph{Bragg} regime: energy conservation selects one order, and
+the atom undergoes Rabi oscillations between the momenta $-\hbar k_\mathrm L$
+and $+\hbar k_\mathrm L$, as a two-level system. A Bragg $\pi/2$ pulse is
+a beam splitter, a $\pi$ pulse a mirror, and the sequence $\pi/2$--$\pi$--$\pi/2$
+with free evolution of duration $T$ between pulses is a Mach--Zehnder
+\emph{atom interferometer}. In a gravitational field, its phase is
+\begin{equation}
+  \phi = 2k_\mathrm L\,g\,T^2 ,
+\end{equation}
+which measures $g$ with a relative precision of $10^{-9}$ and better
+\parencite{KasevichChu1991,Cronin2009}. Atom interferometers measure
+rotations, the fine-structure constant and the gravitational constant,
+and test the equivalence principle.
+
+\section{The Thouless pump}\label{sec:thouless}
+
+A particle in the lowest band of a one-dimensional lattice that is slowly
+deformed in a periodic cycle, for example a superlattice whose second
+lattice slides by one period, is displaced by an integer number of
+lattice sites per cycle. Thouless showed that the displacement is the
+\emph{Chern number} of the band, the integral of its Berry curvature over
+the torus formed by quasimomentum and the time of the cycle
+\parencite{Thouless1983}. Transport is quantized and topologically
+protected: it does not depend on the details of the cycle as long as the
+gap stays open and the cycle is adiabatic. The Thouless pump is a
+one-dimensional dynamical version of the quantum Hall effect of
+\cref{sec:landau_levels}, and it was realized with cold atoms in
+superlattices \parencite{Lohse2016,Nakajima2016}.
+
+\begin{computebox}
+  \Notebook{30} computes Floquet states and quasienergies of a driven
+  well and shows coherent destruction of tunneling. \Notebook{17}
+  stabilizes an inverted quantum pendulum. \Notebook{15} drives Bloch
+  oscillations and computes the Wannier--Stark ladder. \Notebook{10}
+  kicks a rotor, as in \cref{fig:kicked_rotor}, and adds noise.
+  \Notebook{46} squeezes a packet, drives a Fermi--Ulam model and runs a
+  spin echo. \Notebook{31} diffracts atoms from pulsed light and builds an
+  interferometer, and \notebook{32} pumps atoms through a sliding
+  superlattice.
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{GrifoniHanggi1998} review driven quantum tunneling,
+\textcite{Eckardt2017} Floquet engineering with cold atoms, and
+\textcite{Holthaus2016} Floquet theory for atoms in lattices.
+\textcite{Stockmann1999} and \textcite{Haake} treat the kicked rotor;
+\textcite{Cronin2009} review atom interferometry, and
+\textcite{Citro2023} Thouless pumping.
+
+\begin{problems}
+\item \emph{Quasienergies of a two-level system.} For the resonantly
+  driven two-level system in the RWA (\cref{sec:rabi}), find the
+  Floquet states and quasienergies. Show that the Rabi frequency is
+  their difference.
+
+\item\label{prob:cdt} \emph{Coherent destruction of tunneling.} Transform
+  the driven two-level Hamiltonian of \cref{sec:cdt} into the frame
+  $\exp[-\ii(A/2\omega)\sin(\omega t)\,\sigma_z]$ and average the tunneling
+  term over a period to derive \eqref{eq:cdt}.
+
+\item \emph{Kapitza.} Derive \eqref{eq:ponderomotive} by separating
+  $x = X + \xi$ with a fast $\xi$ and averaging the equation of motion of
+  $X$. For a pendulum with a pivot vibrating with amplitude $a$ and
+  frequency $\omega$, find the condition for the inverted position to be
+  stable.
+
+\item \emph{Bloch oscillations.} For a tight-binding band $E(k) =
+  -2J\cos kd$, solve the semiclassical equations of motion under a
+  force $F$ and find the amplitude of the oscillation in space. For
+  rubidium in a lattice of period \SI{532}{nm} under gravity, what is the
+  Bloch period?
+
+\item \emph{Standard map.} Show that for large $K$, the classical kicked
+  rotor has $\avg{p^2} \approx K^2n/2$ by treating the $\theta_n$ as random.
+  Estimate the break time and the localization length for $K = 5$ and
+  $\hbar_\mathrm{eff} = 1$, and compare with \cref{fig:kicked_rotor}.
+
+\item \emph{Atom interferometer.} Derive the phase $2k_\mathrm LgT^2$ of
+  a Mach--Zehnder atom interferometer from the phases imprinted by the
+  three pulses at the positions of the atom.
+\end{problems}
