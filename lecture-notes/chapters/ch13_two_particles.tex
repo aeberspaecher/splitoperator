@@ -1,1 +1,196 @@
-\chapter{ch13_two_particles}\label{ch:two_particles}
+\chapter{Two particles}\label{ch:two_particles}
+
+Everything so far has been about one particle. Two particles bring three
+new things into quantum dynamics. The first is \emph{size}: the
+wavefunction of two particles in one dimension is a function on a plane,
+and that of $N$ particles in three dimensions lives in $3N$ dimensions, so
+the cost of a grid grows exponentially with the number of particles.
+The second is \emph{indistinguishability}: identical particles are either
+bosons or fermions, and their symmetry produces correlations without any
+force between them. The third is \emph{entanglement}: the state of two
+particles is in general not a product of states of each, and the
+correlations it encodes have no classical counterpart. This lecture
+treats two particles in one dimension, where all three can be seen on a
+grid of modest size.
+
+\section{Two particles on a line}\label{sec:two_on_a_line}
+
+Two particles of equal mass on a line, with an external potential $V$ and
+an interaction $W$ that depends on their distance, have the Hamiltonian
+\begin{equation}
+  \Ham = -\frac12\partial_{x_1}^2 - \frac12\partial_{x_2}^2
+  + V(x_1) + V(x_2) + W(x_1 - x_2) .
+  \label{eq:two_particle_hamiltonian}
+\end{equation}
+This is the Hamiltonian of a \emph{single} particle in the plane $(x_1,
+x_2)$, with a potential that is the sum of two one-dimensional
+potentials, one along each axis, and an interaction that depends only on
+the distance from the diagonal $x_1 = x_2$. Everything from the earlier
+lectures carries over: the split-operator method on a two-dimensional
+grid solves the two-particle problem exactly, and the density
+$\abs{\psi(x_1, x_2)}^2$ is a \emph{joint} probability, from which the
+one-body density $n(x) = 2\int\abs{\psi(x, x_2)}^2\dd x_2$ and the pair
+correlation $P(r) = \int\abs{\psi(x + r, x)}^2\dd x$ follow.
+
+In a harmonic trap, the centre of mass $X = (x_1 + x_2)/2$ and the
+relative coordinate $r = x_1 - x_2$ separate, and the interaction acts on
+the relative motion only. For a contact interaction $g\,\delta(x_1 -
+x_2)$ the relative problem is an oscillator with a $\delta$ at its centre,
+which \textcite{Busch1998} solved exactly. As $g \to \infty$ the relative
+wavefunction is forced to vanish at $r = 0$, and the energy approaches
+that of the first odd state of the relative oscillator.
+
+\section{Identical particles}\label{sec:identical}
+
+For identical particles, $\abs{\psi(x_1, x_2)}^2 = \abs{\psi(x_2,
+x_1)}^2$, and nature allows only the two signs
+\begin{equation}
+  \psi(x_2, x_1) = \pm\psi(x_1, x_2) ,
+  \label{eq:exchange_symmetry}
+\end{equation}
+symmetric for bosons and antisymmetric for fermions. On the grid, the
+symmetry is imposed by symmetrizing the initial state about the diagonal,
+and the Hamiltonian \eqref{eq:two_particle_hamiltonian} preserves it. For
+two particles in orthogonal orbitals $a$ and $b$,
+\begin{equation}
+  \psi_\pm(x_1, x_2) = \frac{1}{\sqrt2}\left[a(x_1)b(x_2) \pm b(x_1)a(x_2)\right] ,
+\end{equation}
+and the probability of finding both particles at the same point is
+doubled for bosons and zero for fermions, compared with distinguishable
+particles. Exchange symmetry acts like an attraction for bosons and a
+repulsion for fermions, although no force is involved: it is
+interference between the amplitudes for $1 \to a, 2 \to b$ and $1 \to b, 2
+\to a$. The Pauli principle is the fermionic case, and the
+\emph{exchange energy} of the helium atom and of the chemical bond comes
+from it once the particles interact.
+
+\subsection{Fermionization}
+
+A remarkable correspondence holds in one dimension. Bosons with an
+infinitely strong contact repulsion cannot be at the same point, so their
+wavefunction vanishes on the diagonal, like that of free fermions.
+\textcite{Girardeau1960} showed that the two are related by
+\begin{equation}
+  \psi_\mathrm B(x_1, x_2) = \abs{\psi_\mathrm F(x_1, x_2)} ,
+\end{equation}
+so the energies, the densities and all position correlations of
+hard-core bosons are those of free fermions: the bosons are
+\emph{fermionized} (\cref{fig:two_particles}). Their momentum
+distributions differ, since the modulus changes the phase. Such a
+Tonks--Girardeau gas was realized with cold atoms in one-dimensional
+tubes \parencite{Kinoshita2004,Paredes2004}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch13_two_particles}
+  \caption{Two particles in a harmonic trap, found by imaginary-time
+    propagation on a two-dimensional grid. The joint density
+    $\abs{\psi(x_1, x_2)}^2$ of the ground state (a) of non-interacting
+    bosons, (b) of bosons with a strong contact repulsion $g = 20$, and
+    (c) of non-interacting fermions. Repulsion empties the diagonal $x_1 =
+    x_2$, and the strongly repelling bosons look like fermions.}
+  \label{fig:two_particles}
+\end{figure}
+
+\section{Two-particle interference}\label{sec:hom}
+
+Send two identical particles towards a beam splitter from opposite sides,
+at the same time. Each alone is transmitted or reflected with probability
+$\frac12$. For distinguishable particles, both end up on the same side
+with probability $\frac12$. For bosons, the two processes in which both
+are transmitted or both reflected lead to the same final state and
+interfere destructively, since reflection carries a relative phase of
+$\pi/2$ per particle, so the bosons always leave together; for fermions,
+the opposite holds, and they never do. This is the
+\emph{Hong--Ou--Mandel effect} \parencite{HongOuMandel1987}, first seen
+with photons, whose coincidence rate drops to zero when their arrival is
+synchronized within their coherence time. It has been observed with
+atoms in optical tweezers \parencite{Kaufman2014} and with atoms in free
+space \parencite{Lopes2015}, and it is the elementary operation of
+linear-optical quantum computing and boson sampling. In the plane $(x_1,
+x_2)$, the beam splitter is a cross-shaped barrier along the lines $x_1 =
+0$ and $x_2 = 0$, and the effect is visible as the emptying of two of the
+four outgoing quadrants.
+
+\section{Correlations and entanglement}\label{sec:entanglement}
+
+A state of two particles is a \emph{product state} if it can be written as
+$\psi(x_1, x_2) = a(x_1)b(x_2)$; otherwise it is \emph{entangled}. Every
+state has a \emph{Schmidt decomposition}
+\begin{equation}
+  \psi(x_1, x_2) = \sum_k\sqrt{\lambda_k}\,u_k(x_1)\,v_k(x_2) ,
+  \qquad \sum_k\lambda_k = 1 ,
+  \label{eq:schmidt}
+\end{equation}
+with orthonormal functions $u_k$ and $v_k$, which on a grid is the
+singular value decomposition of the matrix $\psi(x_{1i}, x_{2j})$. The
+$\lambda_k$ are the eigenvalues of the reduced density matrix of either
+particle, and the \emph{entanglement entropy}
+\begin{equation}
+  S = -\sum_k\lambda_k\ln\lambda_k
+  \label{eq:entanglement_entropy}
+\end{equation}
+measures how far the state is from a product; the \emph{Schmidt number}
+$K = 1/\sum_k\lambda_k^2$ counts the effective number of terms
+\parencite{Law2000}. For fermions, antisymmetrization alone gives $S \ge
+\ln2$, which is not entanglement in a useful sense, since it cannot be
+used for quantum information; for identical particles, the definition of
+entanglement needs care \parencite{Ghirardi2002}.
+
+Interactions create entanglement. Two particles that collide and separate
+are in general entangled in their momenta, and the entanglement grows
+with the strength of the interaction and with the mismatch of their
+initial widths. In a trap, the entanglement of the ground state grows
+with the interaction, and in the fermionization limit it reaches the
+value of free fermions. In the double ionization of helium by a strong
+laser, the correlations of the two outgoing electrons record whether
+they left together or one after the other, which made one-dimensional
+two-electron models on grids a workhorse of strong-field physics
+\parencite{Lein2000}.
+
+\begin{computebox}
+  \Notebook{18} puts two particles in a trap and in a double well, imposes
+  boson or fermion symmetry, follows fermionization with growing
+  repulsion, as in \cref{fig:two_particles}, and computes the energies,
+  densities, pair correlations and entanglement entropies. It also
+  sends two packets onto a barrier and shows Hong--Ou--Mandel bunching
+  and antibunching. Try delaying one of the packets: how does the
+  coincidence probability depend on the delay, and what sets the width
+  of the dip?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite[Chapter~7]{Sakurai} and \textcite[Chapter~XIV]{CohenTannoudji}
+treat identical particles. \textcite{Cazalilla2011} review
+one-dimensional bosons, \textcite{Horodecki2009} entanglement in
+general, and \textcite{Pan2012} multiphoton interference.
+
+\begin{problems}
+\item \emph{Exchange correlations.} For two particles in the states $n
+  = 0$ and $n = 1$ of a harmonic oscillator, compute $\avg{(x_1 - x_2)^2}$
+  for distinguishable particles, bosons and fermions.
+
+\item \emph{Relative motion.} Show that the Hamiltonian
+  \eqref{eq:two_particle_hamiltonian} with a harmonic $V$ separates in $X$
+  and $r$, and that the masses are $2$ and $\frac12$. What are the
+  energies for $g = 0$ and for $g \to \infty$?
+
+\item \emph{Girardeau.} Show that $\abs{\psi_\mathrm F}$ obeys the free
+  Schrödinger equation everywhere except on the diagonal, where it
+  vanishes, and so is an eigenstate of hard-core bosons.
+
+\item\label{prob:hom} \emph{Hong--Ou--Mandel.} For a beam splitter with
+  transmission and reflection amplitudes $t$ and $r$, $\abs t^2 + \abs r^2 =
+  1$ and $r t\cc + r\cc t = 0$, compute the probability that two bosons, two
+  fermions and two distinguishable particles leave on the same side.
+
+\item \emph{Schmidt decomposition.} Compute the Schmidt coefficients of
+  the two-mode Gaussian $\psi \propto \exp[-(x_1 + x_2)^2/(4\sigma_+^2) -
+  (x_1 - x_2)^2/(4\sigma_-^2)]$ and show that $K = (\sigma_+/\sigma_- +
+  \sigma_-/\sigma_+)/2$.
+
+\item \emph{Cost.} How many grid points does a calculation with $N$
+  particles in three dimensions need, at 64 points per dimension? For which
+  $N$ does it exceed the memory of a laptop?
+\end{problems}

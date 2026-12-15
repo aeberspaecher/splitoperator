@@ -1,1 +1,249 @@
-\chapter{ch14_nonlinear}\label{ch:nonlinear}
+\chapter{Nonlinear dynamics: Bose--Einstein condensates}\label{ch:nonlinear}
+
+In 1995, a few thousand rubidium atoms cooled to some hundred nanokelvin
+collapsed into the ground state of their magnetic trap
+\parencite{Anderson1995,Davis1995}. A Bose--Einstein condensate is a
+macroscopic wavefunction: all atoms occupy the same single-particle
+state, which can be imaged directly, set into motion, stirred, split and
+recombined. The interactions between the atoms, weak as they are, make
+its dynamics \emph{nonlinear}. The mean-field description, the
+Gross--Pitaevskii equation, is a Schrödinger equation with a potential
+that depends on the density itself, and it brings into the course the
+phenomena of nonlinear waves: solitons, quantized vortices, sound,
+superfluid flow and the instabilities of mixtures. The split-operator
+method handles the nonlinearity with almost no change, which makes this
+lecture a natural end point.
+
+\section{The Gross--Pitaevskii equation}\label{sec:gpe}
+
+At low temperature and density, two atoms interact through a potential
+whose only relevant parameter is the $s$-wave scattering length $a$, and
+it can be replaced by a contact interaction $g\,\delta(\vec r - \vec r')$
+with $g = 4\pi\hbar^2a/m$. If all $N$ atoms occupy the same orbital
+$\phi$, the energy of the product state is
+\begin{equation}
+  E[\psi] = \int\left[\frac{\hbar^2}{2m}\abs{\nabla\psi}^2 + V\abs\psi^2
+  + \frac g2\abs\psi^4\right]\dd^3r ,
+  \qquad \psi = \sqrt N\phi ,
+  \label{eq:gp_energy}
+\end{equation}
+and its stationary points under the constraint $\int\abs\psi^2 = N$, and
+the dynamics derived from it, are given by the \emph{Gross--Pitaevskii
+equation} \parencite{Gross1961,Pitaevskii1961}
+\begin{equation}
+  \ii\hbar\,\partial_t\psi = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\vec r, t)
+  + g\abs{\psi}^2\right]\psi .
+  \label{eq:gpe}
+\end{equation}
+In a tightly confining waveguide or pancake trap, the frozen directions
+can be integrated out, and one- and two-dimensional versions arise with
+renormalized coupling constants. The stationary states have $\psi(t) =
+\ee^{-\ii\mu t/\hbar}\psi$ with the \emph{chemical potential} $\mu$, not the
+energy per particle, as the frequency.
+
+Two length scales govern the physics. A condensate of density $n$ has the
+\emph{healing length}
+\begin{equation}
+  \xi = \frac{\hbar}{\sqrt{2mgn}} ,
+  \label{eq:healing_length}
+\end{equation}
+where the kinetic energy of a variation of the wavefunction balances the
+interaction energy; it is the size of the core of a vortex and the width
+of a dark soliton. Long-wavelength perturbations propagate as sound with
+the speed $c = \sqrt{gn/m}$, and the excitations have the Bogoliubov
+dispersion
+\begin{equation}
+  \eps(k) = \sqrt{\frac{\hbar^2k^2}{2m}\left(\frac{\hbar^2k^2}{2m} + 2gn\right)} ,
+  \label{eq:bogoliubov}
+\end{equation}
+linear (phonons) for $k\xi \ll 1$ and free-particle-like for $k\xi \gg 1$
+\parencite{PitaevskiiStringari}. By Landau's criterion, an obstacle moving
+slower than $\min_k\eps(k)/\hbar k = c$ cannot create excitations, so the
+flow is \emph{superfluid}; faster obstacles shed vortices or solitons.
+
+In the hydrodynamic picture of \cref{sec:bohm}, with $\psi =
+\sqrt n\,\ee^{\ii S}$, the Gross--Pitaevskii equation becomes the continuity
+and Euler equations of an irrotational fluid with the pressure $gn^2/2$
+and the quantum pressure from $Q$, which matters only on the scale of
+$\xi$.
+
+\section{Ground states and the Thomas--Fermi limit}\label{sec:thomas_fermi}
+
+The ground state follows from imaginary-time propagation
+(\cref{sec:imaginary_time}), with the norm restored to $N$ after each
+step. For strong interactions, $Na/a_\mathrm{ho} \gg 1$ with the oscillator
+length $a_\mathrm{ho}$ of the trap, the kinetic energy is negligible
+except at the edge, and the density is the \emph{Thomas--Fermi}
+profile
+\begin{equation}
+  n(\vec r) = \frac{\mu - V(\vec r)}{g}\quad\text{where } \mu > V ,
+  \label{eq:thomas_fermi}
+\end{equation}
+an inverted parabola in a harmonic trap, whose radius and chemical
+potential follow from the normalization (\cref{fig:bec}a). Released from
+the trap, a Thomas--Fermi condensate expands self-similarly, and in an
+elongated trap it inverts its aspect ratio, which was one of the first
+signatures of condensation.
+
+The split-operator method needs one change for \eqref{eq:gpe}. The
+potential step multiplies $\psi$ by $\exp[-\ii(V + g\abs\psi^2)\dt]$, and
+since this step does not change $\abs\psi$, it is the exact solution of
+the potential part of the equation. The Strang splitting therefore
+remains of second order and conserves the norm exactly, which makes it
+the standard method for the Gross--Pitaevskii equation
+\parencite{Bao2003}. Unlike the linear method, it is only conditionally
+stable: for $\dt \gtrsim 2\pi/k_\mathrm{max}^2$, the nonlinear phase
+couples the highest momenta of the grid parametrically, and they grow
+until the energy blows up. A finer grid therefore needs a smaller step.
+
+\section{Solitons}\label{sec:solitons}
+
+In one dimension, the nonlinear Schrödinger equation is integrable and
+has solitary waves that keep their shape. For repulsive interactions, $g
+> 0$, the soliton is a dip in the density, a \emph{dark soliton}; the
+stationary, black one is
+\begin{equation}
+  \psi(x) = \sqrt n\tanh\left(\frac{x}{\sqrt2\,\xi}\right) ,
+  \label{eq:dark_soliton}
+\end{equation}
+whose phase jumps by $\pi$ at the node. Grey solitons, with a shallower
+dip and a smaller phase jump, move with a speed between zero and $c$; in
+a harmonic trap, a soliton oscillates with the frequency $\omega/\sqrt2$
+\parencite{BuschAnglin2000}, a hallmark observed in experiments
+(\cref{fig:bec}b). Dark solitons are created by imprinting a phase step
+with a laser pulse \parencite{Burger1999,Denschlag2000}. In two and three
+dimensions, a dark soliton plane is unstable to transverse undulations,
+the \emph{snake instability}, and breaks into vortices.
+
+For attractive interactions, $g < 0$, the soliton is a bright peak,
+\begin{equation}
+  \psi(x) = \frac{N\sqrt{\abs g}}{2}\,\sech\left(\frac{N\abs gx}{2}\right)
+\end{equation}
+(with $\hbar = m = 1$ and $\int\abs\psi^2 = N$), in which the dispersion is
+balanced by the attraction. Bright solitons of lithium atoms were observed
+in 2002 \parencite{Khaykovich2002,Strecker2002}, and the bright solitons
+of light in fibres (\cref{sec:paraxial}) obey the same equation. In more
+than one dimension, an attractive condensate collapses above a critical
+number of atoms.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch14_bec}
+  \caption{A one-dimensional condensate in a harmonic trap ($\omega = 1$).
+    (a) Ground states for increasing interaction $gN$, found in imaginary
+    time, and the Thomas--Fermi profiles \eqref{eq:thomas_fermi} (dashed).
+    (b) A dark soliton imprinted off-centre in the condensate with $gN =
+    200$ oscillates with the period $2\pi\sqrt2/\omega$ (dashed), slower
+    than the trap frequency.}
+  \label{fig:bec}
+\end{figure}
+
+\section{Vortices and rotation}\label{sec:vortices}
+
+Since the velocity of a condensate is the gradient of its phase, its flow
+is irrotational wherever $\psi \neq 0$. Rotation can only enter through
+points where $\psi$ vanishes, around which the phase winds by a multiple
+of $2\pi$: \emph{quantized vortices}, with circulation
+\begin{equation}
+  \oint\vec v\cdot\dd\vec l = \frac{2\pi\hbar}{m}\,\ell , \qquad \ell \in \Integers ,
+\end{equation}
+and a core of size $\xi$. A rotating bucket of superfluid does not rotate
+like a rigid body but fills with an array of singly quantized vortices,
+whose density mimics rigid rotation on average. In condensates, such
+\emph{vortex lattices} were created by stirring with a laser beam
+\parencite{Madison2000,AboShaeer2001}.
+
+In a frame rotating with the frequency $\Omega$, the Hamiltonian gains the
+term $-\Omega L_z$, which the split-operator method handles by splitting
+it into shears along $x$ and $y$ (\notebook{24}). A vortex becomes
+energetically favourable above a critical rotation, but it is not
+nucleated in a perfectly symmetric, dissipationless simulation. A small
+phenomenological damping, $\ii \to \ii - \gamma$ in \eqref{eq:gpe}, which
+models the exchange of atoms with the thermal cloud, lets a stirred
+condensate shed vortices from its surface, which then crystallize into a
+lattice \parencite{Tsubota2002}.
+
+\section{Mixtures and Josephson junctions}\label{sec:mixtures}
+
+Condensates of two species or two internal states obey coupled equations,
+\begin{equation}
+  \ii\partial_t\psi_j = \left[-\frac12\nabla^2 + V_j + g_{jj}\abs{\psi_j}^2
+  + g_{12}\abs{\psi_{3-j}}^2\right]\psi_j + \frac{\Omega}{2}\psi_{3-j} ,
+  \label{eq:coupled_gpe}
+\end{equation}
+where $\Omega$ is an optional coherent coupling of the internal states.
+Without coupling, the two components mix if $g_{12}^2 < g_{11}g_{22}$ and
+separate into domains otherwise, a quantum version of oil and water. With
+coupling, the populations oscillate as in the Rabi problem of
+\cref{sec:rabi}, but the nonlinearity makes the oscillation depend on its
+amplitude: above a critical population imbalance, the populations no
+longer oscillate fully but stay \emph{self-trapped} on one side. The same
+physics, with tunneling in place of $\Omega$, governs a condensate in a
+double well, the \emph{bosonic Josephson junction}
+\parencite{Smerzi1997,Albiez2005}.
+
+\section{Dipolar condensates}\label{sec:dipolar}
+
+Atoms with large magnetic moments, such as chromium, erbium and
+dysprosium, interact also through the long-range, anisotropic
+dipole--dipole interaction, which is added to \eqref{eq:gpe} as a
+convolution of the density with the dipolar potential, computed by FFT
+\parencite{Lahaye2009}. A dipolar condensate stretches along the dipoles
+(magnetostriction), its Bogoliubov spectrum can develop a \emph{roton}
+minimum at finite momentum \parencite{Chomaz2018}, and when the dipolar
+attraction outweighs the contact repulsion, it does not collapse, as
+mean-field theory predicts, but forms self-bound \emph{quantum droplets},
+stabilized by the Lee--Huang--Yang correction of quantum fluctuations, a
+term $\propto\abs\psi^3$ in the energy \parencite{Kadau2016,Petrov2015}. Arrays
+of such droplets that share a common phase are supersolids.
+
+\begin{computebox}
+  \Notebook{22} computes Thomas--Fermi ground states, dark and bright
+  solitons and vortices, including the snake instability, as in
+  \cref{fig:bec}. \Notebook{24} rotates a condensate into a vortex
+  lattice, and \notebook{35} stirs one with a moving laser beam until
+  vortices are nucleated. \Notebook{39} treats mixtures, domain
+  formation and the internal Josephson junction, and \notebook{41}
+  dipolar condensates, rotons and droplets. Try moving a narrow barrier
+  through a one-dimensional condensate at a speed below and above the
+  sound speed: what does it leave behind?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{PitaevskiiStringari} and \textcite{PethickSmith} are the
+standard texts; \textcite{Dalfovo1999} is the classic review of the
+Gross--Pitaevskii theory of trapped gases. \textcite{Frantzeskakis2010}
+reviews dark solitons, \textcite{Fetter2009} rotating condensates, and
+\textcite{Chomaz2023} dipolar gases. \textcite{Bao2003} discuss the
+numerical methods.
+
+\begin{problems}
+\item \emph{Energy and chemical potential.} Show that \eqref{eq:gpe}
+  follows from varying \eqref{eq:gp_energy} at fixed $N$, and that $\mu =
+  (E_\mathrm{kin} + E_\mathrm{pot} + 2E_\mathrm{int})/N$.
+
+\item \emph{Thomas--Fermi.} For a one-dimensional harmonic trap, find the
+  Thomas--Fermi radius and $\mu$ as functions of $gN$. Compare with
+  \cref{fig:bec}a.
+
+\item \emph{Bogoliubov.} Linearize \eqref{eq:gpe} for a uniform
+  condensate, $\psi = \sqrt n + \delta\psi$, and derive
+  \eqref{eq:bogoliubov}. Show that the Landau critical velocity is $c$.
+
+\item \emph{Dark soliton.} Verify that \eqref{eq:dark_soliton} solves the
+  stationary equation with $\mu = gn$. How does its width compare with
+  $\xi$?
+
+\item \emph{Vortex energy.} Estimate the energy of a singly quantized
+  vortex in a uniform two-dimensional condensate of radius $R$, and show
+  that it grows as $\ln(R/\xi)$. Above which rotation frequency of a
+  trapped condensate is a vortex at the centre energetically favourable?
+
+\item \emph{Self-trapping.} In the two-mode approximation, the population
+  imbalance $z$ and relative phase $\phi$ of a bosonic Josephson junction
+  obey $\dot z = -\sqrt{1 - z^2}\sin\phi$, $\dot\phi = \Lambda z +
+  z\cos\phi/\sqrt{1 - z^2}$ (in units of the tunneling rate). Find the
+  critical $\Lambda$ for self-trapping starting from $z(0) = z_0$,
+  $\phi(0) = 0$.
+\end{problems}
