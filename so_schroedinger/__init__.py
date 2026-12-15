@@ -9,6 +9,7 @@ from . import (
     bec,
     billiards,
     bohm,
+    control,
     dipolar,
     floquet,
     jumps,

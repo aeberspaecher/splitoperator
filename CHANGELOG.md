@@ -47,6 +47,11 @@
   and `chemical_potential` include them. Notebook 41 (magnetostriction
   against Thomas-Fermi theory, the roton instability, mean-field collapse
   against a crystal of quantum droplets).
+- `so.control`: state-to-state optimal control with `ControlProblem` (the
+  exact gradient of the discretized propagator from one forward and one
+  backward propagation) and `grape` (L-BFGS with bounds and a fluence
+  penalty). Notebook 42 (the 1/e limit of a linearly driven oscillator,
+  transfer between the wells of a double well and its speed limit).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

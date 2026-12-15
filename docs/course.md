@@ -54,7 +54,9 @@ A four-week project in pairs fits well at the end of the course. Ideas,
 each starting from a notebook:
 
 - Optimal control: shape a pulse that moves a particle from one well of
-  [09](notebooks/09_double_well.ipynb) to the other with the highest fidelity.
+  [09](notebooks/09_double_well.ipynb) to the other with the highest fidelity;
+  [42 Optimal control](notebooks/42_optimal_control.ipynb) has the tools and a
+  first solution, to extend to robust pulses, other targets or a Morse molecule.
 - Scars and periodic orbits in a billiard of your own design, from
   `Shape.from_image` ([19](notebooks/19_billiard_shapes.ipynb), [20](notebooks/20_billiard_phase_space.ipynb)).
 - Dynamical localization in the kicked rotor with noise, and how decoherence
