@@ -15,6 +15,7 @@ Grids and propagation
    so_schroedinger.grid
    so_schroedinger.timeprop
    so_schroedinger.propagators
+   so_schroedinger.dvr
    so_schroedinger.eigenstates
    so_schroedinger.recorder
    so_schroedinger.units
@@ -54,6 +55,10 @@ Physics modules
    so_schroedinger.multicomponent
    so_schroedinger.jumps
    so_schroedinger.floquet
+   so_schroedinger.scattering
+   so_schroedinger.semiclassical
+   so_schroedinger.spectroscopy
+   so_schroedinger.tdh
 
 Plotting and interaction
 ------------------------

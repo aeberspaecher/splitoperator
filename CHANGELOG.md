@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- `MorsePotential1d` with its exact levels (`levels`, `n_bound`, `omega`, `chi`).
+- `so.dvr`: sinc (Colbert-Miller), Fourier and Gauss-Hermite discrete
+  variable representations with their kinetic matrices, eigenstates and
+  basis functions.
+- `propagators.Magnus4`: the fourth order commutator-free Magnus integrator
+  for time-dependent Hamiltonians, with Lanczos exponentials.
+- `so.tdh.Hartree`: time-dependent Hartree propagation of a product state on
+  a 2d grid.
+- `so.semiclassical`: Heller's thawed Gaussians (`ThawedGaussian`) and the
+  Herman-Kluk propagator (`HermanKluk`, with frozen Gaussians as an option).
+- `so.scattering`: S-matrix elements from wave packet cross-correlations
+  (`CrossCorrelation`), collinear atom-diatom reactions in mass-scaled Jacobi
+  coordinates (`CollinearReaction`) and the LEPS surface (`LEPSPotential`).
+- `so.spectroscopy`: line shapes, absorption spectra and resonance Raman
+  amplitudes and cross sections from wave packet correlations.
+  `CrossCorrelation.projection`: overlaps with the scattering states of
+  incoming boundary conditions (photodissociation amplitudes).
+- Notebooks 52 (absorption, emission and resonance Raman spectra of a
+  diatomic from wave packets, short-time envelope, non-Condon effects) and 53
+  (photodissociation: Møller operators, partial cross sections and their sum
+  rule, the reflection principle, product state distributions).
+- Notebooks 49 (S-matrices from cross-correlations, the collinear H + H2
+  reaction, cumulative reaction probability against transition state
+  theory), 50 (thawed Gaussians and Herman-Kluk against exact propagation,
+  semiclassical spectra) and 51 (DVRs, Magnus integrators, time-dependent
+  Hartree and entanglement). These close gaps against Tannor, *Introduction
+  to Quantum Mechanics: A Time-Dependent Perspective*.
+
 - `so.floquet`: quasienergies and Floquet states from the one-period
   propagator (`floquet_states`), `floquet_populations` and
   `fold_quasienergy`.
