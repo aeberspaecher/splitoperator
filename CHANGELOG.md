@@ -59,6 +59,8 @@
   three-point Laplacian, time-dependent Hamiltonians).
 - Notebook 44 (Ramsauer-Townsend resonances, the Hartman effect and the
   Larmor clock, each against exact stationary scattering).
+- Notebook 45 (the Morse spectrum, a pumped vibrational packet with its
+  half and full revivals and a pump-probe signal, time of flight).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

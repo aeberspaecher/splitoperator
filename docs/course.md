@@ -20,7 +20,7 @@ and ends with exercises (solutions folded) and a summary.
 | --- | --- | --- |
 | 1 | The time-dependent Schrödinger equation: propagator, free spreading, Ehrenfest theorem | [01 Free wavepacket](notebooks/01_free_wavepacket.ipynb), [27 Playground](notebooks/27_playground.ipynb) as a live demo |
 | 2 | Solving it on a computer: grids, aliasing, Strang splitting and higher orders, absorbing boundaries; Crank–Nicolson, Chebyshev and Lanczos propagators | [12 Absorbers](notebooks/12_absorbers.ipynb), [43 Comparing propagators](notebooks/43_comparing_propagators.ipynb), `benchmarks/benchmark.py` |
-| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb), [09 Double well](notebooks/09_double_well.ipynb) |
+| 3 | From dynamics to spectra: autocorrelation, imaginary time, tunneling splittings | [03 Harmonic oscillator](notebooks/03_harmonic_oscillator.ipynb), [09 Double well](notebooks/09_double_well.ipynb), [45 Molecular wave packets](notebooks/45_molecular_wavepackets.ipynb) (Morse levels, pump–probe revivals, time of flight) |
 | 4 | Scattering and tunneling: flux, transmission spectra, resonances, Ramsauer–Townsend, tunneling times (Hartman effect, Larmor clock) | [02 Tunneling](notebooks/02_tunneling.ipynb), [14 Transmission spectrum](notebooks/14_transmission_spectrum.ipynb), [44 Scattering times](notebooks/44_scattering_times.ipynb) |
 
 ## Quantum and classical
