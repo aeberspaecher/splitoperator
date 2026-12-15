@@ -57,6 +57,8 @@
   `SplitOperator` and a count of Hamiltonian applications. Notebook 43
   (work against precision on exact solutions, the spatial error of the
   three-point Laplacian, time-dependent Hamiltonians).
+- Notebook 44 (Ramsauer-Townsend resonances, the Hartman effect and the
+  Larmor clock, each against exact stationary scattering).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

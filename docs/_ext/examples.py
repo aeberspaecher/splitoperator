@@ -30,10 +30,10 @@ GROUPS = [
     ),
     (
         "One dimension",
-        "Transmission, lattices, gravity, double wells, driven systems and Floquet states, time-dependent "
-        "perturbation theory, optimal control, atom optics, the Thouless pump, and light beams in waveguides and "
-        "fibres.",
-        ["14", "15", "16", "17", "09", "28", "42", "30", "10", "07", "31", "32", "37"],
+        "Transmission and scattering times, lattices, gravity, double wells, driven systems and Floquet states, "
+        "time-dependent perturbation theory, optimal control, atom optics, the Thouless pump, and light beams in "
+        "waveguides and fibres.",
+        ["14", "44", "15", "16", "17", "09", "28", "42", "30", "10", "07", "31", "32", "37"],
     ),
     (
         "Two dimensions and billiards",
