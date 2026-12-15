@@ -141,3 +141,71 @@ def test_interaction_checks():
     grid = _mixture(5.0)
     with pytest.raises(ValueError):
         so.diagonalize(grid, 2)
+
+
+def soc_grid(k_recoil=1.0, omega=0.5, n=256, size=40.0, packet=None):
+    V = MatrixPotential([[0.0, omega / 2], [None, 0.0]])
+    packet = packet or so.Gaussian1d(0, 5, 0)
+    return MultiGrid1d((-size, size), n, V, [packet, packet], kinetic=mc.spin_orbit_kinetic(k_recoil))
+
+
+def test_spin_orbit_kinetic_matrix_and_band_minimum():
+    T = mc.spin_orbit_kinetic(1.0)(np.array([0.0, 1.0, -2.0]))
+    assert T.shape == (2, 2, 3)
+    assert np.allclose(T[0, 0], [0.5, 2.0, 0.5]) and np.allclose(T[1, 1], [0.5, 0.0, 4.5])
+    assert np.allclose(T[0, 1], 0)
+    grid = soc_grid()
+    k = grid.k_vals
+    band = (k**2 + 1) / 2 - np.sqrt(k**2 + 0.25**2)
+    energies = so.diagonalize(grid, 2, return_states=False)
+    assert energies == pytest.approx([band.min()] * 2, abs=1e-8)  # two degenerate minima at +-k_min
+
+
+def test_kinetic_matrix_propagation_matches_band_phases():
+    grid = soc_grid(n=256, size=20.0)
+    k = grid.k_vals[3]
+    plane = np.exp(1j * k * grid.x_vals)
+    w, vecs = np.linalg.eigh(grid.kinetic_matrix[:, :, 3] + grid.V[:, :, 0])
+    grid.psi = vecs[:, 0][:, None] * plane
+    energy = grid.energy()
+    assert energy == pytest.approx(w[0])
+    psi0 = grid.psi.copy()
+    so.SplitOperator().propagate(grid, 0.05, 40)
+    # T and the Raman coupling do not commute: only O(dt^2) splitting errors remain
+    assert np.allclose(grid.psi, psi0 * np.exp(-1j * w[0] * 2.0), atol=2e-3)
+    assert grid.energy() == pytest.approx(energy, abs=1e-6)
+
+
+def test_dirac_zitterbewegung_frequency():
+    c, mass, k0 = 1.0, 1.0, 1.0
+    V = MatrixPotential([[0.0, None], [None, 0.0]])
+    grid = MultiGrid1d((-200, 200), 2048, V, [so.Gaussian1d(0, 20, k0), None], kinetic=mc.dirac_kinetic(c, mass))
+    prop, dt, times, sx = so.SplitOperator(), 0.05, [], []
+    for i in range(400):
+        psi = grid.psi
+        sx.append(2 * np.real(np.sum(np.conj(psi[0]) * psi[1])) / np.sum(np.abs(psi) ** 2))
+        times.append(i * dt)
+        prop.propagate(grid, dt, 1)
+    sx = np.array(sx) - np.mean(sx)
+    spectrum = np.abs(np.fft.rfft(sx * np.hanning(len(sx)), 16 * len(sx)))
+    omega = 2 * np.pi * np.fft.rfftfreq(16 * len(sx), dt)[np.argmax(spectrum)]
+    assert omega == pytest.approx(2 * np.sqrt(c**2 * k0**2 + mass**2 * c**4), rel=0.01)
+
+
+def test_kinetic_matrix_must_be_hermitian():
+    def bad(k):
+        return np.array([[k**2 / 2, k], [np.zeros_like(k), k**2 / 2]], dtype=complex)
+
+    with pytest.raises(ValueError):
+        soc_grid().__class__((-10, 10), 64, MatrixPotential([[0.0, None], [None, 0.0]]), [None, None], kinetic=bad)
+    assert mc.dirac_kinetic()((np.zeros(3), np.ones(3))).shape == (2, 2, 3)
+
+
+def test_dirac_kinetic_in_2d_conserves_norm_and_energy():
+    V = MatrixPotential([[so.HarmOscPot2d(0.5), None], [None, so.HarmOscPot2d(0.5)]])
+    grid = mc.MultiGrid2d(((-8, 8), (-8, 8)), (64, 64), V, [so.Gaussian2d(0.5, 0, 1), None], kinetic=mc.dirac_kinetic())
+    assert grid.kinetic_matrix.shape == (2, 2, 64, 64)
+    energy = grid.energy()
+    so.SplitOperator().propagate(grid, 0.01, 100)
+    assert np.sum(np.abs(grid.psi) ** 2) * grid.dV == pytest.approx(1.0)
+    assert grid.energy() == pytest.approx(energy, rel=1e-3)

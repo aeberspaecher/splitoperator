@@ -239,6 +239,9 @@ class SplitOperator(Propagator):
         -> inverse Fourier transform.
         """
 
+        if getattr(grid, "kinetic_matrix", None) is not None:
+            grid.apply_kinetic_step(dt)
+            return
         if getattr(grid, "lz_coefficient", 0.0):
             self._apply_kinetic_lz(grid, dt)
             return

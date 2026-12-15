@@ -33,6 +33,13 @@
   condensate mixtures and pseudo-spin-1/2 condensates. Notebook 39
   (miscibility, the spin-mode instability and domain formation, internal
   Josephson oscillations and self-trapping).
+- `MultiGrid1d`/`MultiGrid2d(kinetic=...)`: a kinetic energy that is a
+  Hermitian matrix in k, with `spin_orbit_kinetic` (Raman spin-orbit
+  coupling) and `dirac_kinetic` (the Dirac equation in 1d and 2d); the
+  kinetic step stays exact, and `diagonalize` and `energy` use it. Fixed
+  `diagonalize` dropping the imaginary part of a real potential matrix
+  applied to complex vectors. Notebook 40 (spin-momentum locking,
+  Zitterbewegung of atoms and of a Dirac particle, Klein tunneling).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
