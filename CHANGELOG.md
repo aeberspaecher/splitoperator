@@ -8,6 +8,10 @@
 - Notebooks 28 (time-dependent perturbation theory and Fermi's golden rule),
   29 (adiabatic theorem, shortcuts to adiabaticity and the Berry phase) and
   30 (Floquet states and coherent destruction of tunneling).
+- Notebooks 31 (Kapitza–Dirac and Bragg diffraction, an atom
+  interferometer measuring gravity), 32 (Thouless pump in a sliding
+  superlattice), 33 (quantum Hall edge states) and 34 (coherent
+  backscattering in a 2d random potential).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
