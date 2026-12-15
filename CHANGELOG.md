@@ -8,7 +8,7 @@
 - Notebooks 28 (time-dependent perturbation theory and Fermi's golden rule),
   29 (adiabatic theorem, shortcuts to adiabaticity and the Berry phase) and
   30 (Floquet states and coherent destruction of tunneling).
-- Teaching template for notebooks 01–09, 11–14, 16, 19, 20 and 28–30: learning goals,
+- Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps
   the notebooks onto a 14-week course.
