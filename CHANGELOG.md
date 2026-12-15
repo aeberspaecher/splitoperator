@@ -18,6 +18,11 @@
   propagates the dissipative Gross-Pitaevskii equation. Notebook 35 (the
   Faraday kick of a switched-on field, and a stirred condensate that
   nucleates a vortex lattice).
+- `so.bohm`: Bohmian velocity field, quantum potential and force, and the
+  `BohmTrajectories` analyzer that follows trajectories during a
+  propagation. Notebook 36 (Bohmian trajectories in an oscillator, in
+  interference and tunneling, and the balance of quantum and Coulomb or
+  Lorentz forces in stationary states).
 - Teaching template for all notebooks, 01–30: learning goals,
   prerequisites, links to the API reference, numerics notes, exercises with
   solutions and a summary; a "Course" page in the documentation that maps

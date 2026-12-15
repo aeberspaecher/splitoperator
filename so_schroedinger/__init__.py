@@ -8,6 +8,7 @@ from . import (
     analyzers,
     bec,
     billiards,
+    bohm,
     floquet,
     jumps,
     laser,

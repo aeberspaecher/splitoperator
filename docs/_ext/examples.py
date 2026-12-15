@@ -24,9 +24,9 @@ LITE = "lite/lab/index.html?path="
 GROUPS = [
     (
         "First steps",
-        "Free motion, tunneling and bound states, with the tools used throughout: phase space pictures and "
-        "absorbing boundaries.",
-        ["01", "02", "03", "06", "11", "12"],
+        "Free motion, tunneling and bound states, with the tools used throughout: phase space pictures, "
+        "Bohmian trajectories and absorbing boundaries.",
+        ["01", "02", "03", "06", "11", "36", "12"],
     ),
     (
         "One dimension",

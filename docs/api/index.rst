@@ -37,6 +37,7 @@ Analysis
    so_schroedinger.analyzers
    so_schroedinger.phasespace
    so_schroedinger.billiards
+   so_schroedinger.bohm
 
 Physics modules
 ---------------
