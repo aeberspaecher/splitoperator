@@ -1,1 +1,233 @@
-\chapter{ch11_strong_fields}\label{ch:strong_fields}
+\chapter{Atoms in strong laser fields}\label{ch:strong_fields}
+
+The electric field that binds the electron of hydrogen in its ground
+state is about \SI{5e11}{V/m}, the atomic unit of field. A laser focused
+to an intensity of \SI{e14}{W/cm^2}, routine with femtosecond
+titanium--sapphire lasers since the 1990s, reaches a few percent of it,
+and \SI{3.5e16}{W/cm^2} reaches it fully. In such fields perturbation
+theory fails, and the atom responds in ways that a perturbative picture
+cannot describe: the electron tunnels out through the barrier formed by
+the Coulomb potential and the laser field, is accelerated by the field,
+and may be driven back to its parent ion, where it recombines and emits
+a photon of high energy or scatters elastically to high energy. This
+lecture develops this picture, which is the basis of attosecond science,
+and shows how a one-dimensional model atom on a grid reproduces it. It
+ends with Rydberg atoms, where the same physics occurs at much lower
+fields.
+
+\section{Scales and regimes}\label{sec:strong_field_scales}
+
+Three energies characterize an atom in a laser field of amplitude $F$ and
+frequency $\omega$: the ionization potential $I_\mathrm p$, the photon
+energy $\omega$, and the \emph{ponderomotive energy}
+\begin{equation}
+  U_\mathrm p = \frac{F^2}{4\omega^2} ,
+  \label{eq:up}
+\end{equation}
+the mean kinetic energy of the quiver motion of a free electron in the
+field, the quantum version of \eqref{eq:ponderomotive}. For
+\SI{800}{nm} light, $U_\mathrm p \approx \SI{6}{eV}$ at
+\SI{e14}{W/cm^2}, already larger than the photon energy of
+\SI{1.55}{eV}. The ratio of the tunneling time to the laser period is
+the \emph{Keldysh parameter}
+\begin{equation}
+  \gamma = \frac{\omega\sqrt{2I_\mathrm p}}{F} = \sqrt{\frac{I_\mathrm p}{2U_\mathrm p}}
+  \label{eq:keldysh}
+\end{equation}
+\parencite{Keldysh1965}. For $\gamma \gg 1$ the field changes many times
+while the electron would tunnel, and ionization is \emph{multiphoton}
+absorption, with a rate proportional to $F^{2N}$ for $N$ photons. For
+$\gamma \ll 1$ the field is quasi-static, and the electron tunnels through
+the instantaneous barrier, at a rate given by the static tunneling rate,
+which for hydrogen-like states is
+\begin{equation}
+  \Gamma(F) \propto \exp\left(-\frac{2(2I_\mathrm p)^{3/2}}{3F}\right) ,
+  \label{eq:tunnel_rate}
+\end{equation}
+with a prefactor computed by \textcite{ADK1986}. The exponent is the WKB
+integral \eqref{eq:wkb_transmission} through the triangular barrier. At
+still higher fields the barrier is suppressed below the bound level, and
+the electron escapes over it.
+
+\section{A model atom on a grid}\label{sec:model_atom}
+
+A full three-dimensional calculation of an atom in a strong field is
+possible but expensive. Much of the physics is captured by a
+one-dimensional model with the \emph{soft-core} Coulomb potential
+\begin{equation}
+  V(x) = -\frac{1}{\sqrt{x^2 + a^2}}
+  \label{eq:soft_core}
+\end{equation}
+\parencite{Javanainen1988}, which has a Rydberg series of bound states
+and, for $a^2 = 2$, the ionization potential $I_\mathrm p = 0.5$ of
+hydrogen. The laser enters in the dipole approximation, since the
+wavelength is much larger than the atom, either in the length gauge, $V_L
+= F(t)\,x$, or in the velocity gauge, $V_V = A(t)\,p$, with $F = -\dot A$.
+Both give the same physics; the length gauge is natural for the split
+operator method, since the interaction is a potential.
+
+Three numerical points deserve care. First, the field accelerates
+electrons to momenta of order $\sqrt{U_\mathrm p}$ and more, so the grid
+must resolve them, and the quiver amplitude $F/\omega^2$, about
+\SI{16}{\au} at \SI{e14}{W/cm^2} and \SI{800}{nm}, must fit into the box
+with room to spare. Second, ionized electrons must be absorbed
+(\cref{sec:absorbers}) far enough from the atom that electrons returning
+to it are not removed. Third, the pulse should be defined through its
+vector potential, so that the field has no zero-frequency component and
+a free electron ends at rest.
+
+The observables are the \emph{ionization yield}, the norm that leaves the
+inner region; the \emph{photoelectron spectrum}, the energy distribution
+of the electrons after the pulse, obtained by projecting the final
+wavefunction on energy windows or by analysing what the absorber
+removes \parencite{SchaferKulander1990}; and the \emph{harmonic spectrum},
+the power spectrum of the dipole acceleration $\ddot{\avg x} =
+-\avg{V'(x)} - F(t)$, which by Larmor's formula is the spectrum of the
+light the atom emits \parencite{Burnett1992}.
+
+\section{The three-step model and high harmonics}\label{sec:three_step}
+
+The harmonic spectrum of an atom in a strong field has a striking shape
+(\cref{fig:hhg}): the intensity of the odd harmonics of the laser falls
+over the first few orders, as perturbation theory predicts, then stays
+nearly constant over a long \emph{plateau}, and drops abruptly at a
+\emph{cutoff} at the photon energy
+\begin{equation}
+  \Omega_\mathrm{max} \approx I_\mathrm p + 3.17\,U_\mathrm p .
+  \label{eq:cutoff}
+\end{equation}
+Only odd harmonics appear because the atom is symmetric and the field
+changes sign every half cycle.
+
+The cutoff law was explained by the \emph{three-step model}
+\parencite{Corkum1993,Kulander1993}. (1) Near a maximum of the field, the
+electron tunnels out with zero velocity. (2) It then moves as a free
+classical particle in the laser field, $\ddot x = -F(t)$; depending on the
+phase of the field at the moment of ionization, it may return to the ion.
+(3) On return, it recombines into the ground state and emits a photon of
+energy $I_\mathrm p$ plus its kinetic energy. Solving the classical motion
+shows that the return energy is largest, $3.17\,U_\mathrm p$, for
+electrons released just after the peak of the field, which gives
+\eqref{eq:cutoff}. The process repeats every half cycle, and the train of
+emission bursts, each lasting a fraction of a cycle, gives the comb of
+odd harmonics. \textcite{Lewenstein1994} turned the model into a quantum
+theory, the strong-field approximation, in which the classical
+trajectories appear as saddle points of the harmonic amplitude. Two
+trajectories, a short and a long one, contribute to each harmonic, and
+their interference shapes the plateau.
+
+Selecting the harmonics of the plateau with a filter isolates a train of
+\emph{attosecond pulses}, and a few-cycle driver confines the emission to
+a single burst, an isolated attosecond pulse
+\parencite{Paul2001,Hentschel2001}. Attosecond pulses have since measured
+the delay of photoemission from different orbitals, watched electrons
+tunnel, and followed charge migration in molecules
+\parencite{KrauszIvanov2009}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch11_hhg}
+  \caption{High harmonics of a one-dimensional model atom ($I_\mathrm p =
+    0.5$) in a pulse of eight cycles at \SI{800}{nm} and $F = 0.06$
+    (about \SI{1.3e14}{W/cm^2}). (a) The field and the ionized fraction.
+    (b) The harmonic spectrum, the power spectrum of the dipole
+    acceleration: perturbative orders, the plateau, and the cutoff at
+    $I_\mathrm p + 3.17\,U_\mathrm p$ (dashed).}
+  \label{fig:hhg}
+\end{figure}
+
+\section{Above-threshold ionization}\label{sec:ati}
+
+The energy spectrum of the photoelectrons is a series of peaks spaced by
+the photon energy, at
+\begin{equation}
+  E_n = n\omega - I_\mathrm p - U_\mathrm p ,
+\end{equation}
+which extends far beyond the minimal number of photons needed to ionize:
+\emph{above-threshold ionization} \parencite{Agostini1979}. The
+ponderomotive energy shifts the peaks because the ionization threshold
+of an atom in the field is raised by the quiver energy of the free
+electron. Electrons that leave directly reach at most $2U_\mathrm p$, the
+classical maximum of the drift energy $A(t_0)^2/2$. Electrons that return
+and scatter backwards from the ion can reach $10U_\mathrm p$, which
+produces a second, flat \emph{rescattering plateau} in the spectrum,
+many orders of magnitude weaker \parencite{Paulus1994}. The plateau and
+its cutoff are the photoelectron counterpart of the harmonic plateau,
+and both are signatures of the recollision of the electron with its
+parent ion. Recollision also drives nonsequential double ionization and
+laser-induced electron diffraction, in which the returning electron
+images the molecule that emitted it.
+
+\section{Rydberg wavepackets and the Stark map}\label{sec:rydberg}
+
+Atoms in highly excited states have properties that scale with powers of
+the principal quantum number $n$: radius $n^2$, binding energy
+$1/(2n^2)$, level spacing $1/n^3$, classical Kepler period $2\pi n^3$, all
+in atomic units \parencite{Gallagher1994}. A short laser pulse that
+excites several neighbouring levels around $\bar n$ creates a radial
+wavepacket that moves on the Kepler orbit, from the nucleus to the outer
+turning point and back, with the period $2\pi\bar n^3$; the anharmonicity
+$E'' = -3/n^4$ of the Rydberg series leads to collapse and revivals at
+$T_\mathrm{rev} = 2\bar n T_\mathrm{cl}/3$, as in \cref{sec:revivals}.
+Such packets have been observed with pump--probe techniques, including
+fractional revivals.
+
+In a static electric field $F$, the degenerate levels of each $n$ split
+linearly into the \emph{Stark manifold} of width $3n^2F$, and manifolds of
+neighbouring $n$ cross at $F \approx 1/(3n^5)$. The plot of energies
+against field, the \emph{Stark map}, has avoided crossings where the
+manifolds meet, which a slowly rising field passes adiabatically and a
+fast one diabatically (\cref{sec:landau_zener}). Above the classical
+ionization field $F \approx 1/(16n^4)$, the saddle point of the potential
+falls below the level, and the atom ionizes; this \emph{field
+ionization}, with a threshold that depends on $n$, is how Rydberg atoms
+are detected state-selectively. The same scaling makes Rydberg atoms
+extremely sensitive to microwave and terahertz fields, and their strong
+mutual interactions make them a platform for quantum simulation.
+
+\begin{computebox}
+  \Notebook{21} computes Rabi oscillations, ionization and high harmonics
+  of the soft-core atom, with the three-step model and the cutoff
+  \eqref{eq:cutoff}, as in \cref{fig:hhg}. \Notebook{38} computes
+  photoelectron spectra with their above-threshold peaks and the
+  rescattering plateau. \Notebook{47} launches Rydberg wavepackets and
+  computes the Stark map and field ionization. Try doubling the
+  wavelength at fixed intensity: how far does the cutoff move, and why
+  does the efficiency drop?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{KrauszIvanov2009} review attosecond physics,
+\textcite{Becker2002} above-threshold ionization, and
+\textcite{Corkum2007} the recollision picture; \textcite{Joachain2012}
+is a textbook on atoms in intense fields. \textcite{Gallagher1994} is the
+standard reference on Rydberg atoms.
+
+\begin{problems}
+\item \emph{Scales.} Compute $U_\mathrm p$, the quiver amplitude and the
+  Keldysh parameter for hydrogen in a field of \SI{e14}{W/cm^2} at
+  \SI{800}{nm} and at \SI{2}{\micro m}. Which regime applies?
+
+\item \emph{Tunnel exponent.} Derive the exponent of
+  \eqref{eq:tunnel_rate} from the WKB integral through the barrier $V = -Fx$
+  at the energy $-I_\mathrm p$, neglecting the Coulomb potential.
+
+\item\label{prob:three_step} \emph{The three-step model.} An electron
+  starts at rest at $x = 0$ at the phase $\omega t_0$ of a field
+  $F\cos\omega t$. Find its return times numerically and show that the
+  maximal return energy is $3.17\,U_\mathrm p$, at $\omega t_0 \approx 17°$.
+
+\item \emph{Drift energies.} Show that an electron born at rest at $t_0$
+  has the drift momentum $-A(t_0)$ after the pulse, and that the direct
+  electrons therefore have energies up to $2U_\mathrm p$. Why can
+  backscattered electrons reach $10U_\mathrm p$?
+
+\item \emph{Odd harmonics.} Show that a Hamiltonian invariant under $x
+  \to -x$, $t \to t + T/2$ has a dipole response with only odd harmonics.
+  What happens if a weak second harmonic is added to the field?
+
+\item \emph{Rydberg scales.} For $n = 50$, compute the radius, the Kepler
+  period, the revival time and the field-ionization threshold in SI
+  units.
+\end{problems}

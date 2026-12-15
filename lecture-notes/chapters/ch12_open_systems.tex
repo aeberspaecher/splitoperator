@@ -1,1 +1,226 @@
-\chapter{ch12_open_systems}\label{ch:open}
+\chapter{Measurement and decoherence}\label{ch:open}
+
+Up to now the particle has been alone in the universe, and its dynamics
+unitary. Real systems are not alone. An atom emits photons into the
+vacuum, an electron in a metal scatters from phonons, a molecule in a
+double-slit experiment collides with residual gas, and a qubit is coupled
+to its control electronics. Each such coupling carries information about
+the system into an environment that we do not follow, and the system,
+considered alone, is then no longer in a pure state. This lecture
+introduces the tools for such \emph{open quantum systems}: the density
+operator, the Lindblad master equation, and its unravelling into quantum
+trajectories with jumps. It uses them to describe spontaneous emission,
+the quantum Zeno effect of frequent measurement, and the decoherence of
+superpositions that makes the macroscopic world look classical.
+
+\section{The density operator}\label{sec:density_operator}
+
+A system about which we know only that it is in the state $\ket{\psi_k}$
+with probability $p_k$ is described by the \emph{density operator}
+\begin{equation}
+  \dens = \sum_kp_k\ket{\psi_k}\bra{\psi_k} ,
+  \qquad \avg{\op A} = \tr(\dens\op A) .
+  \label{eq:density_operator}
+\end{equation}
+It is Hermitian, positive and of unit trace. A pure state has $\tr\dens^2 =
+1$, a mixed state $\tr\dens^2 < 1$. In the position representation, the
+diagonal $\rho(x, x)$ is the density, and the off-diagonal elements
+$\rho(x, x')$, the \emph{coherences}, carry the interference: a
+superposition of two packets at $\pm x_0$ has coherences at $(x_0, -x_0)$,
+a mixture of the same two packets does not.
+
+Mixed states arise naturally from entanglement. If a system S and an
+environment E are together in a pure state $\ket\Psi$, the state of S
+alone is the \emph{reduced density operator} $\dens_\mathrm S =
+\tr_\mathrm E\ket\Psi\bra\Psi$, the partial trace over the environment.
+Suppose the system starts in the superposition $a\ket{0} + b\ket{1}$ and
+interacts with the environment so that the environment ends in a state
+$\ket{E_0}$ or $\ket{E_1}$ depending on the state of the system,
+\begin{equation}
+  (a\ket0 + b\ket1)\ket{E} \to a\ket0\ket{E_0} + b\ket1\ket{E_1} .
+\end{equation}
+Then the coherence of the reduced state is multiplied by
+$\braket{E_1}{E_0}$. If the environment has recorded which state the
+system is in, the two environment states are orthogonal, and the
+coherence is gone: the system appears to be in a mixture, although the
+total state is pure. This is \emph{decoherence} \parencite{Zurek2003}.
+It explains why interference disappears when which-path information is
+available (\cref{sec:double_slit}), without any collapse.
+
+\section{The Lindblad equation}\label{sec:lindblad}
+
+If the environment is large and forgets quickly (the Markov
+approximation), the reduced density operator obeys a closed equation of
+motion. The most general such equation that preserves the positivity and
+the trace of $\dens$ is the \emph{Lindblad} or GKSL equation
+\parencite{Lindblad1976,GKS1976}
+\begin{equation}
+  \firstderiv{\dens}{t} = -\ii\commutator{\Ham}{\dens}
+  + \sum_k\left(\op L_k\dens\op L_k^\dagger
+  - \frac12\anticomm{\op L_k^\dagger\op L_k}{\dens}\right) ,
+  \label{eq:lindblad}
+\end{equation}
+with \emph{jump operators} $\op L_k$ that describe the coupling to the
+environment. Three examples cover much of physics.
+
+\emph{Spontaneous decay} of a two-level atom at the rate $\Gamma$ has
+$\op L = \sqrt\Gamma\,\sigma_-$, with the lowering operator $\sigma_- =
+\ket g\bra e$. The excited population decays as $\ee^{-\Gamma t}$, the
+coherence as $\ee^{-\Gamma t/2}$.
+
+\emph{Pure dephasing}, random fluctuations of the energy splitting, has
+$\op L = \sqrt{\gamma/2}\,\sigma_z$; it leaves the populations alone and
+damps the coherences at the rate $\gamma$. With both processes, the
+coherences decay at $1/T_2 = \Gamma/2 + \gamma$, the populations at $1/T_1 =
+\Gamma$, the two relaxation times of the Bloch equations of magnetic
+resonance.
+
+\emph{Position decoherence} by scattering of environmental particles has
+$\op L = \sqrt{\Lambda}\,\hx$ in the long-wavelength limit, which gives
+\begin{equation}
+  \partial_t\rho(x, x') = \dots - \frac{\Lambda}{2}(x - x')^2\,\rho(x, x') .
+  \label{eq:position_decoherence}
+\end{equation}
+Coherences between points a distance $\Delta x$ apart decay at the rate
+$\Lambda\Delta x^2/2$, proportional to the square of the separation
+\parencite{JoosZeh1985,CaldeiraLeggett1983}. For a dust grain of
+\SI{10}{\micro m} in air, coherences over its own size decay in a time
+of order $10^{-30}$\,s; even in intergalactic space, the cosmic microwave
+background destroys them in about a second. Superpositions of
+macroscopically distinct positions do not survive, and the states that do,
+localized wavepackets, are the \emph{pointer states} singled out by the
+coupling to the environment.
+
+\section{Quantum trajectories}\label{sec:quantum_jumps}
+
+The Lindblad equation for a wavefunction on a grid of $N$ points is an
+equation for an $N\times N$ matrix, which is expensive. An equivalent
+method evolves wavefunctions instead
+\parencite{Dalibard1992,Dum1992,Carmichael1993}. In the \emph{Monte Carlo
+wavefunction} or \emph{quantum jump} method, each step consists of
+\begin{enumerate}
+  \item propagating $\psi$ with the non-Hermitian Hamiltonian
+  \begin{equation}
+    \Ham_\mathrm{eff} = \Ham - \frac\ii2\sum_k\op L_k^\dagger\op L_k ,
+  \end{equation}
+  which decreases the norm by $\delta p = \dt\sum_k\norm{\op L_k\psi}^2$;
+  \item with probability $\delta p$, applying a jump $\psi \to \op L_k\psi$,
+  choosing $k$ with probability proportional to $\norm{\op L_k\psi}^2$;
+  \item renormalizing $\psi$.
+\end{enumerate}
+The average of $\ket\psi\bra\psi$ over many such \emph{trajectories}
+converges to the solution of \eqref{eq:lindblad}. Each trajectory needs
+only a wavefunction, and the split-operator method applies with an
+imaginary part in the potential; the cost is the number of trajectories,
+typically hundreds.
+
+The trajectories are more than a numerical trick. They describe what a
+continuously monitored system does in a single run of an experiment, if
+every emitted photon is detected. A driven atom with a shelving level then
+shows random switching between bright periods, when it scatters photons,
+and dark periods, when it sits in the shelving level: the \emph{quantum
+jumps} that were observed with single trapped ions in 1986 and with
+single photons in a cavity in 2007 \parencite{Nagourney1986,Gleyzes2007}.
+\Cref{fig:jumps}a shows single trajectories of a driven, decaying
+two-level atom, whose average reproduces the damped Rabi oscillation of
+the master equation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch12_jumps}
+  \caption{(a) Quantum trajectories of a resonantly driven two-level atom
+    with $\Gamma = \Omega/5$: two single trajectories (thin), with jumps to
+    the ground state at random times, and the average of 500
+    trajectories (dots), which follows the solution of the Lindblad
+    equation (thick line). (b) The quantum Zeno effect: survival
+    probability of the ground state of a resonantly driven two-level system
+    measured $n$ times during a $\pi$ pulse.}
+  \label{fig:jumps}
+\end{figure}
+
+\section{The quantum Zeno effect}\label{sec:zeno}
+
+The survival probability of any state falls quadratically at short times,
+$P(\tau) \approx 1 - (\Delta E)^2\tau^2$ (\cref{sec:speed_limit}). Measure
+the system $n$ times at intervals $\tau = t/n$, and each measurement
+projects it back onto the initial state with probability $P(\tau)$. The
+probability of finding it there every time is
+\begin{equation}
+  P_n(t) = \left[1 - (\Delta E)^2\frac{t^2}{n^2}\right]^n
+  \approx \exp\left(-\frac{(\Delta E)^2t^2}{n}\right) \to 1
+  \quad (n \to \infty) .
+  \label{eq:zeno}
+\end{equation}
+Frequent measurement freezes the evolution: the \emph{quantum Zeno
+effect} \parencite{MisraSudarshan1977}. \textcite{Itano1990} demonstrated
+it with trapped ions, inhibiting a Rabi transition by short laser pulses
+that projected the ion onto one of its levels (\cref{fig:jumps}b).
+Continuous measurement at a rate $\gamma$ acts like frequent measurement
+with $\tau \sim 1/\gamma$, and suppresses transitions at a rate $\sim
+\Omega^2/\gamma$; in this form the Zeno effect is equivalent to the
+dephasing of \cref{sec:lindblad}. If the decay is not quadratic but
+already irreversible on the time scale of the measurements, measurement
+can also accelerate it, the anti-Zeno effect.
+
+\section{Decoherence of a cat}\label{sec:cat_decoherence}
+
+The cat state of \cref{sec:wigner}, two Gaussians at $\pm x_0$, shows
+decoherence most clearly in phase space. Under position decoherence
+\eqref{eq:position_decoherence}, the interference fringes of its Wigner
+function fade at the rate $2\Lambda x_0^2$, while the two Gaussian peaks
+only broaden slowly in momentum at the rate $\Lambda$. The larger the
+separation, the faster the fringes go: a superposition of two
+states $2x_0$ apart decoheres $(2x_0/\sigma)^2$ times faster than a single
+packet of width $\sigma$ changes. Decoherence is thus a dynamical
+selection of classical states. Experiments with photons in a cavity
+\parencite{Brune1996} and with large molecules \parencite{Hornberger2003}
+have watched it happen, controlling the number of photons or the pressure
+of the gas that carries the information away.
+
+\begin{computebox}
+  \Notebook{25} computes quantum jump trajectories of a driven atom with
+  the library's \ttt{jumps} module, compares their average with the
+  Lindblad equation, shows the quantum Zeno effect and follows the
+  decoherence of a cat state in phase space. Try counting the photons of
+  a single trajectory: is their statistics Poissonian? (It is not:
+  after each emission the atom is in the ground state and cannot emit
+  again immediately, which is called antibunching.)
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{BreuerPetruccione} is the standard text on open quantum
+systems, \textcite{Plenio1998} review the quantum jump approach, and
+\textcite{Zurek2003}, \textcite{Schlosshauer2007} and
+\textcite{Joos2003} cover decoherence. \textcite{HarocheRaimond} describe
+experiments on measurement and decoherence with atoms and photons, and
+\textcite{WisemanMilburn} the theory of continuous measurement.
+
+\begin{problems}
+\item \emph{Purity.} Show that $\tr\dens^2 \le 1$ with equality only for
+  pure states. Compute the purity of the reduced state of one spin of the
+  singlet $(\ket{\uparrow\downarrow} - \ket{\downarrow\uparrow})/\sqrt2$.
+
+\item \emph{Bloch equations.} From \eqref{eq:lindblad} with decay and
+  dephasing, derive the equations of motion for the Bloch vector of a
+  driven two-level system. Find the steady-state excited population and
+  show that it is at most $\frac12$.
+
+\item \emph{Trajectories and master equation.} Show that one step of the
+  quantum jump method, averaged over the jump and no-jump outcomes,
+  reproduces \eqref{eq:lindblad} to first order in $\dt$.
+
+\item \emph{Zeno.} Derive \eqref{eq:zeno} for a resonantly driven
+  two-level system and show that the effective decay rate under
+  measurements every $\tau$ is $\Omega^2\tau/4$.
+
+\item \emph{Decoherence rates.} With $\Lambda \approx
+  \SI{e36}{cm^{-2}s^{-1}}$ for a dust grain of \SI{10}{\micro m} in air,
+  estimate the decoherence time of a superposition of two positions
+  \SI{1}{nm} apart. How does it compare with the time for the grain to
+  move by \SI{1}{nm} at thermal velocity?
+
+\item \emph{Cat fringes.} Solve \eqref{eq:position_decoherence} without
+  Hamiltonian for the cat state, and show that the Wigner fringes decay
+  as $\exp(-2\Lambda x_0^2t)$.
+\end{problems}
