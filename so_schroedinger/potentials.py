@@ -426,12 +426,21 @@ MicrocyvityRadialPotential = MicrocavityRadialPotential  # old (misspelled) name
 
 
 class EckartPotential1d(Potential1d):
-    """The Eckart potential barrier."""
+    r"""The symmetric Eckart (Pöschl-Teller) barrier
+    $V = V_0\,\mathrm{sech}^2(\alpha (x - x_0))$.
+
+    Its transmission probability is known exactly; for $8V_0 > \alpha^2$,
+
+    $$T(E) = \frac{\sinh^2(\pi k/\alpha)}{\sinh^2(\pi k/\alpha)
+    + \cosh^2\big(\tfrac{\pi}{2}\sqrt{8V_0/\alpha^2 - 1}\big)},\qquad k = \sqrt{2E},$$
+
+    which makes it a good test of tunneling calculations.
+    """
 
     is_time_dependent = False
 
     def __init__(self, x0, V0, alpha):
-        r"""Create an Eckart potential $V = V_0 \sech(\alpha (x-x_0)^2)$.
+        r"""Create an Eckart barrier $V = V_0\,\mathrm{sech}^2(\alpha (x - x_0))$.
 
         Parameters
         ----------
@@ -440,17 +449,18 @@ class EckartPotential1d(Potential1d):
         V0 : float
             Height of the bump.
         alpha : float
-            Shape parameter.
+            Inverse width of the bump.
 
         Notes
         -----
-        Reference: Eckart, Phys. Rev. 35, 1303 (1930).
+        Reference: Eckart, Phys. Rev. 35, 1303 (1930). Up to version 0.5.0,
+        this class computed $V_0\,\mathrm{sech}(\alpha (x - x_0)^2)$ instead.
         """
 
         self._x0, self._V0, self._alpha = float(x0), float(V0), float(alpha)
 
     def V(self, x, t):
-        return self._V0 / np.cosh(self._alpha * (np.asarray(x) - self._x0) ** 2) + 0.0j
+        return self._V0 / np.cosh(self._alpha * (np.asarray(x) - self._x0)) ** 2 + 0.0j
 
 
 class GaussBarrier1d(Potential1d):

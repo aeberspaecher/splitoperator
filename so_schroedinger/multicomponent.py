@@ -213,7 +213,7 @@ class _MultiComponent:
     def apply_potential_step(self, dt):
         """Multiply psi by $e^{-iV\\Delta t}$ at each grid point."""
         factor = self.potential_propagator(dt)
-        self.psi = np.moveaxis(np.einsum("...ij,j...->...i", factor, self._psi), -1, 0)
+        self._psi = np.moveaxis(np.einsum("...ij,j...->...i", factor, self._psi), -1, 0)
 
 
 class MultiGrid1d(_MultiComponent, Grid1d):

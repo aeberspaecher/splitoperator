@@ -163,3 +163,19 @@ def test_higher_orders_reject_imaginary_time_and_unknown_orders():
         so.SplitOperator(order=4).step(grid, -0.01j)
     with pytest.raises(ValueError, match="order"):
         so.SplitOperator(order=3)
+
+
+def test_assigned_psi_is_copied():
+    grid = so.Grid1d((-10, 10), 128, so.HarmOscPot(1.0), so.Gaussian1d(0.0, 1.0, 0.5))
+    start = grid.psi.copy()
+    reference = start.copy()
+    grid.psi = start
+    so.SplitOperator().propagate(grid, 0.01, 5)
+    assert np.array_equal(start, reference)
+    # the same for a frame restored from a recording
+    rec = so.Recorder()
+    rec(grid)
+    frame = rec.frames[0].copy()
+    rec.restore(grid, 0)
+    so.SplitOperator().propagate(grid, 0.01, 5)
+    assert np.array_equal(rec.frames[0], frame)

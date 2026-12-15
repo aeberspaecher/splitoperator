@@ -98,3 +98,8 @@ def test_mask_absorber_applies_the_mask_once_per_step():
     mask = np.exp(-1j * pot.V(xs, 0.0) * dt)
     expected = [np.cos(np.pi / 2 * 4 / 5) ** (1 / 8), 1.0, np.cos(np.pi / 2 * 2 / 5) ** (1 / 8)]
     assert mask == pytest.approx(expected)
+
+
+def test_eckart_barrier_is_sech_squared():
+    pot = so.EckartPotential1d(x0=1.0, V0=2.0, alpha=0.5)
+    assert np.allclose(pot.V(x, 0.0), 2.0 / np.cosh(0.5 * (x - 1.0)) ** 2)
