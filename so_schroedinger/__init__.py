@@ -20,6 +20,7 @@ from . import (
     playground,
     plotting,
     propagators,
+    scattering,
     semiclassical,
     tdh,
     twoparticles,

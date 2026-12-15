@@ -55,3 +55,22 @@ def test_rejects_unsupported_grids():
         CrankNicolson().propagate(grid2, 0.1, 1)
     Chebyshev().propagate(grid2, 0.1, 2)  # 2d works
     assert np.sum(np.abs(grid2.psi) ** 2) * grid2.dV == pytest.approx(1.0)
+
+
+def test_magnus4_is_fourth_order():
+    from so_schroedinger.propagators import Magnus4
+
+    pot = so.FunctionPotential(lambda x, t: x**2 / 2 - 0.5 * np.sin(3 * t) * np.cos(t) * x, time_dependent=True)
+
+    def run(prop, dt):
+        grid = so.Grid1d((-20, 20), 256, pot, so.Gaussian1d(0.5, 1, 0.3))
+        prop.propagate(grid, dt, int(round(4.0 / dt)))
+        return grid.psi.copy(), grid.dx
+
+    ref, dx = run(Magnus4(tol=1e-14), 0.01)
+    errors = [np.sqrt(np.sum(np.abs(run(Magnus4(), dt)[0] - ref) ** 2) * dx) for dt in (0.2, 0.1)]
+    assert errors[0] / errors[1] == pytest.approx(16, rel=0.15)
+    assert errors[1] < 1e-6
+    prop = Magnus4()
+    run(prop, 0.2)
+    assert prop.n_hamiltonian > 0
