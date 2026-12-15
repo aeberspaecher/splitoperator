@@ -86,3 +86,24 @@ def test_from_density_samples_the_density():
     with pytest.raises(ValueError):
         plane = so.Grid2d(((-4, 4), (-4, 4)), 16, so.HarmOscPot2d(1.0), so.Gaussian2d(0, 0, 1))
         BohmTrajectories.from_quantiles(plane, 3)
+
+
+def test_velocity_of_a_two_component_wavefunction():
+    # the components carry their own currents: v = (rho_a v_a + rho_b v_b) / (rho_a + rho_b)
+    mc = so.multicomponent
+    free = mc.MatrixPotential([[so.ConstantPotential(0.0), None], [None, so.ConstantPotential(0.0)]])
+    a, b = so.Gaussian1d(0, 1.0, 1.0), so.Gaussian1d(0, 2.0, -0.5)
+    grid = mc.MultiGrid1d((-20, 20), 512, free, [a, b])
+    x = grid.x_vals
+    rho_a, rho_b = np.abs(a.psi(x)) ** 2, np.abs(b.psi(x)) ** 2
+    inside = np.abs(x) < 3
+    v = velocity_field(grid)
+    assert np.allclose(v[inside], ((rho_a - 0.5 * rho_b) / (rho_a + rho_b))[inside], atol=1e-8)
+    # trajectories split the total density into equal shares and keep them
+    traj = BohmTrajectories.from_quantiles(grid, 7)
+    traj(grid)
+    so.SplitOperator().propagate(grid, 0.01, 200, callback=traj, every=2)
+    later = BohmTrajectories.from_quantiles(grid, 7)
+    assert np.allclose(traj.positions[-1], later._start, atol=2e-3)
+    with pytest.raises(ValueError):
+        quantum_potential(grid)

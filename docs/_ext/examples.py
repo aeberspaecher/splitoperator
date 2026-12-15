@@ -27,7 +27,7 @@ GROUPS = [
         "Free motion, tunneling, bound states and molecular wave packets, with the tools used throughout: phase "
         "space pictures, Bohmian trajectories, absorbing boundaries, and how the split operator compares with other "
         "propagators.",
-        ["01", "02", "03", "45", "06", "11", "36", "12", "43"],
+        ["01", "02", "03", "45", "06", "11", "36", "48", "12", "43"],
     ),
     (
         "One dimension",

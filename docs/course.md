@@ -28,7 +28,7 @@ and ends with exercises (solutions folded) and a summary.
 | Week | Topic | Notebooks |
 | --- | --- | --- |
 | 5 | Interference, revivals and carpets; the optical analogue: paraxial beams, waveguide arrays, fibre solitons | [06 Talbot carpet](notebooks/06_talbot_carpet.ipynb), [08 Double slit](notebooks/08_double_slit.ipynb), [16 Quantum bouncer](notebooks/16_quantum_bouncer.ipynb), [37 Paraxial optics](notebooks/37_paraxial_optics.ipynb) |
-| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time; the Bohmian picture: velocity field, quantum potential, trajectories | [11 Phase space](notebooks/11_phase_space.ipynb), [36 Bohmian trajectories](notebooks/36_bohmian_trajectories.ipynb) |
+| 6 | Phase space: coherent states, Wigner and Husimi functions, Ehrenfest time; the Bohmian picture: velocity field, quantum potential, trajectories | [11 Phase space](notebooks/11_phase_space.ipynb), [36 Bohmian trajectories](notebooks/36_bohmian_trajectories.ipynb), [48 Bohmian mechanics beyond the basics](notebooks/48_bohmian_mechanics_beyond_basics.ipynb) (carpets, tunneling times, empty waves, surrealistic trajectories, chaos and quantum relaxation) |
 | 7 | Waves in disorder and chaos: branched flow, localization, coherent backscattering, billiards, scars, level statistics | [04 Branched flow](notebooks/04_branched_flow.ipynb), [07 Anderson localization](notebooks/07_anderson_localization.ipynb), [05 Stadium](notebooks/05_stadium_billiard.ipynb), [19 Billiard shapes](notebooks/19_billiard_shapes.ipynb), [20 Billiard phase space](notebooks/20_billiard_phase_space.ipynb), [13 Limaçon](notebooks/13_limacon_cavity.ipynb), [34 Coherent backscattering](notebooks/34_coherent_backscattering.ipynb) |
 
 ## Time-dependent Hamiltonians
