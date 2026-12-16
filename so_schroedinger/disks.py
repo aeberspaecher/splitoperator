@@ -323,8 +323,12 @@ def _polish(f, z, box, tol=1e-10, max_iter=12):
     """Newton's method on log f, with a numerical derivative whose step
     shrinks with the Newton step (log f is singular at the zero)."""
 
+    (x0, x1), (y0, y1) = box
+    pad = max(x1 - x0, y1 - y0)
     h = 1e-6
     for _ in range(max_iter):
+        if not (x0 - pad <= z.real <= x1 + pad and y0 - pad <= z.imag <= y1 + pad):
+            return None  # Newton ran away, possibly to where M is too large to build
         delta = f(z + h) - f(z - h)
         delta = delta.real + 1j * np.angle(np.exp(1j * delta.imag))  # the phase is defined modulo 2 pi
         d = delta / (2 * h)  # (log f)' = f'/f
@@ -335,7 +339,6 @@ def _polish(f, z, box, tol=1e-10, max_iter=12):
         if abs(dz) < tol * max(1.0, abs(z)):
             break
         h = min(1e-6, max(1e-10, 0.1 * abs(dz)))
-    (x0, x1), (y0, y1) = box
     return z if (x0 - 1e-9 <= z.real <= x1 + 1e-9 and y0 - 1e-9 <= z.imag <= y1 + 1e-9) else None
 
 

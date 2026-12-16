@@ -25,6 +25,7 @@ from . import (
     semiclassical,
     spectroscopy,
     tdh,
+    traces,
     twoparticles,
     units,
     wkb,
