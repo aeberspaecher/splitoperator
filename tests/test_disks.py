@@ -99,3 +99,17 @@ def test_dielectric_disks():
     glass = ThreeDisk(6.0, index=1.5)
     L = glass.l_max(12.0)
     assert abs(glass.log_det(12.0 - 0.1j, "A1", L) - glass.log_det(12.0 - 0.1j, "A1", L + 5)) < 0.2
+
+
+def test_resonance_state_vanishes_on_the_disks():
+    three = ThreeDisk(6.0)
+    stored = three.stored_resonances()
+    k = stored[np.argmin(np.abs(stored - (22.72 - 0.13j)))]
+    phi = np.linspace(0, 2 * np.pi, 50)
+    cx, cy = three.centers[0]
+    x, y = np.meshgrid(np.linspace(-4, 5, 60), np.linspace(-4, 4, 60))
+    px = np.concatenate([cx + 1.0001 * np.cos(phi), x.ravel()])  # the surface of disk 0, then a grid
+    py = np.concatenate([cy + 1.0001 * np.sin(phi), y.ravel()])
+    psi = three.resonance_state(k, px, py)
+    assert np.abs(psi[:50]).max() < 0.01  # Dirichlet condition, up to the 1e-4 offset (max |psi| is 1)
+    assert np.all(psi[50:][np.hypot(x - cx, y - cy).ravel() < 1] == 0)

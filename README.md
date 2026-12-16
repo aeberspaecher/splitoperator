@@ -367,6 +367,23 @@ cycles = three.cycles(6)  # prime cycles: lengths, stabilities
 The resonance search uses [pyharminv](https://github.com/aeberspaecher/pyharminv)'s
 AAA rational approximation when it is installed, and a built-in one otherwise.
 
+`so.traces` connects spectra and periodic orbits through Gutzwiller's trace
+formula: the length spectrum of a list of levels or resonances, the
+trace-formula amplitudes of a set of cycles, and semiclassical quantization
+by harmonic inversion of the periodic orbit signal (with pyharminv's filter
+diagonalization if installed, the matrix pencil method otherwise).
+
+```python
+import numpy as np
+from so_schroedinger.traces import gutzwiller_terms, harmonic_inversion, length_spectrum, orbit_signal
+
+L = np.arange(3, 17, 0.002)
+S = length_spectrum(three.stored_resonances(), L)  # peaks at the periodic orbit lengths
+lengths, amplitudes = gutzwiller_terms(cycles, 25.0)
+grid = np.arange(0.5, 25.0, 0.02)
+k, a = harmonic_inversion(orbit_signal(lengths, amplitudes, grid, 0.04), 0.02, (5, 40), t0=0.5)
+```
+
 ## Molecules and chemistry
 
 - `so.MorsePotential1d` and `so.dvr` (sinc, Fourier and Gauss–Hermite
@@ -576,6 +593,7 @@ and the animation cells take a while.
 | `53_photodissociation.ipynb` | a dissociating molecule: Møller operators, partial cross sections and the reflection principle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/53_photodissociation.ipynb) |
 | `54_wkb_maslov.ipynb` | WKB in one dimension: Bohr–Sommerfeld levels with the right Maslov index against exact ones, uniform (Airy) eigenstates, barrier transmission and tunneling splittings from the tunneling integral, and the Maslov phase as the Gouy phase of a wave packet | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/54_wkb_maslov.ipynb) |
 | `55_three_disk_fractal_weyl.ipynb` | three-disk scattering: the fractal repeller and its cycle expansions, resonances from the symmetry-reduced wave-matching determinant, a decaying wave packet, and the fractal Weyl law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/55_three_disk_fractal_weyl.ipynb) |
+| `56_trace_formula_length_spectra.ipynb` | Gutzwiller's trace formula both ways: length spectra of the circle (Berry–Tabor) and of the three disks, checked orbit by orbit, and resonances from periodic orbits by harmonic inversion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/56_trace_formula_length_spectra.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -622,6 +640,8 @@ of the documentation shows all of them, grouped by topic.
   indices, uniform eigenstates, transmission and tunneling splittings
 - `so_schroedinger.disks`: resonances of hard and dielectric disks from the
   wave-matching determinant, periodic orbits and cycle expansions
+- `so_schroedinger.traces`: length spectra, trace-formula amplitudes and
+  harmonic inversion
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,
   collinear reactions and LEPS surfaces
 - `so_schroedinger.spectroscopy`: absorption, emission and Raman spectra and
