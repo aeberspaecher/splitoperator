@@ -34,6 +34,9 @@ docs = ["sphinx>=7", "furo", "numpydoc", "myst-nb", "sphinx-copybutton"]
 [tool.setuptools]
 packages = ["so_schroedinger"]
 
+[tool.setuptools.package-data]
+so_schroedinger = ["data/*.npz"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

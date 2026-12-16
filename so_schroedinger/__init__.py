@@ -11,6 +11,7 @@ from . import (
     bohm,
     control,
     dipolar,
+    disks,
     dvr,
     floquet,
     jumps,
