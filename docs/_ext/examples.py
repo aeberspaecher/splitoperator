@@ -39,8 +39,9 @@ GROUPS = [
     (
         "Two dimensions and billiards",
         "Waves in random potentials, behind slits and in cavities of any shape, how classical chaos shows "
-        "in eigenstates and spectra, coherent backscattering, a chemical reaction, and a molecule breaking apart.",
-        ["04", "08", "05", "19", "20", "13", "34", "49", "53"],
+        "in eigenstates and spectra, coherent backscattering, a chemical reaction, a molecule breaking apart, "
+        "and the resonances of three disks with the fractal Weyl law.",
+        ["04", "08", "05", "19", "20", "13", "34", "49", "53", "55"],
     ),
     (
         "Interacting particles",
