@@ -339,6 +339,16 @@ so.SplitOperator().propagate(grid, 0.01, 2000, callback=traj, every=5)
 `so.semiclassical` propagates Heller's thawed Gaussians and the Herman–Kluk
 propagator from classical trajectories alone, for comparison with the exact
 wavefunction.
+`so.wkb` does semiclassics the old way, from phase integrals
+$\oint p\,\mathrm{d}x$: Bohr–Sommerfeld levels with the Maslov index counted
+from the turning points and walls, Langer's uniform WKB eigenstates, barrier
+transmission and double well tunneling splittings:
+
+```python
+from so_schroedinger import wkb
+
+wkb.bohr_sommerfeld(lambda x: x, 3, (0, 40), walls=(True, False))  # bouncer, mu = 3: 1.842, 3.240, 4.379
+```
 
 `so.disks` treats scattering from hard or dielectric disks without a grid:
 the wave-matching (KKR) determinant, reduced by symmetry, gives the
@@ -564,6 +574,7 @@ and the animation cells take a while.
 | `51_dvr_magnus_hartree.ipynb` | sinc, Fourier and Gauss–Hermite DVRs, fourth-order Magnus integrators for a laser-driven molecule, and time-dependent Hartree for two coupled vibrations | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/51_dvr_magnus_hartree.ipynb) |
 | `52_electronic_spectroscopy.ipynb` | absorption, emission and resonance Raman spectra of a two-state molecule from wavepacket correlation functions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/52_electronic_spectroscopy.ipynb) |
 | `53_photodissociation.ipynb` | a dissociating molecule: Møller operators, partial cross sections and the reflection principle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/53_photodissociation.ipynb) |
+| `54_wkb_maslov.ipynb` | WKB in one dimension: Bohr–Sommerfeld levels with the right Maslov index against exact ones, uniform (Airy) eigenstates, barrier transmission and tunneling splittings from the tunneling integral, and the Maslov phase as the Gouy phase of a wave packet | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/54_wkb_maslov.ipynb) |
 | `55_three_disk_fractal_weyl.ipynb` | three-disk scattering: the fractal repeller and its cycle expansions, resonances from the symmetry-reduced wave-matching determinant, a decaying wave packet, and the fractal Weyl law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/55_three_disk_fractal_weyl.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
@@ -607,6 +618,8 @@ of the documentation shows all of them, grouped by topic.
   trajectories
 - `so_schroedinger.semiclassical`: thawed Gaussians and the Herman–Kluk
   propagator
+- `so_schroedinger.wkb`: WKB in 1d: Bohr–Sommerfeld levels with Maslov
+  indices, uniform eigenstates, transmission and tunneling splittings
 - `so_schroedinger.disks`: resonances of hard and dielectric disks from the
   wave-matching determinant, periodic orbits and cycle expansions
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,

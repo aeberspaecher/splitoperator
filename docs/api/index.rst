@@ -60,6 +60,7 @@ Physics modules
    so_schroedinger.disks
    so_schroedinger.spectroscopy
    so_schroedinger.tdh
+   so_schroedinger.wkb
 
 Plotting and interaction
 ------------------------
