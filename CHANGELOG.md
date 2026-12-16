@@ -9,6 +9,9 @@
   (`harmonic_inversion`, filter diagonalization via pyharminv if installed,
   else the matrix pencil method). Notebook 56: length spectra of the circle
   and the three disks, and semiclassical quantization by harmonic inversion.
+- `DiskScatterer.resonance_state`: the wavefunction of a resonance from the
+  null vector of the wave-matching matrix (outside the disks, and inside
+  dielectric ones), with Hankel functions by upward recurrence.
 - `ThreeDisk`: Newton steps that leave the search box are stopped before the
   determinant is built (a runaway step could ask for a huge matrix).
 - `so.wkb`: WKB in 1d: turning points, phase integrals and classical

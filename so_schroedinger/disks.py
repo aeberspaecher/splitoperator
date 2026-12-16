@@ -173,6 +173,69 @@ class DiskScatterer:
         sign, logabs = np.linalg.slogdet(self.kkr_matrix(k, **kwargs))
         return logabs + 1j * np.angle(sign)
 
+    def resonance_state(self, k, x, y, tol=1e-12):
+        r"""The wavefunction of the resonance (or bound state) at $k$ on the
+        points ``x``, ``y``.
+
+        The coefficients $c^j_l$ are the null vector of the full KKR matrix
+        (its smallest right singular vector), and the field outside the
+        disks is $\sum_{j,l} c^j_l H^{(1)}_l(kr_j)e^{il\theta_j}$. Inside a
+        hard disk it is zero; inside a dielectric disk it is
+        $\sum_l d_l J_l(nkr_j)e^{il\theta_j}$, matched on the surface. Since
+        $\mathrm{Im}\,k < 0$, a resonance state grows away from the disks
+        like $e^{|\mathrm{Im}\,k|r}$: it is the part near the disks that
+        shows where the wave lives. Normalized to a maximum modulus of 1 on
+        the points given.
+
+        Parameters
+        ----------
+        k : complex
+            A resonance, e.g. from :meth:`ThreeDisk.resonances`.
+        x, y : array_like
+            Points, of any (equal) shape.
+        tol : float
+            Orders whose outgoing amplitudes are below ``tol`` times the
+            largest are left out of the sum.
+        """
+
+        L = self.l_max(k)
+        ls = np.arange(-L, L + 1)
+        N, n = len(ls), len(self.centers)
+        _, _, vh = np.linalg.svd(DiskScatterer.kkr_matrix(self, k, L))  # all disks, no symmetry reduction
+        c = vh[-1].conj().reshape(n, N)
+        # The regular wave b^j arriving at each disk from the others, and the
+        # outgoing wave c^j = -S b^j it sends back. Recomputing c from b removes
+        # the rounding noise of the null vector in high orders, which H_l(kr)
+        # would amplify near the disk, and makes the boundary condition exact.
+        orders = np.arange(-2 * L, 2 * L + 1)
+        diff = ls[None, :] - ls[:, None]
+        b = np.zeros((n, N), dtype=complex)
+        for j, jp in itertools.permutations(range(n), 2):
+            dx, dy = self.centers[j] - self.centers[jp]
+            h = hankel1(orders, k * np.hypot(dx, dy)) * np.exp(1j * orders * np.arctan2(dy, dx))
+            b[j] += h[diff + 2 * L] @ c[jp]
+        c = -self.scattering_coefficients(k, ls) * b
+        size = np.abs(c).max(0)
+        keep = size > tol * size.max()
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        psi = np.zeros(x.shape, dtype=complex)
+        x_out = k * self.a
+        inside = np.zeros(x.shape, dtype=bool)
+        for cx, cy in self.centers:
+            inside |= np.hypot(x - cx, y - cy) < self.a
+        for j, (cx, cy) in enumerate(self.centers):
+            r, theta = np.hypot(x - cx, y - cy), np.arctan2(y - cy, x - cx)
+            out = ~inside
+            psi[out] += _hankel_sum(c[j], L, k * r[out], theta[out], keep)
+            here = r < self.a
+            if self.index is not None and here.any():
+                # inside: J_l(n k r), matched to b J_l(ka) + c H_l(ka) on the surface
+                x_in = self.index * k * self.a
+                d = (b[j] * jv(ls, x_out) + c[j] * hankel1(ls, x_out)) / jv(ls, x_in)
+                for l in ls[keep]:  # noqa: E741
+                    psi[here] += d[l + L] * jv(l, self.index * k * r[here]) * np.exp(1j * l * theta[here])
+        return psi / np.abs(psi).max()
+
 
 class ThreeDisk(DiskScatterer):
     r"""Three disks of radius $a$ at the corners of an equilateral triangle
@@ -294,6 +357,24 @@ class ThreeDisk(DiskScatterer):
         r"""Prime cycles of the fundamental domain up to ``n_max`` bounces:
         see :func:`three_disk_cycles`."""
         return three_disk_cycles(self, n_max)
+
+
+def _hankel_sum(c, L, z, theta, keep):
+    """sum_l c_l H_l(z) e^{il theta} for |l| <= L, with H_l from the upward
+    recurrence H_{l+1} = (2l/z) H_l - H_{l-1} (stable for Hankel functions)
+    and H_{-l} = (-1)^l H_l."""
+
+    l_top = int(np.nonzero(keep)[0].max() - L) if keep.any() else 0
+    l_top = max(l_top, int(L - np.nonzero(keep)[0].min())) if keep.any() else 0
+    h_prev, h = hankel1(0, z), hankel1(1, z)
+    total = c[L] * h_prev
+    rot = np.exp(1j * theta)
+    phase = rot.copy()
+    for l in range(1, l_top + 1):  # noqa: E741
+        total = total + h * (c[L + l] * phase + (-1) ** l * c[L - l] / phase)
+        h_prev, h = h, (2 * l / z) * h - h_prev
+        phase = phase * rot
+    return total
 
 
 def _edge(f, z0, z1, step, max_jump=0.8):
