@@ -350,6 +350,23 @@ from so_schroedinger import wkb
 wkb.bohr_sommerfeld(lambda x: x, 3, (0, 40), walls=(True, False))  # bouncer, mu = 3: 1.842, 3.240, 4.379
 ```
 
+`so.disks` treats scattering from hard or dielectric disks without a grid:
+the wave-matching (KKR) determinant, reduced by symmetry, gives the
+resonances, and the periodic orbits of the classical repeller give escape
+rate, fractal dimension and the semiclassical zeta function. For the
+three-disk system the A1 resonances up to k = 800 come with the package.
+
+```python
+from so_schroedinger.disks import ThreeDisk
+
+three = ThreeDisk(6.0)  # disks of radius 1, centers 6 apart
+three.resonances((20, 25), 0.5, "A1", method="aaa")  # zeros of det M below the real axis
+cycles = three.cycles(6)  # prime cycles: lengths, stabilities
+```
+
+The resonance search uses [pyharminv](https://github.com/aeberspaecher/pyharminv)'s
+AAA rational approximation when it is installed, and a built-in one otherwise.
+
 ## Molecules and chemistry
 
 - `so.MorsePotential1d` and `so.dvr` (sinc, Fourier and Gauss–Hermite
@@ -558,6 +575,7 @@ and the animation cells take a while.
 | `52_electronic_spectroscopy.ipynb` | absorption, emission and resonance Raman spectra of a two-state molecule from wavepacket correlation functions | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/52_electronic_spectroscopy.ipynb) |
 | `53_photodissociation.ipynb` | a dissociating molecule: Møller operators, partial cross sections and the reflection principle | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/53_photodissociation.ipynb) |
 | `54_wkb_maslov.ipynb` | WKB in one dimension: Bohr–Sommerfeld levels with the right Maslov index against exact ones, uniform (Airy) eigenstates, barrier transmission and tunneling splittings from the tunneling integral, and the Maslov phase as the Gouy phase of a wave packet | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/54_wkb_maslov.ipynb) |
+| `55_three_disk_fractal_weyl.ipynb` | three-disk scattering: the fractal repeller and its cycle expansions, resonances from the symmetry-reduced wave-matching determinant, a decaying wave packet, and the fractal Weyl law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/55_three_disk_fractal_weyl.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -602,6 +620,8 @@ of the documentation shows all of them, grouped by topic.
   propagator
 - `so_schroedinger.wkb`: WKB in 1d: Bohr–Sommerfeld levels with Maslov
   indices, uniform eigenstates, transmission and tunneling splittings
+- `so_schroedinger.disks`: resonances of hard and dielectric disks from the
+  wave-matching determinant, periodic orbits and cycle expansions
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,
   collinear reactions and LEPS surfaces
 - `so_schroedinger.spectroscopy`: absorption, emission and Raman spectra and

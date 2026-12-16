@@ -57,6 +57,7 @@ Physics modules
    so_schroedinger.floquet
    so_schroedinger.scattering
    so_schroedinger.semiclassical
+   so_schroedinger.disks
    so_schroedinger.spectroscopy
    so_schroedinger.tdh
    so_schroedinger.wkb

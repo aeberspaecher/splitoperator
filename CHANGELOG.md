@@ -8,6 +8,16 @@
   Gamow and Kemble transmission, tunneling splittings (Landau-Lifshitz,
   with Garg's correction). Notebook 54 (WKB, Bohr-Sommerfeld quantization
   and the Maslov index, the Gouy phase of a wave packet).
+- `so.disks`: scattering from hard or dielectric disks. The wave-matching
+  (KKR) determinant of any set of disks (`DiskScatterer`) and, reduced to the
+  irreducible representations of C3v, of three disks (`ThreeDisk`); resonances
+  from contour integrals (`analytic_zeros`) or from AAA rational
+  approximations on lines parallel to the real axis (`real_axis_zeros`,
+  `rational_poles`, using pyharminv when installed); periodic orbits, ray
+  tracing, the prime cycles of the three-disk system and cycle expansions.
+  The A1 resonances of three disks with R = 6 up to k = 800 come with the
+  package (`ThreeDisk.stored_resonances`).
+- Notebook 55: the three-disk system and the fractal Weyl law.
 - `MorsePotential1d` with its exact levels (`levels`, `n_bound`, `omega`, `chi`).
 - `so.dvr`: sinc (Colbert-Miller), Fourier and Gauss-Hermite discrete
   variable representations with their kinetic matrices, eigenstates and
