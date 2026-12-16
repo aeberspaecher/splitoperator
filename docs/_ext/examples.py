@@ -25,9 +25,9 @@ GROUPS = [
     (
         "First steps",
         "Free motion, tunneling, bound states and molecular wave packets, with the tools used throughout: phase "
-        "space pictures, Bohmian trajectories, semiclassical wave packets, absorbing boundaries, and how the split "
+        "space pictures, Bohmian trajectories, semiclassical wave packets and WKB, absorbing boundaries, and how the split "
         "operator compares with other propagators, basis sets and approximations.",
-        ["01", "02", "03", "45", "06", "11", "36", "48", "50", "12", "43", "51"],
+        ["01", "02", "03", "45", "06", "11", "36", "48", "50", "54", "12", "43", "51"],
     ),
     (
         "One dimension",

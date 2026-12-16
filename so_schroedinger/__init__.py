@@ -26,6 +26,7 @@ from . import (
     tdh,
     twoparticles,
     units,
+    wkb,
 )
 from .animation import animate1d, animate2d
 from .eigenstates import *

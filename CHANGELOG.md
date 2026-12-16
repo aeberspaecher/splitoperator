@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `so.wkb`: WKB in 1d: turning points, phase integrals and classical
+  periods, Bohr-Sommerfeld levels with Maslov indices for smooth turning
+  points and hard walls, primitive and uniform (Airy) WKB eigenstates,
+  Gamow and Kemble transmission, tunneling splittings (Landau-Lifshitz,
+  with Garg's correction). Notebook 54 (WKB, Bohr-Sommerfeld quantization
+  and the Maslov index, the Gouy phase of a wave packet).
 - `MorsePotential1d` with its exact levels (`levels`, `n_bound`, `omega`, `chi`).
 - `so.dvr`: sinc (Colbert-Miller), Fourier and Gauss-Hermite discrete
   variable representations with their kinetic matrices, eigenstates and
