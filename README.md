@@ -23,7 +23,7 @@ All quantities are in atomic units (ħ = m = 1).
 ## Installation
 
 ```bash
-pip install so_schroedinger
+pip install git+https://github.com/aeberspaecher/splitoperator
 ```
 
 or from a checkout, `pip install .` (`pip install -e ".[test]"` for

@@ -340,7 +340,7 @@ class ThreeDisk(DiskScatterer):
         return real_axis_zeros(f, k_range, depth, width=6.0 if width is None else width, step=step, shift=shift)
 
     def stored_resonances(self):
-        r"""Precomputed A1 resonances with $0.5 < \mathrm{Re}\,k < 400.5$ and
+        r"""Precomputed A1 resonances with $0.5 < \mathrm{Re}\,k < 800.5$ and
         $-0.5 < \mathrm{Im}\,k < 0$, shipped with the package for $R = 6$,
         $a = 1$ (hard disks); see ``examples/three_disk_resonances.py``."""
 

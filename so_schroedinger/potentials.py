@@ -1154,7 +1154,7 @@ class LimaconPotential2d(Potential2d):
     is_time_dependent = False
 
     def __init__(self, R, eps, V_in, V_out=0.0, w=0.02, x0=0.0, y0=0.0):
-        """Create a limaçon potential.
+        r"""Create a limaçon potential.
 
         Parameters
         ----------

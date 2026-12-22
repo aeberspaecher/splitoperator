@@ -21,6 +21,10 @@ A time-dependent potential is taken at the middle of each step (the
 exponential midpoint rule), which is second order in $\Delta t$. Each
 propagator counts its applications of $H$ (or solves, for Crank-Nicolson) in
 ``n_hamiltonian``, a measure of the cost.
+
+:class:`Lanczos` and :class:`Magnus4` need a Hermitian $H$ and reject grids
+with an absorber. :class:`Chebyshev` handles absorbers that are weak compared
+to the spectral range of $H$ and raises an error for stronger ones.
 """
 
 import numpy as np
@@ -38,6 +42,11 @@ def _check(grid, dt):
         raise ValueError("these propagators work in real time only")
     if grid.is_nonlinear or getattr(grid, "n_components", 1) > 1 or getattr(grid, "lz_coefficient", 0.0):
         raise ValueError("these propagators need a linear single-component grid without rotation")
+
+
+def _check_hermitian(V):
+    if np.any(np.imag(V)):
+        raise ValueError("this propagator needs a real potential: with an absorber, use SplitOperator or Chebyshev")
 
 
 class _Propagator:
@@ -124,6 +133,10 @@ class Chebyshev(_Propagator):
         keep = np.nonzero(np.abs(coeffs) > self.tol)[0]
         n_terms = keep[-1] + 1 if len(keep) else 1
         self.n_terms = int(n_terms)
+        # with an absorber -i eta the polynomials grow like (d + sqrt(1 + d^2))^n, d = eta / radius
+        d = np.max(np.abs(np.imag(np.asarray(grid.V)))) / radius
+        if n_terms * np.log10(d + np.sqrt(1 + d**2)) > 10:  # 10 of the 16 digits lost
+            raise ValueError("the absorber is too strong for the Chebyshev expansion: use SplitOperator")
 
         def h_scaled(phi):
             return (self._apply_h(grid, phi) - center * phi) / radius
@@ -161,6 +174,7 @@ class Lanczos(_Propagator):
         self.dimensions = []
 
     def _step(self, grid, psi, dt, V=None):
+        _check_hermitian(grid.V if V is None else V)
         norm = np.sqrt(np.vdot(psi, psi).real)
         basis = [psi / norm]
         alphas, betas = [], []

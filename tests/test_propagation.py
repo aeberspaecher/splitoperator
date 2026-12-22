@@ -179,3 +179,39 @@ def test_assigned_psi_is_copied():
     rec.restore(grid, 0)
     so.SplitOperator().propagate(grid, 0.01, 5)
     assert np.array_equal(rec.frames[0], frame)
+
+
+@pytest.mark.parametrize("order", [4, 6])
+def test_higher_orders_with_a_diverging_absorber(order):
+    # the backward substeps amplify in the absorber, which must not overflow
+    norms = []
+    for o in (2, order):
+        absorber = so.ManolopoulosAbsorber1d(2.0, -40, 40)
+        grid = so.Grid1d((-40, 40), 512, so.ConstantPotential(0.0), so.Gaussian1d(0, 2, 4), absorber=absorber)
+        so.SplitOperator(order=o).propagate(grid, 0.01, 1500)
+        norms.append(grid.psi_norm)
+    assert norms[0] < 0.02
+    assert norms[1] < 0.02
+
+
+def test_higher_orders_keep_their_order_with_a_weak_absorber():
+    def run(order, dt):
+        absorber = so.PowerAbsorber1d(8, 1.0, -15, 15)
+        grid = so.Grid1d((-15, 15), 256, so.HarmOscPot(1.0), so.Gaussian1d(5, 1, 0), absorber=absorber)
+        so.SplitOperator(order=order).propagate(grid, dt, int(round(2 / dt)))
+        return grid.psi
+
+    exact = run(6, 0.0025)
+    errors = [np.linalg.norm(run(4, dt) - exact) for dt in (0.04, 0.02)]
+    assert errors[0] / errors[1] == pytest.approx(16, rel=0.2)
+
+
+def test_backward_propagation_with_a_time_dependent_potential():
+    potential = so.HarmOscPot(1.0) + (lambda t: np.sin(t)) * so.LinearPotential1d(1.0)
+    grid = so.Grid1d((-15, 15), 256, potential, so.CoherentState(1, 1, 0))
+    start = grid.psi.copy()
+    prop = so.SplitOperator()
+    prop.propagate(grid, 0.01, 300)
+    prop.propagate(grid, -0.01, 300)
+    assert grid.t == pytest.approx(0.0, abs=1e-12)
+    assert np.allclose(grid.psi, start, atol=1e-10)

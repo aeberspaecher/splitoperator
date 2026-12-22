@@ -44,7 +44,7 @@ class Recorder(Analyzer):
             self._geometry = dict(geo, dim=grid.dim)
         elif geo["samples"] != self._geometry["samples"]:
             raise ValueError("all frames must come from grids of the same shape")
-        sl = (slice(None, None, self.stride),) * grid.dim
+        sl = (..., *(slice(None, None, self.stride),) * grid.dim)  # not the axis of components
         self._frames.append(np.array(grid.psi[sl], dtype=self.dtype or grid.dtype))
         self._t.append(grid.t)
 

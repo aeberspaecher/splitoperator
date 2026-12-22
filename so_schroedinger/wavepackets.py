@@ -80,7 +80,8 @@ class Gaussian1d(WavePacket):
 
     @property
     def sigma(self):
-        """Standard deviation."""
+        r"""Width $\sigma$ of $\psi$; the standard deviation of $|\psi|^2$ is
+        $\sigma/\sqrt2$."""
         return self._sigma
 
     @sigma.setter

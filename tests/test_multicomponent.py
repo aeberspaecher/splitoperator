@@ -209,3 +209,23 @@ def test_dirac_kinetic_in_2d_conserves_norm_and_energy():
     so.SplitOperator().propagate(grid, 0.01, 100)
     assert np.sum(np.abs(grid.psi) ** 2) * grid.dV == pytest.approx(1.0)
     assert grid.energy() == pytest.approx(energy, rel=1e-3)
+
+
+def test_recorder_stride_and_floquet_on_multi_component_grids():
+    potential = MatrixPotential([[0.0, 0.1], [None, 0.0]])
+    packets = [so.Gaussian1d(0, 1, 0), so.Gaussian1d(1, 1, 0)]
+    grid = MultiGrid1d((-10, 10), 64, potential, packets)
+    rec = so.Recorder(stride=2)
+    rec(grid)
+    assert np.array_equal(rec.frames[0], grid.psi[:, ::2])
+    grid = MultiGrid1d((-10, 10), 64, potential, packets, g=1.0)
+    with pytest.raises(ValueError):
+        so.floquet.floquet_states(grid, 1.0, 10)
+
+
+def test_higher_order_with_a_diverging_absorber():
+    absorber = so.ManolopoulosAbsorber1d(2.0, -40, 40)
+    potential = MatrixPotential([[0.0, 0.1], [None, 0.0]])
+    grid = MultiGrid1d((-40, 40), 512, potential, [so.Gaussian1d(0, 2, 4), None], absorber=absorber)
+    so.SplitOperator(order=4).propagate(grid, 0.01, 1500)
+    assert np.sum(grid.populations()) < 1e-3

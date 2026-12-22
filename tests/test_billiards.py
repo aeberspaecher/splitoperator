@@ -65,3 +65,16 @@ def test_boundary_husimi_of_whispering_gallery_mode():
     assert p[np.argmax(profile)] == pytest.approx(m / (k * R), abs=0.03)
     # uniform along the boundary
     assert np.ptp(H[:, np.argmax(profile)]) < 0.05
+
+
+@pytest.mark.parametrize("rho", [lambda p: 1 + 0.9 * np.cos(p), lambda p: 1 + 0.3 * np.cos(5 * p)])
+def test_rays_stay_inside_shapes_with_an_approximate_distance(rho):
+    shape = Shape.polar(rho)
+    for angle in (0.3, 1.7, 4.0):
+        points, directions = trace_rays(shape, (0.25, 0.05), angle, n_bounces=100)
+        assert np.all(np.abs(shape.signed_distance(points.T)) < 1e-8)
+        # and so do the chords between the bounces
+        for a, b in zip(points[:-1], points[1:], strict=True):
+            chord = a + np.linspace(0.01, 0.99, 50)[:, None] * (b - a)
+            assert np.all(shape.signed_distance(chord.T) < 1e-8)
+        assert np.allclose(np.hypot(*directions.T), 1.0)
