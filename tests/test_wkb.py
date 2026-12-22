@@ -56,3 +56,9 @@ def test_transmission_and_splitting():
     E0 = wkb.bohr_sommerfeld(double_well, 1, (-7, 0))[0]
     split = wkb.tunneling_splitting(double_well, E0, (-7, 7), garg=True)
     assert split == pytest.approx(exact[1] - exact[0], rel=0.03)
+
+
+def test_bohr_sommerfeld_rejects_a_divided_well():
+    # a narrow bump off the center splits the oscillator into two wells above E = 3
+    with pytest.raises(ValueError):
+        wkb.bohr_sommerfeld(lambda x: x**2 / 2 + 3 * np.exp(-(((x - 2.5) / 0.4) ** 2)), 6, (-9, 9))

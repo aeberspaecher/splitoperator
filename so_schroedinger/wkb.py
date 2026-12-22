@@ -121,6 +121,9 @@ def _well(potential, E, x_range, walls):
         raise ValueError("with walls on both sides, V must stay below E in x_range")
     if not (left < right) or V(0.5 * (left + right)) > E:
         raise ValueError(f"no single allowed interval at E = {E} in {x_range}")
+    inner = roots[(roots > left) & (roots < right)]
+    if np.any(V(0.5 * (np.concatenate(([left], inner)) + np.concatenate((inner, [right])))) > E):
+        raise ValueError(f"a barrier divides the allowed region at E = {E} in {x_range}")
     mu = (2 if walls[0] else 1) + (2 if walls[1] else 1)
     return left, right, mu
 

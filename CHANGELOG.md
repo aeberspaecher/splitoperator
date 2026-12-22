@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- `SplitOperator(order=4)` and `order=6` with `ManolopoulosAbsorber1d` gave NaN:
+  the backward substeps amplify in the absorber, which overflowed. The
+  amplification is now limited.
+- A negative real time step decreases `grid.t`. Before, the clock ran forward,
+  so backward propagation with a time-dependent potential was wrong.
+- `propagators.Lanczos` and `Magnus4` ignored absorbers without notice; they
+  now raise an error, as does `Chebyshev` for absorbers too strong for the
+  expansion.
+- `billiards.trace_rays` no longer runs through the wall of shapes with an
+  approximate distance function, such as `Shape.polar`.
+- `Recorder(stride=...)` on multi-component grids dropped components instead
+  of grid points.
+- `floquet_states` rejects multi-component grids with an interaction matrix
+  (`is_nonlinear` is now true for them).
+- `wkb.bohr_sommerfeld` raises an error if a barrier divides the well, instead
+  of integrating across it.
 - `so.traces`: Gutzwiller's trace formula. Length spectra of levels and
   resonances (`length_spectrum`), trace-formula amplitudes of periodic orbits
   (`gutzwiller_terms`) and the peaks they predict (`windowed_trace`), the

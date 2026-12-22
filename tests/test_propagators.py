@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 import so_schroedinger as so
-from so_schroedinger.propagators import Chebyshev, CrankNicolson, Lanczos
+from so_schroedinger.propagators import Chebyshev, CrankNicolson, Lanczos, Magnus4
 
 
 def coherent_error(prop, dt, duration=3.0, n=512):
@@ -74,3 +74,20 @@ def test_magnus4_is_fourth_order():
     prop = Magnus4()
     run(prop, 0.2)
     assert prop.n_hamiltonian > 0
+
+
+def test_absorbers_are_handled_or_rejected():
+    def grid(strength):
+        absorber = so.PowerAbsorber1d(12, strength, -40, 40)
+        return so.Grid1d((-40, 40), 512, so.ConstantPotential(0.0), so.Gaussian1d(0, 2, 4), absorber=absorber)
+
+    for prop in (Lanczos(), Magnus4()):
+        with pytest.raises(ValueError, match="absorber"):
+            prop.propagate(grid(1.0), 0.05, 1)
+    split, cheb = grid(5.0), grid(5.0)
+    so.SplitOperator().propagate(split, 0.005, 3000)
+    Chebyshev().propagate(cheb, 0.1, 150)
+    assert cheb.psi_norm < 0.1
+    assert np.allclose(cheb.psi, split.psi, atol=1e-4)
+    with pytest.raises(ValueError, match="too strong"):
+        Chebyshev().propagate(grid(500.0), 0.05, 1)

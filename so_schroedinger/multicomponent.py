@@ -47,6 +47,7 @@ import numpy as np
 
 from .grid import Grid1d, Grid2d
 from .potentials import ConstantPotential, Potential
+from .timeprop import _limit_growth
 
 __all__ = ["MatrixPotential", "MultiGrid1d", "MultiGrid2d", "pauli", "spin_orbit_kinetic", "dirac_kinetic"]
 
@@ -250,6 +251,11 @@ class _MultiComponent:
         r"""Total probability density $\sum_i|\psi_i|^2$."""
         return np.sum(np.abs(self._psi) ** 2, axis=0)
 
+    @property
+    def is_nonlinear(self):
+        """Whether the grid has an interaction matrix."""
+        return self.interaction is not None
+
     def component_density(self, i):
         r"""Probability density $|\psi_i|^2$ of component ``i``."""
         return np.abs(self._psi[i]) ** 2
@@ -312,27 +318,33 @@ class _MultiComponent:
         r"""$V\psi$ at the current time, e.g. for ``so.diagonalize``."""
         return np.einsum("ij...,j...->i...", self._pot, psi)
 
-    def potential_propagator(self, dt):
+    def potential_propagator(self, dt, limit_growth=False):
         r"""The matrices $e^{-iV\Delta t}$ (times the absorber factor) at all
-        grid points, shape ``grid shape + (n, n)``; cached per ``dt``."""
+        grid points, shape ``grid shape + (n, n)``; cached per ``dt``.
+        ``limit_growth`` limits the amplification by the absorber in a
+        backward substep, as in :class:`~so_schroedinger.timeprop.SplitOperator`."""
 
-        if dt not in self._propagators:
+        key = (dt, limit_growth)
+        if key not in self._propagators:
             w, vecs = np.linalg.eigh(np.moveaxis(self._pot, (0, 1), (-2, -1)))
             phases = np.exp(-1j * w * dt)
             factor = np.einsum("...ik,...k,...jk->...ij", vecs, phases, np.conj(vecs))
             if np.any(self._absorber0 != 0):
-                factor = factor * np.exp(-1j * np.asarray(self._absorber0) * dt)[..., None, None]
-            self._propagators[dt] = factor.astype(self.dtype)
-        return self._propagators[dt]
+                exponent = -1j * np.asarray(self._absorber0) * dt
+                if limit_growth:
+                    exponent = _limit_growth(exponent)
+                factor = factor * np.exp(exponent)[..., None, None]
+            self._propagators[key] = factor.astype(self.dtype)
+        return self._propagators[key]
 
-    def apply_potential_step(self, dt):
+    def apply_potential_step(self, dt, limit_growth=False):
         """Multiply psi by $e^{-iV\\Delta t}$ at each grid point; with an
         interaction matrix, between two half steps of the mean field."""
         imaginary = np.imag(dt) != 0.0
         if self.interaction is not None:
             half = self._interaction_factor(dt / 2)
             self._psi = self._psi * half
-        factor = self.potential_propagator(dt)
+        factor = self.potential_propagator(dt, limit_growth)
         self._psi = np.moveaxis(np.einsum("...ij,j...->...i", factor, self._psi), -1, 0)
         if self.interaction is not None:
             # real time: the mean field of the new densities, which makes the step symmetric;

@@ -34,12 +34,35 @@ def _normal(shape, x, y, h=1e-6):
     return gx / norm, gy / norm
 
 
+def _step_inside(shape, x, y, vx, vy, step, n=8):
+    """The step along the ray, cut back to the first wall if it leaves the
+    shape at one of n points along it."""
+
+    t = step * np.arange(1, n + 1) / n
+    outside = np.flatnonzero(shape.signed_distance((x + t * vx, y + t * vy)) >= 0)
+    if outside.size == 0:
+        return step
+    hi = t[outside[0]]
+    lo = hi - step / n
+    while hi - lo > 1e-15 * max(1.0, abs(x), abs(y)):
+        mid = 0.5 * (lo + hi)
+        if mid in (lo, hi):
+            break
+        if shape.signed_distance((np.array(x + mid * vx), np.array(y + mid * vy))) < 0:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def trace_rays(shape, start, angle, n_bounces, tol=1e-10, safety=0.9, max_steps=100_000):
     r"""Follow a classical ray in a billiard with specular reflections.
 
     The ray is advanced by sphere tracing: each step is ``safety`` times the
-    distance to the boundary, which the signed distance function bounds from
-    below, so it never jumps over a wall.
+    signed distance to the boundary. For shapes with an approximate distance
+    (e.g. :meth:`~so_schroedinger.shapes.Shape.polar`), which can be larger
+    than the true one, points along the step are checked, and a step that
+    leaves the shape is cut back to the wall by bisection.
 
     Parameters
     ----------
@@ -72,7 +95,8 @@ def trace_rays(shape, start, angle, n_bounces, tol=1e-10, safety=0.9, max_steps=
             d = float(shape.signed_distance((np.array(x), np.array(y))))
             if -d < tol:
                 break
-            x, y = x + safety * (-d) * vx, y + safety * (-d) * vy
+            step = _step_inside(shape, x, y, vx, vy, safety * (-d))
+            x, y = x + step * vx, y + step * vy
         else:
             raise RuntimeError("ray did not reach a wall; is the shape closed?")
         # step back onto the boundary from just inside and reflect

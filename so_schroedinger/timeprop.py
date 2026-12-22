@@ -52,7 +52,13 @@ class SplitOperator(Propagator):
     $c_j$ are negative, so the substeps briefly go back in time; this is
     harmless in real time but not in imaginary time, where a backward
     kinetic step amplifies high momenta, so higher orders need a real
-    $\Delta t$.
+    $\Delta t$. An absorber also amplifies in the backward substeps. Where it is
+    so strong that a substep would amplify by more than $e^{0.3}$ (such as near
+    the divergence of ``ManolopoulosAbsorber1d``), the amplification is
+    limited to that factor, which only makes the absorber stronger there.
+
+    A negative real $\Delta t$ propagates backward in time, and ``grid.t``
+    decreases.
 
     A time step with negative imaginary part, $\Delta t = -i\tau$, performs
     imaginary time evolution, which relaxes to the ground state.
@@ -110,7 +116,7 @@ class SplitOperator(Propagator):
         self.workers = workers
         self.ground_state_energy = None
         self._kin_cache = (None, {})  # (k_squared array, {dt: exp(-i k^2 dt/2)})
-        self._pot_cache = (None, {})  # (V array, {dt: exp(-i V dt)})
+        self._pot_cache = (None, {})  # (V array, {(dt, limit_growth): exp(-i V dt)})
         self._lz_cache = (None, 0.0, {})  # (X array, rotation coefficient, {dt: factors})
 
     def step(self, grid, dt):
@@ -169,7 +175,8 @@ class SplitOperator(Propagator):
             raise ValueError(f"order={self.order} needs a real time step")
         if self.damping and np.imag(dt) != 0.0:
             raise ValueError("damping needs a real time step")
-        t_step = np.abs(dt)  # the abs() call is needed for imaginary time evolution
+        # real steps keep their sign (backward propagation); in imaginary time, grid.t counts |dt|
+        t_step = np.real(dt) if np.imag(dt) == 0.0 else np.abs(dt)
         if self.damping:
             dt = np.real(dt) * (1.0 - 1j * self.damping)
         norm_before = grid.psi_norm
@@ -189,7 +196,8 @@ class SplitOperator(Propagator):
             if grid.update_pot:
                 grid.update_potential(grid.t)
             c_next = coeffs[(i + 1) % m] if i < n * m - 1 else 0.0
-            self._apply_potential_part(grid, (c + c_next) * dt / 2.0)
+            weight = (c + c_next) / 2.0
+            self._apply_potential_part(grid, weight * dt, limit_growth=weight < 0.0)
         self._stepcount += n
 
         # estimate ground state energy in case of imaginary time evolution:
@@ -205,13 +213,15 @@ class SplitOperator(Propagator):
         if self._renormalize_every and self._stepcount % self._renormalize_every == 0:
             grid.renormalize_psi()
 
-    def _apply_potential_part(self, grid, dt):
+    def _apply_potential_part(self, grid, dt, limit_growth=False):
         """Apply potential energy operator part of the propagator in position
-        space (where the position operator is diagonal).
+        space (where the position operator is diagonal). ``limit_growth`` is
+        set in the backward substeps of the higher orders, see
+        :func:`_limit_growth`.
         """
 
         if getattr(grid, "n_components", 1) > 1:
-            grid.apply_potential_step(dt)
+            grid.apply_potential_step(dt, limit_growth=limit_growth)
             return
         if grid.is_nonlinear:
             # Gross-Pitaevskii: |psi| does not change in this step, so the
@@ -222,15 +232,22 @@ class SplitOperator(Propagator):
             if np.imag(dt) != 0.0:
                 rho /= xp.sum(rho) * grid.dV
             potential = grid.V + (grid.g * rho if not grid.mean_field else grid.mean_field_potential(rho))
-            grid.psi *= xp.exp(-1j * potential * dt).astype(grid.dtype, copy=False)
+            exponent = -1j * potential * dt
+            if limit_growth:
+                exponent = _limit_growth(exponent, xp)
+            grid.psi *= xp.exp(exponent).astype(grid.dtype, copy=False)
             return
         V, factors = self._pot_cache
         if V is not grid.V:  # the grid creates a new array on each update
             factors = {}
             self._pot_cache = (grid.V, factors)
-        if dt not in factors:
-            factors[dt] = grid.xp.exp(-1j * grid.V * dt).astype(grid.dtype, copy=False)
-        grid.psi *= factors[dt]
+        key = (dt, limit_growth)
+        if key not in factors:
+            exponent = -1j * grid.V * dt
+            if limit_growth:
+                exponent = _limit_growth(exponent, grid.xp)
+            factors[key] = grid.xp.exp(exponent).astype(grid.dtype, copy=False)
+        grid.psi *= factors[key]
 
     def _apply_kinetic_part(self, grid, dt):
         """Apply kinetic energy operator part of the propagation.
@@ -286,6 +303,16 @@ class SplitOperator(Propagator):
         psi = ifft(half_x * fft(grid.psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
         psi = ifft(full_y * fft(psi, axis=-1, workers=workers), axis=-1, workers=workers, overwrite_x=True)
         grid._psi = ifft(half_x * fft(psi, axis=-2, workers=workers), axis=-2, workers=workers, overwrite_x=True)
+
+
+def _limit_growth(exponent, xp=np):
+    """Limit the real part of ``exponent`` to 0.3. In a backward substep an
+    absorber gives exp(+eta |dt|), which overflows where eta is large.
+
+    The limit is empirical: with 1, order 6 is unstable for some time steps;
+    below 0.1, the absorption differs from that of order 2."""
+
+    return xp.minimum(exponent.real, 0.3) + 1j * exponent.imag
 
 
 def _triple_jump(order):

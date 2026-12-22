@@ -77,10 +77,11 @@ def contact(g, width):
 class ProductState(WavePacket):
     r"""Two particles in the states $\phi_a$ and $\phi_b$:
     $\phi_a(x_1)\phi_b(x_2)$, or with ``exchange=+1`` (bosons) or ``-1``
-    (fermions) the normalized (anti)symmetrized
+    (fermions) the (anti)symmetrized
     $[\phi_a(x_1)\phi_b(x_2) \pm \phi_b(x_1)\phi_a(x_2)]/\sqrt2$, which is
-    exact for orthogonal $\phi_a$, $\phi_b$ and renormalized by the grid
-    otherwise."""
+    normalized for orthogonal $\phi_a$, $\phi_b$. If they overlap, the norm
+    is $\sqrt{1 \pm |\langle\phi_a|\phi_b\rangle|^2}$: call
+    ``grid.renormalize_psi()`` after creating the grid."""
 
     def __init__(self, a, b, exchange=0):
         """Create a two-particle product state.
