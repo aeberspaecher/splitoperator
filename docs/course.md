@@ -15,9 +15,10 @@ quantum mechanics and know some Python and NumPy.
 
 Every notebook follows the same teaching template: it starts with learning
 goals, prerequisites and the API it uses, explains its numerical choices,
-links its chapter of the lecture notes, asks the core labs'
-students to predict the outcome before the key runs (with the answer
-folded), and ends with exercises (solutions folded) and a summary.
+links its chapter of the lecture notes, and ends with exercises
+(solutions folded) and a summary. The notebooks of the core labs also ask
+students to predict the outcome before the key runs, with the answer
+folded.
 
 The [lecture notes and slides](lecture_notes.md) follow the same 14
 weeks: *Quantum Mechanics in Motion*
