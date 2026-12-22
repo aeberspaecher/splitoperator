@@ -16,6 +16,19 @@
   {\small Notes: Chapter 7. Lab: notebooks \nb{04}, \nb{07}, \nb{34}, \nb{05}, \nb{19}, \nb{20}, \nb{13}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 6: quantum and classical motion agree until structures reach $\hbar$.
+  \medskip
+
+  Today: two settings where they disagree spectacularly.
+  \begin{itemize}
+    \item \alert{disorder}: a random potential scatters a wave many times. Interference of the scattered waves can stop it completely (Anderson localization), even where a classical particle would pass
+    \item \alert{chaos}: in a billiard whose classical orbits are chaotic, the eigenstates and their energies carry fingerprints of the chaos: scars and level repulsion
+  \end{itemize}
+  \medskip
+  Both are about many paths that interfere; both show up in a simple propagation on a grid.
+\end{frame}
+
 \begin{frame}{Branched flow and localization}
   \centering
   \includegraphics[width=0.9\linewidth]{ch07_disorder}
@@ -42,6 +55,21 @@
       \]
     \item cold atoms in speckle \parencite{Billy2008} and quasi-periodic lattices \parencite{Roati2008}, 2008
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Why a weak random potential stops a wave}
+Picture a wave of momentum $k$ in a weak random potential.
+  \begin{enumerate}
+    \item each region reflects a little of the wave; only Fourier components of $V$ at $2k$ can reflect momentum $k$ into $-k$
+    \item in 1d every reflected wave has only one way back: the reflections from all regions interfere
+    \item averaged over disorder, the reflections add up: the transmission falls exponentially with the length, $T \sim \ee^{-L/\xi}$
+    \item a packet therefore stops spreading and keeps exponential tails $\abs\psi^2 \sim \ee^{-\abs x/\xi}$
+  \end{enumerate}
+  Born approximation for weak disorder with power spectrum $S(q)$:
+  \[
+    \frac1\xi = \frac{S(2k)}{2k^2}
+  \]
+  For a smooth potential $S(2k)$ falls fast with $k$, so $\xi$ grows very fast with energy.
 \end{frame}
 
 \begin{frame}{Coherent backscattering}
@@ -75,18 +103,54 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Fingerprints of chaos in a spectrum}
+\begin{itemize}
+    \item \alert{integrable} billiard (rectangle, circle): levels from independent quantum numbers are uncorrelated.
+      Their spacings follow a Poisson distribution, $P(s) = \ee^{-s}$: small spacings are common
+    \item \alert{chaotic} billiard (stadium): no quantum numbers; levels repel each other.
+      Spacings follow the Wigner surmise, $P(s) = \frac{\pi s}{2}\ee^{-\pi s^2/4}$: $P(0) = 0$
+    \item \alert{scars}: some eigenstates have enhanced density along unstable periodic orbits, where random-wave models predict speckle
+  \end{itemize}
+  \begin{block}{How to see them on a grid}
+    Launch a packet, record $C(t)$: returns at multiples of the orbit's period show as a modulation of the spectrum.
+    Filter $\psi(x, t)$ at a peak: the eigenstate, often scarred.
+  \end{block}
+\end{frame}
+
 \figframe{Localization as a movie}{ch07_anderson}{In weak disorder a packet starts to spread, then stops: exponential tails.}
 
 \figframe{Regular and chaotic billiards}{ch07_stadium}{Circle: ordered pattern, empty centre. Stadium: speckle everywhere within a few bounces.}
 
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A wave's energy is twice the typical height of the random hills. Does it localize in 1d?
+      \pause\\ \alert{Yes: in 1d any disorder localizes, here with a long but finite $\xi$.}\pause
+    \item Level spacings of a billiard show $P(s) \to 0$ for $s \to 0$. Integrable or chaotic?
+      \pause\\ \alert{Chaotic: level repulsion.}\pause
+    \item What does a magnetic field do to the coherent backscattering peak?
+      \pause\\ \alert{It destroys it: time-reversed paths pick up opposite Aharonov--Bohm phases.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A smooth random potential focuses waves into branches at a distance set by the first caustics.
+    \item In 1d, multiple reflections in any disorder localize a wave with exponential tails; $\xi$ follows the Born formula $S(2k)/2k^2$.
+    \item Coherent backscattering doubles the probability to return to the initial momentum, through interference of time-reversed paths.
+    \item Chaotic billiards show level repulsion (Wigner statistics), integrable ones Poisson statistics.
+    \item Unstable periodic orbits scar eigenstates and modulate spectra; periodic orbit theory makes this quantitative.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Lab}
   \begin{computeblock}
-    \begin{itemize}
-      \item \Notebook{04}: branched flow vs.\ rays; branching length
-      \item \Notebook{07}: localization lengths vs.\ the Born formula
-      \item \Notebook{34}: backscattering peak, killed by a magnetic field
-      \item Notebooks \nb{05}, \nb{19}, \nb{20}: scars, Husimi sections, level statistics
-      \item \Notebook{13}: modes and far field of the limaçon
+    \begin{itemize}\small
+      \item Notebook 04: branched flow vs.\ rays; branching length
+      \item Notebook 07: localization lengths vs.\ the Born formula
+      \item Notebook 34: backscattering peak, killed by a magnetic field
+      \item Notebooks 05, 19, 20: scars, Husimi sections, level statistics
+      \item Notebook 13: modes and far field of the limaçon
+      \item Further: notebooks 55 (three-disk scattering) and 56 (periodic orbits and the trace formula)
     \end{itemize}
   \end{computeblock}
 \end{frame}

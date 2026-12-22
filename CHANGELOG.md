@@ -260,6 +260,17 @@
   transmitted. The lecture notes and slides point to notebooks 49 to 53,
   list the new modules in appendix C, and describe notebooks 25, 29 and 18
   as they are. The README lists all 53 notebooks and all modules.
+- Notebook 57: superfluid flow past an obstacle. Landau's criterion, the
+  drag on an obstacle dragged through a uniform 2d condensate, the critical
+  velocity near 0.35 c where vortex pairs are shed, and the local flow at the
+  obstacle's flanks that explains it.
+- Every notebook links its chapters of the lecture notes (the template test
+  checks it), and the notebooks of the core labs ask students to predict the
+  outcome before the key runs, with folded answers.
+- Slides: every deck now has a recap of where the course stands, two
+  derivation or worked-example frames, check-yourself questions and a
+  summary. The lecture notes describe Landau's criterion in practice and
+  point to notebooks 54 to 57.
 
 ## 0.5.0
 

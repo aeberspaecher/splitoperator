@@ -17,6 +17,18 @@
   {\small Notes: Chapter 11. Lab: notebooks \nb{21}, \nb{38}, \nb{47}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 8--10: perturbations that are weak, slow or periodic.
+  \medskip
+
+  Today: a perturbation that is periodic and \alert{strong}. A laser field comparable to the field that binds an electron.
+  \begin{itemize}
+    \item perturbation theory fails: the electron is torn out, accelerated and driven back to its ion
+    \item a three-step classical picture explains the result: high harmonics with a sharp cutoff, and fast photoelectrons
+    \item a 1d model atom on a grid reproduces it quantitatively
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Scales and regimes}
   Laser field $F$, frequency $\omega$, ionization potential $I_\mathrm p$ (atomic units):
   \[
@@ -30,6 +42,19 @@
       $\Gamma \propto \exp\!\left(-\frac{2(2I_\mathrm p)^{3/2}}{3F}\right)$ \parencite{ADK1986}
     \item \SI{e14}{W/cm^2} at \SI{800}{nm}: $U_\mathrm p \approx \SI{6}{eV}$,
       quiver amplitude $F/\omega^2 \approx \SI{16}{\au}$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Multiphoton or tunneling?}
+Two time scales compete: the period of the light and the time the electron needs to tunnel through the barrier
+  formed by the atom and the field.
+  \[
+    \gamma = \sqrt{\frac{I_p}{2U_p}}
+  \]
+  \begin{itemize}
+    \item $\gamma \gg 1$ (weak field, short wavelength): \alert{multiphoton} ionization, rate $\propto I^n$ with $n = \lceil I_p/\omega\rceil$
+    \item $\gamma \ll 1$ (strong field, long wavelength): \alert{tunnel} ionization; the field bends the potential so far that the electron tunnels out near each crest
+    \item 800\,nm at $10^{14}$\,W/cm$^2$ on hydrogen: $U_p = 6$\,eV, $\gamma \approx 1$, in between
   \end{itemize}
 \end{frame}
 
@@ -74,6 +99,23 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Where $3.17\,U_p$ comes from}
+A free electron in $E(t) = E_0\cos\omega t$, released at rest at $x = 0$ at time $t_0$:
+  \[
+    v(t) = -\frac{E_0}{\omega}\left(\sin\omega t - \sin\omega t_0\right) ,\qquad
+    U_p = \frac{E_0^2}{4\omega^2}
+  \]
+  \begin{enumerate}
+    \item integrate $x(t)$ and find the first return $x(t_1) = 0$, if there is one
+    \item the kinetic energy at return is $\frac12 v(t_1)^2$; maximize over $t_0$
+    \item the maximum is $3.17\,U_p$, for release slightly after a field crest
+    \item recombination emits a photon $\omega_\mathrm{max} = I_p + 3.17\,U_p$: the harmonic cutoff
+  \end{enumerate}
+  \medskip
+  $U_p \propto I\lambda^2$: doubling the wavelength at fixed intensity moves the cutoff four times further.
+  Electrons that rescatter instead of recombining reach $10\,U_p$ (ATI plateau).
+\end{frame}
+
 \begin{frame}{Above-threshold ionization}
   \[
     E_n = n\omega - I_\mathrm p - U_\mathrm p\qquad\text{\parencite{Agostini1979}}
@@ -114,6 +156,27 @@
 \end{frame}
 
 \figframe{Electrons torn out and driven back}{ch11_ionization}{Bursts every half cycle, return and interference; return energies peak at $3.17\,U_\mathrm p$.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item The intensity goes up by half. Where does the harmonic cutoff go?
+      \pause\\ \alert{$U_p \propto I$: the cutoff $I_p + 3.17U_p$ moves up by half of $3.17U_p$ (harmonic 21 to 27 in the notebook).}\pause
+    \item Why does a circularly polarized field not produce high harmonics?
+      \pause\\ \alert{The electron never returns to its ion, so it cannot recombine.}\pause
+    \item Why are only odd harmonics emitted by an atom in a long pulse?
+      \pause\\ \alert{Inversion symmetry: the response repeats every half cycle with opposite sign.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item In a strong field the electron tunnels out near a field crest, is accelerated, and may return to its ion.
+    \item Recombination emits harmonics up to $I_p + 3.17\,U_p$; rescattering gives photoelectrons up to $10\,U_p$.
+    \item The Keldysh parameter $\gamma$ separates multiphoton from tunnel ionization.
+    \item A Gabor transform of the dipole acceleration shows the short and long trajectories of the three-step model.
+    \item Rydberg wave packets move like classical Kepler orbits and ionize in static fields through the Stark map.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

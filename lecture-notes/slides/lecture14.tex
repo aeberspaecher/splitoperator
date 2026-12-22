@@ -17,6 +17,18 @@
   {\small Notes: Chapter 14. Lab: notebooks \nb{22}, \nb{24}, \nb{35}, \nb{39}, \nb{41}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 13: two particles, exactly. For $10^5$ atoms in a condensate that is impossible, and unnecessary.
+  \medskip
+
+  Today: when all atoms share one state, a single wavefunction describes them, with an interaction term $g\abs\psi^2$.
+  \begin{itemize}
+    \item the Gross--Pitaevskii equation is a \alert{nonlinear} Schrödinger equation
+    \item the split-operator method handles the nonlinearity exactly in the potential step
+    \item new phenomena: Thomas--Fermi profiles, solitons, quantized vortices, superfluid flow
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The Gross--Pitaevskii equation}
   \parencite{Gross1961,Pitaevskii1961,Dalfovo1999}
   \[
@@ -31,6 +43,22 @@
     \item split operator: $g\abs\psi^2$ in the potential step
       \parencite{Bao2003}; stable for $\dt \lesssim 2\pi/k_\mathrm{max}^2$
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Why the nonlinear step is exact}
+The potential step of the split-operator method solves $\ii\partial_t\psi = (V + g\abs\psi^2)\psi$ for one time step.
+  \begin{itemize}
+    \item this equation does not change $\abs\psi$: $\partial_t\abs\psi^2 = 0$
+    \item so $V + g\abs\psi^2$ is constant during the step, and the exact solution is
+      \[
+        \psi \to \ee^{-\ii(V + g\abs\psi^2)\dt}\,\psi
+      \]
+    \item the kinetic step is unchanged; the scheme stays second order and conserves the norm
+  \end{itemize}
+  \begin{block}{Scales}
+    Healing length $\xi = 1/\sqrt{gn}$: the size of a vortex core and of a soliton.
+    Speed of sound $c = \sqrt{gn}$. Chemical potential $\mu = gn$ in a uniform condensate.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Ground states and solitons}
@@ -82,6 +110,18 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Superfluid flow past an obstacle}
+Landau: an obstacle can only lose energy to excitations with $\eps(k) \le vk$. For Bogoliubov excitations this needs $v \ge c$.
+  \begin{itemize}
+    \item but an obstacle pushes the fluid aside: the flow at its flanks is about twice as fast as far away
+    \item and the density there is lowered, so the \alert{local} speed of sound $\sqrt{gn(\vec r)}$ is smaller
+    \item superfluidity breaks down where the local flow first reaches the local speed of sound
+  \end{itemize}
+  \medskip
+  Result for an impenetrable obstacle in 2d: drag sets in near $0.35$--$0.4\,c$, and above it vortex--antivortex pairs are shed, each carrying momentum away \parencite{Frisch1992,Neely2010}.
+  Notebook 57 measures the drag and finds the threshold.
+\end{frame}
+
 \begin{frame}{Mixtures, junctions, dipoles}
   \[
     \ii\partial_t\psi_j = \left[-\tfrac12\nabla^2 + V_j + g_{jj}\abs{\psi_j}^2
@@ -100,6 +140,27 @@
 
 \figframe{A vortex lattice}{ch14_vortex_lattice}{Spin the trap faster and quantized vortices enter and crystallize into a triangular lattice.}
 
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A dark soliton sits off-centre in a trap of frequency $\omega$. At what frequency does it oscillate?
+      \pause\\ \alert{$\omega/\sqrt2$: it moves like a particle with negative mass.}\pause
+    \item Why can the condensate's flow only rotate through vortices?
+      \pause\\ \alert{$\vec v = \nabla S$ is irrotational wherever $\psi \ne 0$; circulation needs a node, around which $S$ winds by $2\pi\ell$.}\pause
+    \item An obstacle moves at $0.6\,c$ through a condensate. Does it feel drag?
+      \pause\\ \alert{Yes: it sheds vortex pairs, although it moves slower than sound.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A condensate is one wavefunction with the nonlinear term $g\abs\psi^2$; the split-operator step treats it exactly.
+    \item Strong repulsion gives the Thomas--Fermi profile $n = (\mu - V)/g$ in the bulk.
+    \item Solitons keep their shape because dispersion and nonlinearity balance; dark solitons oscillate at $\omega/\sqrt2$ in a trap.
+    \item Superfluid flow is irrotational; rotation enters through quantized vortices, which form lattices in rotating traps.
+    \item Landau's critical velocity is $c$, but real obstacles shed vortex pairs well below it, where the local flow at their flanks becomes supersonic.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Lab}
   \begin{computeblock}
     \begin{itemize}
@@ -107,6 +168,7 @@
       \item \Notebook{24}, \notebook{35}: vortex lattice in a rotating trap; stirring with a laser beam
       \item \Notebook{39}: mixtures, domains, internal Josephson junction
       \item \Notebook{41}: dipolar condensates, rotons, droplets
+      \item \Notebook{57}: an obstacle in a superfluid: drag, critical velocity, vortex pairs
     \end{itemize}
     Try: drag a narrow barrier through a 1D condensate below and above the sound speed.
   \end{computeblock}

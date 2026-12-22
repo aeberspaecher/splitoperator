@@ -18,6 +18,21 @@
   {\small Notes: Chapter 2. Lab: \notebook{43}, \notebook{12}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 1: $\psi(t) = \ee^{-\ii\Ham t}\psi(0)$, solved exactly for the free particle and the oscillator.
+  \medskip
+
+  For any other potential we need a computer. Three questions:
+  \begin{enumerate}
+    \item how to store $\psi(x)$: a grid, and how fine
+    \item how to apply $\ee^{-\ii\Ham\dt}$ when $\Ham = T + V$ and $T$ and $V$ do not commute
+    \item what to do at the edges of a finite box
+  \end{enumerate}
+  \medskip
+  The answer of this course: a Fourier grid, the split-operator method, and absorbing potentials.
+  Every notebook uses them.
+\end{frame}
+
 \begin{frame}{A grid is a rectangle in phase space}
   \begin{columns}[c]
     \begin{column}{0.55\textwidth}
@@ -42,6 +57,20 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Choosing the grid: a worked example}
+A Gaussian with $\Delta x = 1$ and $p_0 = 3$ runs for $t = 10$.
+  \begin{itemize}
+    \item \alert{momenta}: $\Delta p = 1/(2\Delta x) = 0.5$, so $\abs p \lesssim p_0 + 6\Delta p = 6$.
+      The grid must reach $k_\mathrm{max} = \pi/\dx > 6$, so $\dx < 0.5$.
+    \item \alert{box}: the centre moves $p_0t = 30$, the width grows to $\approx 5$.
+      A box from $-20$ to $60$ holds it, $L = 80$.
+    \item \alert{points}: $N = L/\dx = 160$; round up to $N = 256$ for comfort.
+    \item \alert{time step}: the largest phase per step is $k_\mathrm{max}^2\dt/2$; to follow the packet accurately keep $p^2\dt/2 \ll 1$ for the momenta that matter.
+  \end{itemize}
+  \medskip
+  Number of points $=$ area of the phase-space rectangle $L \times 2k_\mathrm{max}$ divided by $2\pi$.
 \end{frame}
 
 \begin{frame}{Why Fourier: spectral accuracy}
@@ -72,6 +101,24 @@
     symmetric $\Rightarrow$ only odd powers in the exponent $\Rightarrow$ second order
     \parencite{Strang1968,FeitFleck1982}
   \end{block}
+\end{frame}
+
+\begin{frame}{Where the splitting error comes from}
+For two operators that do not commute, $\ee^{A + B} \ne \ee^A\ee^B$. Baker--Campbell--Hausdorff:
+  \[
+    \ee^{A}\ee^{B} = \ee^{A + B + \frac12[A, B] + \dots}
+  \]
+  With $A = -\ii V\dt/2$, $B = -\ii T\dt$ and the symmetric product:
+  \[
+    \ee^{-\ii V\dt/2}\,\ee^{-\ii T\dt}\,\ee^{-\ii V\dt/2}
+    = \ee^{-\ii\Ham\dt + O(\dt^3)}
+  \]
+  \begin{itemize}
+    \item the $\frac12[A, B]$ terms of the two halves cancel by symmetry: the error per step is $O(\dt^3)$
+    \item after $t/\dt$ steps the error is $O(\dt^2)$: a \alert{second-order} method
+    \item the error terms are nested commutators $[T, [T, V]]$, $[V, [V, T]]$: they grow with large momenta and with steep potentials
+    \item each factor is unitary, so the norm is conserved exactly, whatever $\dt$
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Properties of the Strang step}
@@ -166,6 +213,27 @@
 \end{frame}
 
 \figframe{The grid is a periodic world}{ch02_grids}{Without absorbers, waves come back around the box; momenta wrap at $\pm\pi/\dx$.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item Halving $\dt$ reduces the error of the Strang splitting by what factor?
+      \pause\\ \alert{By 4: the method is second order. A fourth-order composition gains 16.}\pause
+    \item A packet has momenta up to $k = 10$. What is the largest $\dx$ that still represents it?
+      \pause\\ \alert{$\dx < \pi/10 \approx 0.3$; otherwise the high momenta alias to wrong ones.}\pause
+    \item Why does the grid need absorbing boundaries?
+      \pause\\ \alert{It is periodic: what leaves on the right comes back on the left and interferes with itself.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A grid with spacing $\dx$ and length $L$ represents momenta $\abs k < \pi/\dx$ with spacing $2\pi/L$: it is a rectangle in phase space.
+    \item On a Fourier grid the kinetic energy is exact for every grid momentum; derivatives converge faster than any power of $\dx$.
+    \item The Strang step $\ee^{-\ii V\dt/2}\ee^{-\ii T\dt}\ee^{-\ii V\dt/2}$ is unitary and second order; compositions give orders 4 and 6.
+    \item Absorbing potentials or masks remove what leaves the box before the periodic grid brings it back.
+    \item Chebyshev and Lanczos are exact for time-independent $\Ham$ but pay for the whole spectral range of the grid.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

@@ -16,6 +16,19 @@
   {\small Notes: Chapter 4. Lab: \notebook{02}, \notebook{14}, \notebook{44}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 1--3: free motion, the numerical tools, and spectra of bound states.
+  \medskip
+
+  Today: states that are \alert{not} bound. A particle comes in, interacts and leaves, and we ask what fraction went where,
+  and when. Two complementary pictures:
+  \begin{itemize}
+    \item \alert{stationary}: plane waves at a fixed energy, reflection and transmission amplitudes $r(E)$, $t(E)$
+    \item \alert{time-dependent}: a packet that hits the barrier, splits and runs off; this is what an experiment does
+  \end{itemize}
+  The link: a packet is a superposition of energies, and each energy is transmitted with its own $T(E)$.
+\end{frame}
+
 \begin{frame}{Packets and stationary states}
   \[
     \phi_k(x) = \begin{cases}\ee^{\ii kx} + r\,\ee^{-\ii kx} & x \to -\infty\\ t\,\ee^{\ii kx} & x \to +\infty\end{cases}
@@ -30,6 +43,21 @@
     \item on the grid: $P_T = \int_0^\infty j(x_d, t)\,\dd t$ with an absorber behind $x_d$
     \item Fourier transform of $\psi(x_d, t)$ $\Rightarrow$ $T(E)$ for all energies of the packet in one run
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Why a barrier filters energies}
+A packet with mean energy $E_0$ and spread $\Delta E$ contains energies above and below $E_0$.
+  \begin{itemize}
+    \item below the barrier top $T(E) \sim \ee^{-2\kappa(E)a}$ grows steeply with $E$
+    \item so the transmitted part is dominated by the \alert{fast} components of the packet
+    \item the transmitted packet has a higher mean energy than the incoming one, the reflected one a lower
+  \end{itemize}
+  \medskip
+  Example: $E_0 = 0.6\,V_0$, $V_0 = 1$, $a = 2$. The plane-wave value is $T(E_0) \approx 0.1$; the packet average
+  $\int\abs{a(k)}^2T\,\dd k$ is larger, because the high-energy tail counts more.
+  \medskip
+
+  Consequence for tunneling times: the transmitted peak can appear \emph{earlier} than for free motion, without anything moving faster than the packet's own components.
 \end{frame}
 
 \begin{frame}{A packet on a barrier}
@@ -49,6 +77,26 @@
     \item WKB: $T \approx \exp(-2\int\sqrt{2(V - E)}\,\dd x)$ ---
       $\alpha$ decay (Gamow), field emission, tunnel ionization (Lecture 11)
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Deriving the barrier transmission}
+Rectangular barrier of height $V_0$ on $0 < x < a$, energy $E = k^2/2 < V_0$, $\kappa = \sqrt{2(V_0 - E)}$:
+  \[
+    \phi(x) = \begin{cases}
+      \ee^{\ii kx} + r\ee^{-\ii kx} & x < 0\\
+      A\ee^{\kappa x} + B\ee^{-\kappa x} & 0 < x < a\\
+      t\,\ee^{\ii kx} & x > a
+    \end{cases}
+  \]
+  \begin{itemize}
+    \item match $\phi$ and $\phi'$ at $x = 0$ and $x = a$: four linear equations for $r, A, B, t$
+    \item solving them gives $T = \abs t^2$ on the previous slide
+    \item thick barrier, $\kappa a \gg 1$: $T \approx \frac{16E(V_0 - E)}{V_0^2}\,\ee^{-2\kappa a}$
+  \end{itemize}
+  \begin{block}{Intuition}
+    Inside the barrier the wave decays like $\ee^{-\kappa x}$; the amplitude that reaches the far side is $\ee^{-\kappa a}$, the probability its square.
+    Exponentially sensitive to the width and to $\sqrt{V_0 - E}$.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Resonances}
@@ -88,12 +136,33 @@
 
 \figframe{Two surprises}{ch04_surprises}{Particles bounce off a cliff; two walls together become transparent at resonance.}
 
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A barrier transmits $10^{-4}$. You double its width. Roughly what is $T$ now?
+      \pause\\ \alert{About $10^{-8}$: $T \sim \ee^{-2\kappa a}$, so doubling $a$ squares $T$.}\pause
+    \item Can a barrier transmit everything at an energy below its top?
+      \pause\\ \alert{A single barrier cannot, but two barriers can: at a quasi-bound state between them $T = 1$ (resonant tunneling).}\pause
+    \item Is the transmitted packet faster or slower than the incoming one?
+      \pause\\ \alert{Faster: $T(E)$ grows with $E$, so the barrier passes the fast components better.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A packet is a superposition of energies; its transmission is $T(E)$ averaged over its energy distribution.
+    \item Below the top, $T \sim \ee^{-2\kappa a}$: exponentially sensitive to the width and the height of the barrier.
+    \item The flux through a detector over time gives the transmission; its Fourier transform gives $T(E)$ at all energies in one run.
+    \item Resonances are quasi-bound states with lifetime $1/\Gamma$; they appear as Lorentzian peaks of width $\Gamma$ in $T(E)$.
+    \item Tunneling time has several operational definitions; the Hartman effect shows that a phase time is not a travel time.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Lab}
   \begin{computeblock}
-    \begin{itemize}
-      \item \Notebook{02}: a packet through a barrier; transmission from the current
-      \item \Notebook{14}: transmission spectra of single and double barriers from one run
-      \item \Notebook{44}: phase times, Hartman, Larmor clock, Ramsauer, Goos--Hänchen
+    \begin{itemize}\small
+      \item Notebook 02: a packet through a barrier; transmission from the current
+      \item Notebook 14: transmission spectra of single and double barriers from one run
+      \item Notebook 44: phase times, Hartman, Larmor clock, Ramsauer, Goos--Hänchen
       \item Further: notebooks 49 (S-matrices, H + H$_2$) and 53 (photodissociation)
       \item Make the double barrier asymmetric: what happens to the peak transmission?
     \end{itemize}

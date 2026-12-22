@@ -13,7 +13,10 @@ notebooks, further reading and problems.
 
 ## Slides
 
-One deck per lecture (16:9 PDF), with the figures of the notes.
+One deck per lecture (16:9 PDF), with the figures of the notes. Each deck
+starts with where the course stands, works through the key derivations
+step by step, and ends with check-yourself questions (answers revealed one
+by one), a summary and the lab.
 
 | Lecture | Topic | Slides |
 |---|---|---|

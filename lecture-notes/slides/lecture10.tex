@@ -17,6 +17,19 @@
   {\small Notes: Chapter 10. Lab: notebooks \nb{30}, \nb{17}, \nb{15}, \nb{10}, \nb{46}, \nb{31}, \nb{32}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 8--9: weak and slow perturbations.
+  \medskip
+
+  Today: perturbations that are \alert{periodic}, $\Ham(t + T) = \Ham(t)$. Neither weak nor slow, but repeated.
+  \begin{itemize}
+    \item Floquet's theorem: the one-period propagator has eigenstates, with quasienergies
+    \item a fast drive can freeze tunneling or stabilize an inverted pendulum
+    \item a constant force on a lattice makes a particle oscillate instead of accelerate
+    \item periodic kicks make a classically chaotic system that quantum mechanics localizes
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Floquet theory}
   $\Ham(t + T) = \Ham(t)$ \parencite{Shirley1965}:
   \[
@@ -30,6 +43,19 @@
       \parencite{GoldmanDalibard2014,Eckardt2017}
     \item Floquet engineering: design $\Ham_\mathrm{eff}$ by the drive
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Quasienergies from one period}
+Let $\Uop(T)$ be the propagator over one period. Because $\Ham$ repeats, $\Uop(nT) = \Uop(T)^n$.
+  \begin{itemize}
+    \item diagonalize: $\Uop(T)\ket{u_n} = \ee^{-\ii\eps_nT}\ket{u_n}$, with \alert{quasienergies} $\eps_n$ defined modulo $2\pi/T$
+    \item stroboscopically, a Floquet state behaves like a stationary state: $\ket{\psi(nT)} = \ee^{-\ii\eps_n nT}\ket{u_n}$
+    \item between the stroboscopic times it wiggles with the drive (micromotion)
+  \end{itemize}
+  \begin{block}{Computing them}
+    Propagate a set of basis states over one period with the split-operator method, form the matrix
+    $\matrixel{b_m}{\Uop(T)}{b_n}$ and diagonalize it. The quasienergies tell you everything about the long-time dynamics.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Coherent destruction of tunneling and Kapitza}
@@ -71,6 +97,21 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Why a particle in a tilted lattice oscillates}
+A force $F$ on a particle in a lattice of period $a$:
+  \begin{enumerate}
+    \item the quasimomentum grows linearly, $\hbar\dot q = -F$, like a free particle
+    \item but the energy is periodic in $q$: the band $E(q)$, of width $W$
+    \item velocity $v = \partial E/\partial q$ changes sign when $q$ crosses the zone: Bragg reflection
+    \item so $x$ oscillates with amplitude $W/F$ and period $T_B = 2\pi/(Fa)$
+  \end{enumerate}
+  \medskip
+  In energy: the spectrum is a Wannier--Stark ladder with spacing $Fa$, and $T_B$ is the revival time of this ladder.
+  \medskip
+
+  A strong force passes the gap at the zone edge too fast to follow the band: Landau--Zener tunneling to the next band.
+\end{frame}
+
 \begin{frame}{The kicked rotor}
   \begin{columns}[c]
     \begin{column}{0.45\textwidth}
@@ -106,6 +147,27 @@
 \figframe{Freezing tunneling by shaking}{ch10_cdt}{At the zero of $J_0(S/\omega)$ the particle stays put, however hard the drive shakes it.}
 
 \figframe{Bloch oscillations in real space}{ch10_bloch}{A broad packet swings against the force; a narrow one breathes and refocuses every $T_\mathrm B$.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item Why are quasienergies only defined modulo $2\pi/T$?
+      \pause\\ \alert{Stroboscopic observation cannot tell $\ee^{-\ii\eps T}$ from $\ee^{-\ii(\eps + 2\pi/T)T}$.}\pause
+    \item A constant force acts on a particle in a lattice. Does it accelerate away?
+      \pause\\ \alert{No: it Bloch oscillates with amplitude $W/F$, unless it tunnels to higher bands.}\pause
+    \item What restores diffusion in the quantum kicked rotor?
+      \pause\\ \alert{Noise or decoherence, which scramble the phases that localization relies on.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A periodic Hamiltonian has Floquet states, stationary up to micromotion, with quasienergies defined modulo $2\pi/T$.
+    \item A fast drive renormalizes tunneling by $J_0(2Fx_0/\omega)$ and freezes it at the zeros: coherent destruction of tunneling.
+    \item A rapidly shaken pivot creates an effective potential that can stabilize an inverted pendulum.
+    \item A tilted lattice gives Bloch oscillations of amplitude $W/F$ and period $2\pi/(Fa)$.
+    \item The kicked rotor is classically chaotic but quantum mechanically localized in momentum: Anderson localization in disguise.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}
