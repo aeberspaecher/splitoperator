@@ -2,10 +2,18 @@ name: tests
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run of the previous one. Runs on
+# main are never cancelled.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -16,7 +24,28 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install ".[test]"
-      - run: pytest
+      - run: pytest --ignore tests/test_notebooks.py
+
+  # Executing the notebooks takes most of the time, so they are spread over two
+  # machines and over the cores of each.
+  notebooks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+        group: [1, 2]
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install ".[test]" pytest-xdist pytest-split
+      - run: >-
+          pytest tests/test_notebooks.py -n auto --dist worksteal --durations 10
+          --splits 2 --group ${{ matrix.group }} --splitting-algorithm least_duration
 
   lint:
     runs-on: ubuntu-latest
