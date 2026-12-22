@@ -16,6 +16,19 @@
   {\small Notes: Chapter 13. Lab: notebook \nb{18}; further: \nb{51}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 1--12: one particle, or one particle plus an environment.
+  \medskip
+
+  Today: \alert{two} particles. In 1d two particles are one wavefunction $\psi(x_1, x_2)$ in the plane, so a 2d grid propagates them exactly.
+  \begin{itemize}
+    \item identical particles: $\psi(x_2, x_1) = \pm\psi(x_1, x_2)$, bosons and fermions
+    \item interactions correlate the particles; strong repulsion makes bosons behave like fermions
+    \item two particles at a beam splitter: bunching and antibunching from exchange symmetry alone
+    \item entanglement: when $\psi$ is not a product, neither particle has a state of its own
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Two particles on a line}
   \[
     \Ham = -\frac12\partial_{x_1}^2 - \frac12\partial_{x_2}^2
@@ -44,6 +57,19 @@
     \item two atoms in a trap: exact solution \parencite{Busch1998};
       Tonks gas observed \parencite{Kinoshita2004,Paredes2004}
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Exchange symmetry in the plane}
+Picture $\psi(x_1, x_2)$ in the $(x_1, x_2)$ plane. Exchange $x_1 \leftrightarrow x_2$ is a mirror at the diagonal.
+  \begin{itemize}
+    \item \alert{bosons}: $\psi$ is even about the diagonal
+    \item \alert{fermions}: $\psi$ is odd, so it vanishes on the diagonal $x_1 = x_2$: two fermions are never found at the same place
+    \item non-interacting ground states: bosons both in $\varphi_0$, $E = 2E_0$; fermions in $\varphi_0$ and $\varphi_1$,
+      $\psi = [\varphi_0(x_1)\varphi_1(x_2) - \varphi_1(x_1)\varphi_0(x_2)]/\sqrt2$, $E = E_0 + E_1$
+  \end{itemize}
+  \begin{block}{On a grid}
+    Imaginary time with a projector onto the even or odd part finds the lowest state of each symmetry. The particles' interaction is just a potential $W(x_1 - x_2)$ along the diagonal.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Fermionization}
@@ -83,7 +109,42 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Measuring entanglement: the Schmidt decomposition}
+Treat $\psi(x_1, x_2)$ on the grid as a matrix and take its singular value decomposition:
+  \[
+    \psi(x_1, x_2) = \sum_k s_k\,u_k(x_1)\,v_k(x_2) ,\qquad \sum_ks_k^2 = 1
+  \]
+  \begin{itemize}
+    \item one term ($s_0 = 1$): a product state, no entanglement
+    \item several terms: the reduced state of particle 1 is mixed, with eigenvalues $s_k^2$
+    \item entanglement entropy $S = -\sum_ks_k^2\ln s_k^2$
+  \end{itemize}
+  \medskip
+  For identical particles, symmetrization alone gives $S \ge \ln 2$ for fermions in two orbitals; the physically interesting part is what interactions add on top.
+\end{frame}
+
 \figframe{Hong--Ou--Mandel on a grid}{ch13_hom}{After a 50:50 barrier: bosons leave together, fermions apart, distinguishable particles anyhow.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item Two bosons repel more and more strongly. What does their energy approach?
+      \pause\\ \alert{The energy of two free fermions: $\abs{\psi_B} = \abs{\psi_F}$ (Tonks--Girardeau).}\pause
+    \item Two identical bosons meet at a 50/50 splitter. Can they leave on opposite sides?
+      \pause\\ \alert{No: the two ways to do so (both transmitted, both reflected) cancel.}\pause
+    \item Delay one of the two packets. What happens to the Hong--Ou--Mandel dip?
+      \pause\\ \alert{It fills in once the packets no longer overlap; the width of the dip is the packet duration.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item Two particles in 1d are one wavefunction in 2d; exchange symmetry is a mirror at the diagonal.
+    \item Fermions vanish on the diagonal; strongly repelling bosons do too, and their energies and densities become those of fermions.
+    \item At a 50/50 splitter, bosons leave together and fermions apart, from exchange symmetry alone.
+    \item Pair correlations show where the particles are relative to each other; the Schmidt decomposition measures entanglement.
+    \item A mean field (Hartree) misses correlations; its error grows with the entanglement of the exact state.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

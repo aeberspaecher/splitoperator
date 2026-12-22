@@ -17,6 +17,21 @@
   {\small Notes: Chapter 1. Lab: \notebook{01}, \notebook{27}.}
 \end{frame}
 
+\begin{frame}{Why dynamics?}
+A first course solves $\Ham\varphi_n = E_n\varphi_n$ and stops there. But every experiment happens in time:
+  \begin{itemize}
+    \item an electron is fired at a barrier, an atom is hit by a laser pulse, a molecule is pumped and probed
+    \item what we measure is a time signal or what is left at the end
+  \end{itemize}
+  \medskip
+  In this course we follow $\psi(x, t)$ on a computer and watch it move. Stationary states come back as the
+  \alert{frequencies} hidden in the motion (Lecture 3).
+  \begin{block}{Units}
+    Atomic units throughout: $\hbar = m_e = e = 1$. Length $a_0 = 0.53$\,Å, energy $E_h = 27.2$\,eV,
+    time $24$\,as.
+  \end{block}
+\end{frame}
+
 \begin{frame}{The equation}
   \[
     \ii\hbar\,\partial_t\psi(\vec r, t) = \Ham\psi
@@ -82,6 +97,25 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Deriving the continuity equation}
+Take $\rho = \psi\cc\psi$ and use the Schrödinger equation and its complex conjugate:
+  \[
+    \partial_t\rho = \psi\cc\partial_t\psi + \psi\,\partial_t\psi\cc
+    = \frac{\ii}{2}\left(\psi\cc\nabla^2\psi - \psi\nabla^2\psi\cc\right)
+    + \underbrace{\frac{1}{\ii}\left(V - V\cc\right)\rho}_{=\,0 \text{ for real } V}
+  \]
+  The first term is a divergence:
+  \[
+    \psi\cc\nabla^2\psi - \psi\nabla^2\psi\cc = \nabla\cdot\left(\psi\cc\nabla\psi - \psi\nabla\psi\cc\right)
+    = 2\ii\,\nabla\cdot\Im(\psi\cc\nabla\psi)
+  \]
+  so $\partial_t\rho = -\nabla\cdot\vec j$ with $\vec j = \Im(\psi\cc\nabla\psi)$.
+  \begin{itemize}
+    \item probability is not only conserved globally, it moves continuously from place to place
+    \item a complex potential $V = V_\mathrm R - \ii W$ adds the sink $-2W\rho$
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The free particle}
   In momentum space every plane wave just turns its phase:
   \[
@@ -103,6 +137,23 @@
     \sigma(t) = \sigma\sqrt{1 + \left(\frac{\hbar t}{m\sigma^2}\right)^2}
   \]
   \raggedright Spreading is not loss of information: the packet is \alert{chirped}; fast components lead.
+\end{frame}
+
+\begin{frame}{Why a free packet spreads: the momentum picture}
+In momentum space the free evolution is only a phase:
+  \[
+    \tilde\psi(p, t) = \tilde\psi(p, 0)\,\ee^{-\ii p^2t/2}
+    \qquad\Rightarrow\qquad \abs{\tilde\psi(p, t)}^2 = \abs{\tilde\psi(p, 0)}^2
+  \]
+  \begin{itemize}
+    \item the momentum distribution never changes; $\avg p$ and $\Delta p$ are constants
+    \item each component moves at its own speed $p$: after a time $t$ the packet is spread over $\approx \Delta p\,t$
+    \item hence $\Delta x(t)^2 = \Delta x(0)^2 + \Delta p^2\,t^2$ (exact for a Gaussian without chirp)
+  \end{itemize}
+  \begin{block}{Rule of thumb}
+    The width has grown by $\sqrt2$ after $t = \Delta x(0)/\Delta p = 2\,\Delta x(0)^2$ (in atomic units):
+    the narrower the packet, the faster it spreads.
+  \end{block}
 \end{frame}
 
 \begin{frame}{How fast do things spread?}
@@ -156,6 +207,22 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Ehrenfest in three lines}
+For any operator $\op A$ without explicit time dependence, $\frac{\dd}{\dd t}\avg{\op A} = \ii\avg{[\Ham, \op A]}$. With
+  $\Ham = \hp^2/2 + V(\hx)$:
+  \[
+    [\Ham, \hx] = -\ii\hp ,\qquad [\Ham, \hp] = \ii V'(\hx)
+    \qquad\Rightarrow\qquad
+    \frac{\dd\avg x}{\dd t} = \avg p ,\quad \frac{\dd\avg p}{\dd t} = -\avg{V'(x)}
+  \]
+  \begin{itemize}
+    \item Newton's law, except that the force is averaged over the packet: $\avg{V'(x)} \ne V'(\avg x)$
+    \item expand $V'$ around $\avg x$: the correction is $\frac12 V'''(\avg x)\,\Delta x^2$
+    \item the centre moves classically while the packet is small on the scale on which the force changes
+    \item exact for $V''' = 0$: free particle, constant force, harmonic oscillator
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Quadratic potentials and coherent states}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
@@ -202,6 +269,27 @@
 \figframe{Watch a packet move}{ch01_carpets}{Hue is phase, brightness is $\abs\psi$: the colour bands crowd at the front (the chirp); two packets interfere, then pass through each other.}
 
 \figframe{Coherent and squeezed states}{ch01_trap_carpets}{In a harmonic trap every Gaussian follows the classical path; only the coherent state keeps its width.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A free Gaussian spreads. Does its momentum distribution spread too?
+      \pause\\ \alert{No: $\abs{\tilde\psi(p)}^2$ is constant; the spreading is the fast components running ahead.}\pause
+    \item Which packet doubles its width first: $\Delta x = 1$ or $\Delta x = 10$?
+      \pause\\ \alert{The narrow one, a hundred times sooner: $t_\mathrm{double} \propto \Delta x(0)^2$.}\pause
+    \item For which potentials does $\avg x(t)$ follow the classical orbit exactly?
+      \pause\\ \alert{For $V''' = 0$: free, linear and harmonic potentials.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item The Schrödinger equation is first order in time, linear and unitary; $\Uop = \ee^{-\ii\Ham t}$ turns stationary states into dynamics.
+    \item Probability flows with the current $\vec j = \Im(\psi\cc\nabla\psi) = \rho\nabla S$: the phase gradient is the local velocity.
+    \item A free packet keeps its momentum distribution and spreads because its components travel at different speeds.
+    \item Ehrenfest: the centre of a packet obeys Newton's law with an averaged force; the motion is classical while the packet is small.
+    \item A state changes at a rate set by its energy spread: $\tau \ge \pi/(2\Delta E)$.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

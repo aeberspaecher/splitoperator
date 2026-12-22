@@ -17,6 +17,19 @@
   {\small Notes: Chapter 12. Lab: notebook \nb{25}; further: \nb{46}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 1--11: isolated systems, described by a wavefunction that evolves unitarily.
+  \medskip
+
+  Today: a system that is \alert{watched} or touched by an environment.
+  \begin{itemize}
+    \item the system alone is no longer in a pure state: a density operator $\dens$
+    \item its evolution, under reasonable assumptions, is the Lindblad equation
+    \item equivalently, single runs of a wavefunction that jumps at random: quantum trajectories
+    \item watching often freezes the dynamics (Zeno); an environment destroys interference (decoherence)
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The density operator}
   \[
     \dens = \sum_kp_k\ket{\psi_k}\bra{\psi_k},\qquad \avg{\op A} = \tr(\dens\op A)
@@ -73,6 +86,20 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{One quantum trajectory, step by step}
+Jump operators $L_k$ (e.g.\ ``particle found on the left''). In each time step $\dt$:
+  \begin{enumerate}
+    \item evolve with the non-Hermitian $\Ham_\mathrm{eff} = \Ham - \frac\ii2\sum_kL_k^\dagger L_k$; the norm drops by $\delta p = \dt\sum_k\avg{L_k^\dagger L_k}$
+    \item with probability $\delta p$ a jump happens: pick $k$ with weight $\avg{L_k^\dagger L_k}$ and replace $\psi \to L_k\psi$
+    \item renormalize
+  \end{enumerate}
+  \begin{itemize}
+    \item each run is a possible measurement record: clicks at random times
+    \item averaging $\ket\psi\bra\psi$ over many runs gives the solution of the Lindblad equation
+    \item costs one wavefunction per run, against a whole matrix $\rho(x, x')$ for the master equation
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Jumps and the Zeno effect}
   \centering
   \includegraphics[width=0.92\linewidth]{ch12_jumps}
@@ -93,6 +120,18 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Why watching slows tunneling, and when it stops working}
+Two states $\ket L$, $\ket R$ coupled by tunneling $\Delta$, measured at rate $\gamma$.
+  \begin{itemize}
+    \item between measurements the amplitude to tunnel grows like $\Delta t/2$, the probability like $(\Delta t/2)^2$
+    \item a measurement resets it; with $N = \gamma t$ resets, the total is $N(\Delta/2\gamma)^2 \propto \Delta^2t/\gamma$
+    \item so the transfer rate is of order $\Delta^2/\gamma$: \alert{the more often you look, the slower it goes}
+  \end{itemize}
+  \begin{block}{The limit}
+    A sharp position measurement gives the particle momentum: each click heats it. On a grid the particle eventually leaves the lowest doublet and goes over the barrier. Freezing needs measurements that are frequent but gentle.
+  \end{block}
+\end{frame}
+
 \begin{frame}{Decoherence of a cat}
   Superposition of two packets a distance $\Delta x$ apart, scattering rate $\Lambda$:
   \[
@@ -110,6 +149,27 @@
 \figframe{A watched cat picks a side}{ch12_cat_trajectories}{Unitary: the halves interfere every half period. Monitored: a random collapse, then no more fringes.}
 
 \figframe{Decoherence in phase space}{ch12_cat_wigner}{The blobs stay; the fringes between them, the coherence, fade away.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item How many quantum trajectories do you need for 1\% accuracy in an average?
+      \pause\\ \alert{About $10^4$: the error falls like $1/\sqrt n$.}\pause
+    \item Watched twice as often, a particle in a double well tunnels how much more slowly (deep Zeno regime)?
+      \pause\\ \alert{Twice as slowly: the rate goes like $\Delta^2/\gamma$, until heating takes over.}\pause
+    \item An environment cannot tell the two packets of a cat state apart. Are the fringes destroyed?
+      \pause\\ \alert{No: decoherence needs a which-way record.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A system entangled with an environment is described by a density operator; its coherences are the off-diagonal elements.
+    \item Markovian open dynamics is given by the Lindblad equation, with jump operators for each channel.
+    \item Quantum trajectories unravel it into single runs with random jumps; their average is the master equation.
+    \item Frequent measurement slows transitions to the rate $\Delta^2/\gamma$ (Zeno), but also heats the system.
+    \item Decoherence destroys interference at the rate at which the environment learns which way.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

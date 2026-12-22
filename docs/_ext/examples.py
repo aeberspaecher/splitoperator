@@ -47,7 +47,7 @@ GROUPS = [
         "Interacting particles",
         "Two particles in one dimension, the mean field of a Bose–Einstein condensate, condensate mixtures, and "
         "dipolar condensates with quantum droplets.",
-        ["18", "22", "39", "41"],
+        ["18", "22", "39", "41", "57"],
     ),
     (
         "Fields and internal states",

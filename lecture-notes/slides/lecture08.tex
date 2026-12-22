@@ -17,6 +17,19 @@
   {\small Notes: Chapter 8. Lab: \notebook{28}, \notebook{09}, \notebook{21}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 1--7: Hamiltonians that do not change in time.
+  \medskip
+
+  Today and in the next three lectures: $\Ham(t) = \Ham_0 + V(t)$. A laser, a moving trap, a field switched on.
+  \begin{itemize}
+    \item if $V$ is weak, the system stays mostly in its initial state and makes \alert{transitions} with small probabilities
+    \item first-order perturbation theory gives these probabilities as Fourier transforms of the perturbation
+    \item a continuum of final states turns them into a constant rate: Fermi's golden rule
+    \item a resonant drive on two levels moves the whole population back and forth: Rabi oscillations
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Interaction picture}
   $\Ham = \Ham_0 + \op V(t)$, \ $\ket\psi = \sum_nc_n(t)\ee^{-\ii E_nt}\ket n$:
   \[
@@ -28,6 +41,22 @@
     \item first order = Fourier component of the perturbation at the transition frequency
     \item smooth on $1/\omega_{fi}$: no transitions (adiabatic, Lecture 9)
     \item a kick contains all frequencies
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{First-order amplitude, step by step}
+Expand $\psi(t) = \sum_n c_n(t)\,\ee^{-\ii E_nt}\varphi_n$ and insert into $\ii\partial_t\psi = (\Ham_0 + V(t))\psi$:
+  \[
+    \ii\dot c_f = \sum_n\matrixel{f}{V(t)}{n}\,\ee^{\ii\omega_{fn}t}\,c_n ,\qquad \omega_{fn} = E_f - E_n
+  \]
+  Start in $\ket i$ and keep $c_i \approx 1$, $c_{n\ne i} \approx 0$ on the right:
+  \[
+    c_f(t) \approx -\ii\int_0^t\matrixel{f}{V(t')}{i}\,\ee^{\ii\omega_{fi}t'}\,\dd t'
+  \]
+  \begin{itemize}
+    \item the transition amplitude is the Fourier transform of the perturbation at the transition frequency
+    \item a slow, smooth switch-on has no Fourier components at $\omega_{fi}$: no transition (adiabatic, Lecture 9)
+    \item valid while $\abs{c_f}^2 \ll 1$
   \end{itemize}
 \end{frame}
 
@@ -47,6 +76,22 @@
       \includegraphics[width=\linewidth]{ch08_rabi}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{From a $\sinc^2$ line to a rate}
+A harmonic perturbation $V = F\cos(\omega t)$, detuning $\delta = \omega - \omega_{fi}$:
+  \[
+    P_f(t) \approx \abs{\tfrac F2\,\matrixel fxi}^2\,\frac{\sin^2(\delta t/2)}{(\delta/2)^2}
+  \]
+  \begin{itemize}
+    \item a peak of height $\propto t^2$ and width $\propto 2\pi/t$; its area grows like $t$
+    \item many final states with density $\rho(E)$: sum over them; for $t$ long the peak is a $\delta$ function, $\frac{\sin^2(\delta t/2)}{(\delta/2)^2} \to 2\pi t\,\delta(\delta)$
+    \item the total probability grows \alert{linearly}: a constant rate
+  \end{itemize}
+  \[
+    \Gamma = 2\pi\,\abs{\matrixel f{\tfrac F2x}i}^2\,\rho(E_i + \omega)
+  \]
+  Needs: the line narrower than the band of final states, but wider than their spacing.
 \end{frame}
 
 \begin{frame}{Decay and line shapes}
@@ -94,6 +139,27 @@
 \figframe{The Rabi chevron and the golden rule}{ch08_chevron}{Off resonance: faster, smaller oscillations. Into a continuum: sinc$^2$ narrows to a Lorentzian, decay is exponential.}
 
 \figframe{A Rabi oscillation in real space}{ch08_rabi_well}{The driven ground state becomes the first excited state after half a Rabi period.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A drive lasts twice as long. What happens to the height and the width of the resonance line?
+      \pause\\ \alert{Height $\times4$, width $\div2$, area $\times2$.}\pause
+    \item Why does the golden rule fail for a single final state?
+      \pause\\ \alert{There is no continuum to sum over: the population oscillates (Rabi) instead of decaying.}\pause
+    \item A $\pi$ pulse on resonance: where is the population afterwards?
+      \pause\\ \alert{All in the excited state; a $2\pi$ pulse brings it back.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item In the interaction picture only the perturbation drives transitions; to first order the amplitude is its Fourier transform at $\omega_{fi}$.
+    \item A drive of duration $t$ gives a $\sinc^2$ line of width $2\pi/t$: longer drives resolve frequencies better.
+    \item A continuum of final states turns the growing line into a constant rate, Fermi's golden rule.
+    \item Selection rules come from the matrix elements: a dipole couples states of opposite parity.
+    \item On two resonant levels the population oscillates completely at the Rabi frequency $\Omega = F\abs{\matrixel 1x0}$.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

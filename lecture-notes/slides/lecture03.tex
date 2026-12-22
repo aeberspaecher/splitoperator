@@ -17,6 +17,18 @@
   {\small Notes: Chapter 3. Lab: \notebook{03}, \notebook{09}, \notebook{45}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 2 gave us a propagator: we can compute $\psi(t)$ for any potential.
+  \medskip
+
+  Today: the energies and eigenstates are \alert{in} the dynamics. Expand the initial state,
+  \[
+    \psi(0) = \sum_n c_n\varphi_n \quad\Rightarrow\quad \psi(t) = \sum_n c_n\,\ee^{-\ii E_nt}\varphi_n ,
+  \]
+  so every quantity we record oscillates with the frequencies $E_n$ and their differences. A Fourier transform in time
+  turns these oscillations into lines. This is how spectroscopy works, and how we find spectra on a grid.
+\end{frame}
+
 \begin{frame}{The autocorrelation function}
   \[
     C(t) = \braket{\psi(0)}{\psi(t)} = \sum_n\abs{c_n}^2\ee^{-\ii E_nt}
@@ -32,6 +44,22 @@
     short-time decay of $C$ $\leftrightarrow$ envelope of $\sigma$ \quad
     recurrences at $T_\mathrm{cl}$ $\leftrightarrow$ lines spaced $2\pi/T_\mathrm{cl}$ \quad
     decay of recurrences $\leftrightarrow$ line widths
+  \end{block}
+\end{frame}
+
+\begin{frame}{From $C(t)$ to a spectrum, step by step}
+\begin{enumerate}
+    \item record $C(t) = \braket{\psi(0)}{\psi(t)} = \sum_n\abs{c_n}^2\ee^{-\ii E_nt}$ at every step
+    \item Fourier transform:
+      \[
+        \sigma(E) = \frac{1}{2\pi}\int C(t)\,\ee^{\ii Et}\,\dd t = \sum_n\abs{c_n}^2\,\delta(E - E_n)
+      \]
+    \item only a finite time $T$ is available: each line becomes a peak of width $\approx 2\pi/T$
+    \item multiply $C(t)$ by a window $w(t)$ that falls smoothly to zero at $T$, so the peaks have no side lobes
+  \end{enumerate}
+  \begin{block}{What the spectrum tells you}
+    Line positions are the energies; line heights are the weights $\abs{c_n}^2$ of the initial state.
+    A state that overlaps with a level shows it; a level it misses stays invisible.
   \end{block}
 \end{frame}
 
@@ -66,6 +94,21 @@
       \end{itemize}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Why imaginary time finds the ground state}
+Replace $t \to -\ii\tau$:
+  \[
+    \psi(\tau) = \ee^{-\Ham\tau}\psi(0) = \sum_n c_n\,\ee^{-E_n\tau}\varphi_n
+    = \ee^{-E_0\tau}\left[c_0\varphi_0 + \sum_{n > 0}c_n\,\ee^{-(E_n - E_0)\tau}\varphi_n\right]
+  \]
+  \begin{itemize}
+    \item every excited state decays relative to the ground state, at the rate of its gap $E_n - E_0$
+    \item renormalize after each step; the norm lost per step gives $E_0$
+    \item converges in a time $\approx 1/(E_1 - E_0)$: slow for nearly degenerate doublets
+    \item excited states: project out the states found before, so the lowest remaining state survives
+    \item the same split-operator code works: just use a complex time step $\dt = -\ii\,\delta\tau$
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Tunneling splittings}
@@ -112,6 +155,27 @@
 \figframe{Tunneling and imaginary time}{ch03_carpets}{A particle hops between wells with period $2\pi/\Delta$; imaginary time melts noise into the ground state.}
 
 \figframe{The quantum carpet}{ch03_quantum_carpet}{A packet in a box, over one revival time: fractional revivals and the canals of the carpet.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item A run lasts $T = 100$. Can it resolve two lines $0.01$ apart?
+      \pause\\ \alert{No: the resolution is $\approx 2\pi/T \approx 0.06$. It needs $T \gtrsim 600$, or harmonic inversion.}\pause
+    \item An initial state is even. Which eigenstates appear in its autocorrelation spectrum?
+      \pause\\ \alert{Only the even ones: odd states have $c_n = 0$.}\pause
+    \item Why does imaginary time converge slowly for a double well?
+      \pause\\ \alert{The gap to the first excited state is the tiny tunneling splitting $\Delta$; the error decays like $\ee^{-\Delta\tau}$.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item Every time signal oscillates at the energies of the states it contains; a Fourier transform turns it into a spectrum.
+    \item Resolution is set by the run time ($2\pi/T$), the highest energy by the time step ($\pi/\dt$).
+    \item Eigenstates follow from filtering $\psi(x, t)$ at an energy; imaginary time relaxes to the ground state.
+    \item A double well splits each level into a doublet; the splitting is the tunneling rate between the wells.
+    \item Wavepackets of anharmonic systems dephase and revive at times set by the curvature of $E_n$.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

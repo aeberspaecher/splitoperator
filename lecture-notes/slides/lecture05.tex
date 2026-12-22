@@ -16,6 +16,19 @@
   {\small Notes: Chapter 5. Lab: \notebook{08}, \notebook{06}, \notebook{16}, \notebook{37}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 4: a wave splits at a barrier into parts that go different ways.
+  \medskip
+
+  Today: what happens when these parts \alert{meet again}. Interference is the signature of quantum dynamics:
+  \begin{itemize}
+    \item two paths to the same point add as amplitudes, not as probabilities
+    \item a discrete spectrum makes the phases $\ee^{-\ii E_nt}$ come back into step: revivals
+    \item in a box, the pattern of revivals in space and time weaves a quantum carpet
+    \item light in a waveguide obeys the same equation, with $z$ playing the role of time
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The double slit}
   After a free flight of duration $t$ (time of flight):
   \[
@@ -31,6 +44,20 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{The fringe spacing in one line}
+Two slits a distance $d$ apart, screen at distance $L \gg d$, wavelength $\lambda = 2\pi/k$.
+  \begin{itemize}
+    \item the paths to a point at height $y$ differ by $\approx d\sin\theta \approx d\,y/L$
+    \item bright where this is a multiple of $\lambda$: fringes at $y_n = n\lambda L/d$
+    \item each slit of width $a$ alone gives a broad envelope $\sinc^2(ka\sin\theta/2)$
+  \end{itemize}
+  \[
+    P_{12}(y) = \abs{\psi_1 + \psi_2}^2 = P_1 + P_2 + 2\Re(\psi_1\cc\psi_2)
+  \]
+  The interference term moves probability from dark to bright fringes; integrated over the screen it vanishes.
+  A which-way measurement destroys it and leaves $P_1 + P_2$ (Lecture 12).
+\end{frame}
+
 \begin{frame}{Talbot effect}
   Grating of period $d$, plane waves $k_n = 2\pi n/d$, paraxial phases $\ee^{-\ii\pi\lambda n^2z/d^2}$:
   \[
@@ -44,6 +71,19 @@
     \item rational $p/q$: $q$ copies (fractional revivals)
     \item irrational times: fractal density \parencite{Berry1996,BerryKlein1996}
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Why the infinite well revives}
+In a well of width $L$: $E_n = \dfrac{\pi^2n^2}{2L^2}$. Write any state as $\psi(t) = \sum_n c_n\ee^{-\ii E_nt}\varphi_n$.
+  \begin{itemize}
+    \item at $T_\mathrm{rev} = \dfrac{4L^2}{\pi}$, every phase is $E_nT_\mathrm{rev} = 2\pi n^2$, a multiple of $2\pi$: the state is back exactly
+    \item at $T_\mathrm{rev}/2$, the phases are $\pi n^2$: $+1$ for even $n$, $-1$ for odd $n$. That reflects the state: a mirror image
+    \item at $T_\mathrm{rev}\,p/q$ the phases repeat with period $q$ in $n$: the state is a sum of $q$ shifted copies
+  \end{itemize}
+  \begin{block}{The key ingredient}
+    Energies that are integer multiples of one number. Any spectrum that is quadratic in $n$ revives;
+    deviations from $n^2$ (finite walls, anharmonicity) spoil the revival.
+  \end{block}
 \end{frame}
 
 \begin{frame}{A quantum carpet}
@@ -105,6 +145,27 @@
 \figframe{The double slit, computed}{ch05_double_slit}{Two half-circles overlap and the fringe fan appears right behind the slits.}
 
 \figframe{Falling without a force}{ch05_airy}{The Airy packet accelerates along a parabola and does not spread; the Gaussian just spreads.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item You close one slit. Can a point on the screen get brighter?
+      \pause\\ \alert{Yes: at a dark fringe the two waves cancelled; with one slit there is nothing to cancel.}\pause
+    \item At $T_\mathrm{rev}/2$, where is a packet that started at $x_0$ in the well?
+      \pause\\ \alert{At $L - x_0$: the mirror image.}\pause
+    \item Why do finite walls delay and weaken the revival?
+      \pause\\ \alert{The wave leaks into the walls, the well looks wider, and the energies no longer go exactly like $n^2$.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item Amplitudes of different paths add; the interference term redistributes probability without changing the total.
+    \item In a box with $E_n \propto n^2$ every state revives at $T_\mathrm{rev} = 4L^2/\pi$, and splits into copies at rational fractions.
+    \item The carpet of fractional revivals is the time analogue of the optical Talbot effect.
+    \item A packet in gravity bounces with revivals; an Airy packet accelerates without a force and does not spread.
+    \item The paraxial wave equation for light is a Schrödinger equation in which the propagation distance is time.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

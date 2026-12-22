@@ -17,6 +17,19 @@
   {\small Notes: Chapter 9. Lab: notebooks \nb{29}, \nb{23}, \nb{24}, \nb{33}, \nb{40}, \nb{47}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lecture 8: weak perturbations cause transitions at rates given by their Fourier components.
+  \medskip
+
+  Today: perturbations that are not weak but \alert{slow}.
+  \begin{itemize}
+    \item a slowly changing Hamiltonian keeps the system in its instantaneous eigenstate (adiabatic theorem)
+    \item how slow is slow enough, and how to be fast without leaving the state (shortcuts)
+    \item after a closed loop the state returns with an extra phase that depends only on the path: the Berry phase
+    \item the same geometry appears as the Aharonov--Bohm phase of a charge around a flux, and in Landau levels
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The adiabatic theorem}
   Instantaneous eigenstates $\Ham(t)\ket{n(t)} = E_n(t)\ket{n(t)}$:
   \[
@@ -28,6 +41,22 @@
     \gamma_n = \ii\int\braket n{\dot n}\,\dd t'
   \]
   \parencite{BornFock1928,Kato1950}. Uses: rapid adiabatic passage, STIRAP, lattice loading, adiabatic quantum computing.
+\end{frame}
+
+\begin{frame}{How slow is slow enough?}
+Expand in the instantaneous eigenstates, $\Ham(t)\ket{n(t)} = E_n(t)\ket{n(t)}$. The amplitude to leave $\ket n$ for $\ket m$ is driven by
+  \[
+    \matrixel{m}{\partial_t n} = \frac{\matrixel{m}{\partial_t\Ham}{n}}{E_n - E_m}
+  \]
+  \begin{itemize}
+    \item adiabatic if $\abs{\matrixel{m}{\partial_t\Ham}{n}} \ll (E_n - E_m)^2$
+    \item the danger zone is the smallest gap: avoided crossings (Landau--Zener)
+    \item the excitation left behind is the Fourier transform of the change at the gap frequency
+  \end{itemize}
+  \begin{block}{Example: moving a trap}
+    Constant speed: excitation $\propto 1/\tau^2$. Smooth ramp: $\propto 1/\tau^4$.
+    The shape of the change matters as much as its duration.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Landau--Zener}
@@ -77,6 +106,23 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{The Berry phase of a spin, worked out}
+A spin $\frac12$ in a field $\vec B$ that goes once around a cone of opening angle $\theta$.
+  \begin{itemize}
+    \item adiabatic: the spin stays aligned with the field and returns to its initial state up to a phase
+    \item dynamical phase $-\int E\,\dd t$: depends on how long the trip takes
+    \item geometric phase:
+      \[
+        \gamma = \ii\oint\braket{n}{\nabla_{\vec R}n}\cdot\dd\vec R = \tfrac12\,\Omega = \pi(1 - \cos\theta)
+      \]
+      half the solid angle enclosed, independent of the speed
+  \end{itemize}
+  At $\theta = \pi/2$, $\gamma = \pi$: the spin comes back with a sign change, as if it had been rotated by $2\pi$, though it only followed the field.
+  \medskip
+
+  Measured by interfering two runs that go around in opposite directions, so that the dynamical phases cancel.
+\end{frame}
+
 \begin{frame}{Aharonov--Bohm}
   \[
     \phi_\mathrm{AB} = \frac q\hbar\oint\vec A\cdot\dd\vec l = 2\pi\frac{\Phi}{\Phi_0},\qquad\Phi_0 = \frac hq
@@ -116,6 +162,27 @@
 \figframe{Moving a particle without shaking it}{ch09_transport}{Fast: sloshing. Slow compared with the trap period: adiabatic following.}
 
 \figframe{Cyclotron orbits and drift}{ch09_cyclotron}{Stroboscopic snapshots: circles, and with an electric field, a sideways $\vec E\times\vec B$ drift.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item Two ramps of the same duration move a trap. One has a kink in the velocity, one is smooth. Which leaves less excitation?
+      \pause\\ \alert{The smooth one: its Fourier transform at the trap frequency is smaller.}\pause
+    \item A particle crosses an avoided crossing faster. More or less likely to stay on the diabatic curve?
+      \pause\\ \alert{More likely: $P = \exp(-2\pi\Delta^2/v\abs{F_1 - F_2})$ grows with $v$.}\pause
+    \item Does the Berry phase depend on how long the loop takes?
+      \pause\\ \alert{No, only on the loop (as long as it is adiabatic).}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item A slowly changing Hamiltonian keeps the system in its instantaneous eigenstate; the condition compares the rate of change with the gap squared.
+    \item Avoided crossings are where adiabaticity fails; Landau--Zener gives the probability to jump.
+    \item Shortcuts to adiabaticity design fast changes that end in the target state, by inverse engineering or counterdiabatic terms.
+    \item After a closed adiabatic loop a state carries a Berry phase that depends only on the geometry of the loop.
+    \item The Aharonov--Bohm phase, Landau levels and edge states are the same geometry for a charge in a magnetic field.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}

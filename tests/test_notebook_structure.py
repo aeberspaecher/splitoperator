@@ -12,7 +12,8 @@ API = "https://aeberspaecher.github.io/splitoperator/api/generated/"
 LINK = re.compile(re.escape(API) + r"([\w.]+)\.html(?:#([\w.]+))?")
 
 # All notebooks follow the teaching template: a header with learning goals,
-# prerequisites, course week and the API used, then exercises and a summary.
+# prerequisites, course week, the chapter of the lecture notes and the API used,
+# then exercises and a summary.
 TEACHING = {path.name[:2] for path in NOTEBOOKS}
 
 
@@ -45,7 +46,7 @@ def test_teaching_template(path):
     cells = _markdown(path)
     assert cells[0].startswith("# "), "the first cell holds the title and the intro paragraph"
     header = cells[1]
-    for field in ("**Learning goals**", "**Prerequisites:**", "**Course:**", "**API used:**"):
+    for field in ("**Learning goals**", "**Prerequisites:**", "**Course:**", "**Lecture notes:**", "**API used:**"):
         assert field in header, f"header lacks {field}"
     assert LINK.search(header), "the header links the API it uses"
     headings = [line for text in cells for line in text.splitlines() if line.startswith("## ")]

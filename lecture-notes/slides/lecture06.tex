@@ -16,6 +16,19 @@
   {\small Notes: Chapter 6. Lab: \notebook{11}, \notebook{36}, \notebook{48}.}
 \end{frame}
 
+\begin{frame}{Where we are}
+Lectures 1--5: $\psi(x, t)$ moves, spreads, tunnels and interferes.
+  \medskip
+
+  Today: how does this relate to classical mechanics, where a particle has a position \emph{and} a momentum?
+  \begin{itemize}
+    \item the \alert{Wigner function} puts $\psi$ in phase space, as a quasi-probability $W(x, p)$
+    \item for quadratic Hamiltonians it moves exactly like a classical ensemble
+    \item otherwise it follows the classical flow until structures reach the size $\hbar$, then interferes
+    \item the \alert{Bohmian} picture reads $\psi$ as a fluid, with trajectories that follow the current
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{The Wigner function}
   \[
     \Wig(x, p) = \frac{1}{2\pi}\int\psi\cc\!\left(x + \tfrac y2\right)\psi\!\left(x - \tfrac y2\right)\ee^{\ii py}\,\dd y
@@ -26,6 +39,22 @@
     \item can be \alert{negative}: Gaussians are the only positive pure states (Hudson)
     \item cat state $\psi(x - x_0) + \psi(x + x_0)$: fringes $\cos(2px_0)$ at $x = 0$
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Reading a Wigner function}
+\[
+    W(x, p) = \frac1\pi\int\psi\cc(x + y)\,\psi(x - y)\,\ee^{2\ii py}\,\dd y
+  \]
+  \begin{itemize}
+    \item its marginals are the true distributions: $\int W\,\dd p = \abs{\psi(x)}^2$, $\int W\,\dd x = \abs{\tilde\psi(p)}^2$
+    \item it is real, but it can be \alert{negative}: it is not a probability density
+    \item a Gaussian has a positive, Gaussian $W$; the first excited oscillator state has $W(0, 0) = -1/\pi$
+    \item a superposition of two packets at $\pm x_0$: two blobs plus fringes between them at $p$-spacing $\pi/x_0$
+  \end{itemize}
+  \begin{block}{Interpretation}
+    Negative regions mark interference. Smoothing $W$ over a cell of area $\hbar$ (the Husimi function) removes them,
+    and with them the information about the phase.
+  \end{block}
 \end{frame}
 
 \begin{frame}{Wigner, Husimi, and a spiral}
@@ -86,11 +115,48 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{From the Schrödinger equation to a fluid}
+Insert $\psi = \sqrt\rho\,\ee^{\ii S}$ and separate real and imaginary parts:
+  \[
+    \partial_t\rho + \nabla\cdot(\rho\nabla S) = 0 ,\qquad
+    \partial_tS + \frac12(\nabla S)^2 + V + Q = 0 ,\qquad
+    Q = -\frac{\nabla^2\sqrt\rho}{2\sqrt\rho}
+  \]
+  \begin{itemize}
+    \item the first is the continuity equation with velocity $\vec v = \nabla S$
+    \item the second is the classical Hamilton--Jacobi equation plus the \alert{quantum potential} $Q$
+    \item trajectories $\dot{\vec x} = \vec v(\vec x, t)$ follow the flow of probability
+    \item in 1d they never cross; if their starting points sample $\abs{\psi(0)}^2$, they sample $\abs{\psi(t)}^2$ forever
+  \end{itemize}
+  The same equations describe a superfluid (Lecture 14), with $Q$ the quantum pressure.
+\end{frame}
+
 \figframe{A Wigner function winds up}{ch06_wigner_movie}{Classical shear first, then interference of the spiral's turns: negative regions appear.}
 
 \figframe{Bohmian trajectories}{ch06_bohm}{Trajectories never cross; they bunch in bright fringes and rush through dark ones.}
 
 \figframe{Trajectories in a Talbot carpet}{ch06_bohm_talbot}{One grating period, one Talbot time: the trajectories trace the carpet and come home.}
+
+\begin{frame}{Check yourself}
+\begin{enumerate}\small
+    \item Can a Wigner function be negative? Can its marginal $\int W\,\dd p$?
+      \pause\\ \alert{$W$ can; the marginal is $\abs{\psi(x)}^2 \ge 0$.}\pause
+    \item For which Hamiltonians does $W$ move exactly like a classical ensemble?
+      \pause\\ \alert{Those at most quadratic in $x$ and $p$: free particle, constant force, oscillator.}\pause
+    \item Half of a packet tunnels. Which Bohmian trajectories get through?
+      \pause\\ \alert{Those that started in the front half: trajectories keep their order.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}\small
+    \item The Wigner function is a phase-space picture of $\psi$ whose marginals are the position and momentum distributions.
+    \item Its negative regions are interference; the Husimi function smooths them away and is always positive.
+    \item Quadratic Hamiltonians move $W$ like a classical ensemble; otherwise quantum and classical part when structures reach $\hbar$.
+    \item The Bohmian picture: $\psi = \sqrt\rho\ee^{\ii S}$ is a fluid with velocity $\nabla S$ and an extra quantum potential $Q$.
+    \item Semiclassical methods build $\psi(t)$ from classical trajectories with phases; they work until the Ehrenfest time.
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Lab}
   \begin{computeblock}
@@ -98,7 +164,7 @@
       \item \Notebook{11}: Wigner and Husimi functions; quantum vs.\ classical ensembles
       \item \Notebook{36}: velocity field, quantum potential, Bohmian trajectories through a barrier and a double slit
       \item \Notebook{48}: Talbot-carpet trajectories, arrival times, empty waves, Bohmian chaos, relaxation
-      \item Further: notebook 50, thawed Gaussians and Herman--Kluk
+      \item Further: notebooks 50 (thawed Gaussians, Herman--Kluk) and 54 (WKB and the Maslov index)
       \item A cat state in the oscillator: what happens to its fringes after a quarter period?
     \end{itemize}
   \end{computeblock}
