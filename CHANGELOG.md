@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Documentation: the README, the docs landing page and the package
+  description now present the package as a whole, not only as a
+  time-dependent Schrödinger solver: an overview of what goes beyond time
+  propagation, a new section "Chaos, periodic orbits and resonances" for
+  `so.disks`, `so.traces`, `so.maps` and `so.cavities`, matching groups in
+  the API reference and on the examples page, and a note in the course on
+  the notebooks that leave time propagation behind.
 - `so.cavities`: dielectric microcavities by the boundary element method.
   `Curve` (circle, ellipse, limaçon, any polar or parametric smooth curve,
   with the bounce map of its billiard), `DielectricCavity` (TM and TE; the

@@ -5,10 +5,36 @@
 [![Docs](https://img.shields.io/badge/docs-API-blue)](https://aeberspaecher.github.io/splitoperator/)
 
 <!-- docs:start -->
-Split operator time propagation for the time-dependent Schrödinger equation,
-written in pure Python on top of NumPy's FFT.
+Quantum and wave dynamics in pure Python on top of NumPy and SciPy. At its
+heart is a split operator propagator for the time-dependent Schrödinger
+equation; around it the package has grown into a toolbox for the questions
+that come with wave dynamics but are not time propagation:
 
-The propagator uses the symmetrized (Strang) splitting
+- **Time-dependent quantum mechanics** on 1d, 2d and 3d grids: wavepackets,
+  tunneling, laser-driven atoms, internal states and spin, magnetic fields,
+  two particles, molecules and reactive scattering.
+- **Stationary states and spectra**: ground and excited states from
+  imaginary time, hundreds of levels by Lanczos diagonalization, discrete
+  variable representations, Floquet quasienergies.
+- **Nonlinear and open systems**: the Gross–Pitaevskii equation for
+  Bose–Einstein condensates (dipolar ones included), quantum jumps and the
+  Lindblad master equation.
+- **Classical and semiclassical mechanics**: rays in billiards and their
+  Poincaré–Birkhoff sections, Bohmian trajectories, thawed Gaussians and the
+  Herman–Kluk propagator, WKB and Bohr–Sommerfeld quantization with Maslov
+  indices.
+- **Chaos, periodic orbits and resonances without a grid**: three-disk
+  scattering from the wave-matching (KKR) determinant, cycle expansions and
+  the fractal Weyl law, Gutzwiller's trace formula and harmonic inversion,
+  the quantum standard map and the Ehrenfest time, and light in dielectric
+  microcavities from the boundary element method (the Helmholtz equation
+  rather than the Schrödinger equation).
+
+The example notebooks, the course and its lecture notes use all of these. Quantum calculations are in atomic units (ħ = m = 1).
+
+## The split operator propagator
+
+The split operator step uses the symmetrized (Strang) splitting
 
     exp(-i H dt) ≈ exp(-i V dt/2) · exp(-i T dt) · exp(-i V dt/2)
 
@@ -18,7 +44,6 @@ which keeps the scheme second order. `SplitOperator(order=4)` or `order=6`
 composes 3 or 9 Strang steps (Yoshida's triple jump) into a fourth or sixth
 order step for real time steps. Complex time steps
 `dt = -i τ` give imaginary time evolution, which relaxes to the ground state.
-All quantities are in atomic units (ħ = m = 1).
 
 ## Installation
 
@@ -350,6 +375,14 @@ from so_schroedinger import wkb
 wkb.bohr_sommerfeld(lambda x: x, 3, (0, 40), walls=(True, False))  # bouncer, mu = 3: 1.842, 3.240, 4.379
 ```
 
+## Chaos, periodic orbits and resonances
+
+These modules leave the grid and the time step behind. They compute
+spectra and resonances from boundary or wave-matching determinants, connect
+them to the periodic orbits of the classical dynamics, and follow classical
+and quantum maps, so the semiclassical limit can be pushed much further
+than a grid allows.
+
 `so.disks` treats scattering from hard or dielectric disks without a grid:
 the wave-matching (KKR) determinant, reduced by symmetry, gives the
 resonances, and the periodic orbits of the classical repeller give escape
@@ -399,11 +432,15 @@ C_classical = classical_otoc(5.0, qmap.hbar, 16)  # grows forever
 lam = StandardMap(5.0).lyapunov()
 ```
 
-`so.cavities` computes the resonances of dielectric microcavities with the
-boundary element method (Kress quadrature, exponentially convergent for
-smooth boundaries, with the mirror symmetry used to halve the matrices),
-their modes and far fields, and the ray dynamics with Fresnel's laws behind
-directional emission and the fractal Weyl law.
+`so.cavities` takes the same ideas to optics: light in a thin dielectric
+cavity obeys the Helmholtz equation, which is a Schrödinger equation with a
+potential that depends on the energy, and leaks out where rays hit the
+boundary below the critical angle. The module computes the resonances of
+such microcavities with the boundary element method (Kress quadrature,
+exponentially convergent for smooth boundaries, with the mirror symmetry
+used to halve the matrices), their modes and far fields, and the ray
+dynamics with Fresnel's laws behind directional emission and the fractal
+Weyl law.
 
 ```python
 from so_schroedinger.cavities import Curve, DielectricCavity, ray_far_field
@@ -412,6 +449,8 @@ cavity = DielectricCavity(Curve.limacon(0.43), 3.3)  # n = 3.3, TM
 k = cavity.resonances((10, 10.5), 0.13, "even", shift=(0.03, 0.10))  # zeros of the BEM determinant
 intensity = cavity.far_field(k[0], np.linspace(-np.pi, np.pi, 361), "even")
 ```
+
+Notebooks 55, 56, 58 and 59 use them.
 
 ## Molecules and chemistry
 
