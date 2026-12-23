@@ -384,6 +384,21 @@ grid = np.arange(0.5, 25.0, 0.02)
 k, a = harmonic_inversion(orbit_signal(lengths, amplitudes, grid, 0.04), 0.02, (5, 40), t0=0.5)
 ```
 
+`so.maps` puts the kicked rotor on a torus, where ħ = 2π/N can be made as
+small as memory allows: the classical and quantum standard map, Lyapunov
+exponents, Husimi functions and the out-of-time-order correlator, whose
+quantum value follows the classical ħ²e^{2λn} up to the Ehrenfest time
+ln(1/ħ)/λ.
+
+```python
+from so_schroedinger.maps import QuantumStandardMap, StandardMap, classical_otoc
+
+qmap = QuantumStandardMap(4096, 5.0)  # hbar = 2 pi / 4096
+C = qmap.otoc(16)  # saturates after about ln(1/hbar)/lambda kicks
+C_classical = classical_otoc(5.0, qmap.hbar, 16)  # grows forever
+lam = StandardMap(5.0).lyapunov()
+```
+
 ## Molecules and chemistry
 
 - `so.MorsePotential1d` and `so.dvr` (sinc, Fourier and Gauss–Hermite
@@ -595,6 +610,7 @@ and the animation cells take a while.
 | `55_three_disk_fractal_weyl.ipynb` | three-disk scattering: the fractal repeller and its cycle expansions, resonances from the symmetry-reduced wave-matching determinant, a decaying wave packet, and the fractal Weyl law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/55_three_disk_fractal_weyl.ipynb) |
 | `56_trace_formula_length_spectra.ipynb` | Gutzwiller's trace formula both ways: length spectra of the circle (Berry–Tabor) and of the three disks, checked orbit by orbit, and resonances from periodic orbits by harmonic inversion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/56_trace_formula_length_spectra.ipynb) |
 | `57_superfluid_flow_obstacle.ipynb` | an obstacle dragged through a uniform 2d condensate: Landau's criterion from the Bogoliubov dispersion, no drag below about 0.35 c, vortex pairs and drag above, and why the flow at the obstacle's flanks breaks superfluidity first | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/57_superfluid_flow_obstacle.ipynb) |
+| `58_ehrenfest_time.ipynb` | the Ehrenfest time in the quantum standard map: Husimi functions following the classical filaments and then breaking up, the out-of-time-order correlator against its classical limit, t_E growing like ln(1/ħ)/λ, and the algebraic contrast of regular motion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/58_ehrenfest_time.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -643,6 +659,8 @@ of the documentation shows all of them, grouped by topic.
   wave-matching determinant, periodic orbits and cycle expansions
 - `so_schroedinger.traces`: length spectra, trace-formula amplitudes and
   harmonic inversion
+- `so_schroedinger.maps`: the classical and quantum standard map on a torus,
+  Lyapunov exponents, Husimi functions and out-of-time-order correlators
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,
   collinear reactions and LEPS surfaces
 - `so_schroedinger.spectroscopy`: absorption, emission and Raman spectra and
