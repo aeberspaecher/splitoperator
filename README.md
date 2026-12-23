@@ -399,6 +399,20 @@ C_classical = classical_otoc(5.0, qmap.hbar, 16)  # grows forever
 lam = StandardMap(5.0).lyapunov()
 ```
 
+`so.cavities` computes the resonances of dielectric microcavities with the
+boundary element method (Kress quadrature, exponentially convergent for
+smooth boundaries, with the mirror symmetry used to halve the matrices),
+their modes and far fields, and the ray dynamics with Fresnel's laws behind
+directional emission and the fractal Weyl law.
+
+```python
+from so_schroedinger.cavities import Curve, DielectricCavity, ray_far_field
+
+cavity = DielectricCavity(Curve.limacon(0.43), 3.3)  # n = 3.3, TM
+k = cavity.resonances((10, 10.5), 0.13, "even", shift=(0.03, 0.10))  # zeros of the BEM determinant
+intensity = cavity.far_field(k[0], np.linspace(-np.pi, np.pi, 361), "even")
+```
+
 ## Molecules and chemistry
 
 - `so.MorsePotential1d` and `so.dvr` (sinc, Fourier and Gauss–Hermite
@@ -611,6 +625,7 @@ and the animation cells take a while.
 | `56_trace_formula_length_spectra.ipynb` | Gutzwiller's trace formula both ways: length spectra of the circle (Berry–Tabor) and of the three disks, checked orbit by orbit, and resonances from periodic orbits by harmonic inversion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/56_trace_formula_length_spectra.ipynb) |
 | `57_superfluid_flow_obstacle.ipynb` | an obstacle dragged through a uniform 2d condensate: Landau's criterion from the Bogoliubov dispersion, no drag below about 0.35 c, vortex pairs and drag above, and why the flow at the obstacle's flanks breaks superfluidity first | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/57_superfluid_flow_obstacle.ipynb) |
 | `58_ehrenfest_time.ipynb` | the Ehrenfest time in the quantum standard map: Husimi functions following the classical filaments and then breaking up, the out-of-time-order correlator against its classical limit, t_E growing like ln(1/ħ)/λ, and the algebraic contrast of regular motion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/58_ehrenfest_time.ipynb) |
+| `59_dielectric_limacon_bem.ipynb` | light in a dielectric limaçon from the boundary element method: Kress quadrature and symmetry folding, a check against the disk, modes with directional emission and their ray-model far field, and the fractal Weyl law against the Fresnel-weighted multifractal repeller | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/59_dielectric_limacon_bem.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -659,6 +674,9 @@ of the documentation shows all of them, grouped by topic.
   wave-matching determinant, periodic orbits and cycle expansions
 - `so_schroedinger.traces`: length spectra, trace-formula amplitudes and
   harmonic inversion
+- `so_schroedinger.cavities`: dielectric microcavities by the boundary
+  element method (resonances, modes, far fields) and ray dynamics with
+  Fresnel's laws
 - `so_schroedinger.maps`: the classical and quantum standard map on a torus,
   Lyapunov exponents, Husimi functions and out-of-time-order correlators
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,

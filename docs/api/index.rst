@@ -60,6 +60,7 @@ Physics modules
    so_schroedinger.disks
    so_schroedinger.traces
    so_schroedinger.maps
+   so_schroedinger.cavities
    so_schroedinger.spectroscopy
    so_schroedinger.tdh
    so_schroedinger.wkb

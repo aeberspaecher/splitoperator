@@ -1136,7 +1136,7 @@ class LimaconPotential2d(Potential2d):
     $V = V_\mathrm{in} + (V_\mathrm{out} - V_\mathrm{in})/2\,(1 + \tanh(d/w))$,
     where $d$ is an approximate signed distance to the boundary (negative
     inside, exact on the boundary to first order). For $\varepsilon = 0$ the
-    limaçon is a circle; for $\varepsilon > 1/4$ it has a dimple at
+    limaçon is a circle; for $\varepsilon > 1/2$ it has a dimple at
     $\varphi = \pi$; for $\varepsilon < 1$ it has no inner loop.
 
     A large $V_\mathrm{out}$ gives a billiard. A well,

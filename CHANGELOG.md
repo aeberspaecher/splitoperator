@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- `so.cavities`: dielectric microcavities by the boundary element method.
+  `Curve` (circle, ellipse, limaçon, any polar or parametric smooth curve,
+  with the bounce map of its billiard), `DielectricCavity` (TM and TE; the
+  boundary integral equations discretized with Kress's quadrature, even and
+  odd classes for mirror-symmetric shapes, resonances by AAA fits of the
+  determinant or by contour counting, mode fields and far fields),
+  `fresnel_reflectivity`, `fresnel_repeller` and `box_dimensions` (the
+  repeller weighted by Fresnel's laws and its generalized dimensions),
+  `ray_far_field`, and stored resonances of the limaçon (ε = 0.43, n = 3.3)
+  up to kR = 25. Notebook 59: the dielectric limaçon, from the BEM to
+  directional emission and the fractal Weyl law.
+- `LimaconPotential2d`: the docstring said the limaçon has a dimple for
+  ε > 1/4; it is convex up to ε = 1/2.
 - `so.maps`: the classical and quantum standard map on a torus
   (`StandardMap`, `QuantumStandardMap`, with ħ = 2π/N), Lyapunov exponents,
   coherent states, Husimi functions, and out-of-time-order correlators,

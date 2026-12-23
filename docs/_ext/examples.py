@@ -41,7 +41,7 @@ GROUPS = [
         "Waves in random potentials, behind slits and in cavities of any shape, how classical chaos shows "
         "in eigenstates and spectra, coherent backscattering, a chemical reaction, a molecule breaking apart, "
         "the resonances of three disks with the fractal Weyl law, and periodic orbits in spectra.",
-        ["04", "08", "05", "19", "20", "13", "34", "49", "53", "55", "56", "58"],
+        ["04", "08", "05", "19", "20", "13", "34", "49", "53", "55", "56", "58", "59"],
     ),
     (
         "Interacting particles",
