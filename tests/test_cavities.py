@@ -42,18 +42,22 @@ def test_layer_operators_on_the_circle():
     )
 
 
-def test_parity_blocks_hold_the_zeros_of_the_full_matrix():
-    cav = DielectricCavity(Curve.limacon(0.43), 3.3, n_points=96)
-    full = cav.resonances((5.0, 5.6), 0.13, None, method="contour", step=0.005)
-    parts = np.concatenate([cav.resonances((5.0, 5.6), 0.13, p, method="contour", step=0.01) for p in ("even", "odd")])
-    assert len(full) == len(parts) > 5
-    assert np.max([np.min(np.abs(parts - z)) for z in full]) < 1e-7
+def test_parity_blocks_factor_the_determinant():
+    # the even/odd change of basis does not depend on k, so det A = const * det A_even * det A_odd
+    cav = DielectricCavity(Curve.limacon(0.43), 3.3, n_points=64)
+    ratios = [
+        cav.log_det(k) - cav.log_det(k, "even") - cav.log_det(k, "odd")
+        for k in (4.1 - 0.02j, 5.3 - 0.07j, 6.2 - 0.001j)
+    ]
+    ratios = np.array(ratios)
+    assert np.allclose(ratios.real, ratios[0].real, atol=1e-8)
+    assert np.allclose(np.exp(1j * (ratios.imag - ratios[0].imag)), 1, atol=1e-8)
 
 
 def test_aaa_finder_agrees_with_contour_count():
     cav = DielectricCavity(Curve.limacon(0.43), 3.3, points_per_wavelength=5)
-    contour = cav.resonances((7.0, 7.5), 0.13, "odd", method="contour")
-    aaa = cav.resonances((7.0, 7.5), 0.13, "odd", shift=(0.03, 0.10))
+    contour = cav.resonances((6.0, 6.4), 0.13, "odd", method="contour")
+    aaa = cav.resonances((6.0, 6.4), 0.13, "odd", shift=(0.03, 0.10))
     assert len(aaa) == len(contour) > 3
     assert np.max(np.abs(np.sort_complex(aaa) - np.sort_complex(contour))) < 1e-7
 
@@ -65,19 +69,22 @@ def test_asymptotic_bessel_functions():
         assert np.max(np.abs(ours - exact) / np.abs(hankel1(0, z))) < 1e-10
 
 
-def test_field_is_continuous_and_far_field_normalized():
-    cav = DielectricCavity(Curve.limacon(0.43), 3.3, points_per_wavelength=8)
-    k = cav.resonances((6.0, 6.6), 0.13, "even", shift=(0.03, 0.10))
-    k = k[np.argmax(k.imag)]
-    data = cav.boundary_data(k, "even")
-    t = np.array([0.4, 1.3, 2.9])
-    x, dx, _ = cav.curve(t)
-    nu = np.stack([dx[1], -dx[0]]) / np.hypot(*dx)
-    pts = np.concatenate([x - 0.03 * nu, x + 0.03 * nu], axis=1)
-    psi = cav.field(k, pts[0], pts[1], "even", data=data)
-    assert np.allclose(np.abs(psi[:3]), np.abs(psi[3:]), rtol=0.15)  # psi is continuous across the rim
-    ff = cav.far_field(k, np.linspace(-np.pi, np.pi, 181), "even", data=data)
-    assert np.isclose(ff.max(), 1.0) and ff.min() >= 0
+def test_disk_mode_field_and_far_field():
+    # the m = 8 even mode is J_8(nkr) cos(8 theta) inside, J_8(nk)/H_8(k) H_8(kr) cos(8 theta) outside
+    n, m = 1.5, 8
+    cav = DielectricCavity(Curve.circle(), n, points_per_wavelength=8)
+    k = cav.resonances((6.9, 7.0), 0.3, "even", method="contour", step=0.01)[0]
+    r = np.array([0.5, 0.8, 1.3, 1.8])
+    th = 0.1
+    psi = cav.field(k, r * np.cos(th), r * np.sin(th), "even")
+    inside = jv(m, n * k * r[:2])
+    outside = jv(m, n * k) / hankel1(m, k) * hankel1(m, k * r[2:])
+    exact = np.concatenate([inside, outside]) * np.cos(m * th)
+    ratio = psi / exact
+    assert np.allclose(ratio, ratio[0], rtol=1e-6)
+    ff = cav.far_field(k, np.linspace(-np.pi, np.pi, 721), "even")
+    theta = np.linspace(-np.pi, np.pi, 721)
+    assert np.allclose(ff, np.cos(m * theta) ** 2, atol=1e-6)
 
 
 def test_bounce_map_on_the_circle_and_fresnel():

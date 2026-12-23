@@ -641,8 +641,12 @@ class DielectricCavity:
         )
         g = lambda k: shifted.log_det(k, parity, n_points)  # noqa: E731
         out = []
+        # Within one symmetry class resonances repel, and a candidate close to
+        # a zero already found is the same zero seen from another line. Without
+        # the classes, even and odd partners can be almost degenerate.
+        near = 2e-3 if parity is not None else 1e-6
         for z in raw:
-            if any(abs(z - w) < 2e-3 for w in out):  # found on another line or window
+            if any(abs(z - w) < near for w in out):  # found on another line or window
                 continue
             z = _newton(f, z, first_step=5e-3)
             if z is None or not (k_range[0] <= z.real < k_range[1] and -depth < z.imag < 1e-12):
