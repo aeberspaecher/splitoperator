@@ -1,7 +1,13 @@
-"""Split operator time propagation for the time-dependent Schroedinger
-equation.
+"""Quantum and wave dynamics in pure Python.
 
-All quantities are in (Hartree) atomic units, hbar = m = 1.
+At the core is split operator time propagation for the time-dependent
+Schroedinger equation on 1d, 2d and 3d grids. Around it are eigenstates and
+spectra, the Gross-Pitaevskii and Lindblad equations, classical rays,
+Bohmian and semiclassical trajectories, WKB, and grid-free methods for
+chaos and resonances: wave-matching and boundary element determinants,
+periodic orbits and trace formulas, and quantum maps.
+
+Quantum calculations are in (Hartree) atomic units, hbar = m = 1.
 """
 
 from . import (

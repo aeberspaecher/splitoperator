@@ -13,6 +13,14 @@ The course is aimed at Master's students and strong final-year Bachelor's
 students in physics or physical chemistry who have taken a first course in
 quantum mechanics and know some Python and NumPy.
 
+The course stays with dynamics, but several notebooks in its "going
+further" column leave time propagation behind: WKB and the Maslov index
+(54), resonances of three disks and the fractal Weyl law (55), Gutzwiller's
+trace formula (56), the Ehrenfest time in the quantum standard map (58) and
+light in a dielectric microcavity from the boundary element method (59).
+They suit a follow-up course on semiclassics and quantum chaos, or a
+project.
+
 Every notebook follows the same teaching template: it starts with learning
 goals, prerequisites and the API it uses, explains its numerical choices,
 links its chapter of the lecture notes, and ends with exercises
@@ -76,3 +84,6 @@ each starting from a notebook:
   ([21](notebooks/21_atom_in_laser_pulse.ipynb), [26](notebooks/26_three_dimensions.ipynb)).
 - The snake instability of a dark soliton in a 2D condensate
   ([22](notebooks/22_bose_einstein_condensates.ipynb)).
+- Directional emission from a microcavity of your own shape: resonances
+  and far fields from the boundary element method against the ray model
+  ([59](notebooks/59_dielectric_limacon_bem.ipynb), [13](notebooks/13_limacon_cavity.ipynb)).

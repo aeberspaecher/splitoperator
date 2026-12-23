@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "so_schroedinger"
 version = "0.5.0"
-description = "Split operator time propagation for the time-dependent Schroedinger equation"
+description = "Quantum and wave dynamics: split operator propagation of the Schroedinger equation, eigenstates, semiclassics, periodic orbits and resonances"
 readme = "README.md"
 license = "BSD-2-Clause"
 license-files = ["LICENSE"]
-keywords = ["quantum mechanics", "Schroedinger equation", "split operator", "wavepacket", "physics"]
+keywords = ["quantum mechanics", "Schroedinger equation", "split operator", "wavepacket", "semiclassics", "quantum chaos", "physics"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",

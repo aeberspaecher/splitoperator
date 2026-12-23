@@ -56,14 +56,25 @@ Physics modules
    so_schroedinger.jumps
    so_schroedinger.floquet
    so_schroedinger.scattering
+   so_schroedinger.spectroscopy
+   so_schroedinger.tdh
+
+Semiclassics, chaos and resonances
+----------------------------------
+
+Semiclassical propagation and WKB, and the modules that work without a
+grid: resonances from wave-matching and boundary element determinants,
+periodic orbits and trace formulas, and quantum maps.
+
+.. autosummary::
+   :toctree: generated
+
    so_schroedinger.semiclassical
+   so_schroedinger.wkb
    so_schroedinger.disks
    so_schroedinger.traces
    so_schroedinger.maps
    so_schroedinger.cavities
-   so_schroedinger.spectroscopy
-   so_schroedinger.tdh
-   so_schroedinger.wkb
 
 Plotting and interaction
 ------------------------
