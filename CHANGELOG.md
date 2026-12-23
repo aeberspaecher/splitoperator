@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `so.maps`: the classical and quantum standard map on a torus
+  (`StandardMap`, `QuantumStandardMap`, with ħ = 2π/N), Lyapunov exponents,
+  coherent states, Husimi functions, and out-of-time-order correlators,
+  quantum (`QuantumStandardMap.otoc`) and classical (`classical_otoc`).
+  Notebook 58: the Ehrenfest time, from Husimi galleries against the classical
+  flow to t_E ∝ ln(1/ħ)/λ, with regular motion for contrast.
 - `SplitOperator(order=4)` and `order=6` with `ManolopoulosAbsorber1d` gave NaN:
   the backward substeps amplify in the absorber, which overflowed. The
   amplification is now limited.

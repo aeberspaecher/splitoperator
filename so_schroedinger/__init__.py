@@ -16,6 +16,7 @@ from . import (
     floquet,
     jumps,
     laser,
+    maps,
     multicomponent,
     phasespace,
     playground,
