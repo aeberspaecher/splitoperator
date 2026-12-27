@@ -25,6 +25,7 @@ from . import (
     laser,
     maps,
     multicomponent,
+    nep,
     phasespace,
     playground,
     plotting,

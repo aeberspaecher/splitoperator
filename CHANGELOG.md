@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- `so.nep`: nonlinear eigenvalue problems $A(\lambda)x = 0$ for any
+  analytic matrix function, by Beyn's contour integral method.
+  `general_nep(A, contour)` returns all eigenvalues inside a circle or an
+  `Ellipse` with their eigenvectors, from LU solves at the quadrature nodes
+  alone: a random probing block, higher moments when the block is too
+  small (or the matrix smaller than the eigenvalue count), Newton polishing
+  and residual and location checks; degenerate eigenvalues come out with
+  all their vectors. `DielectricCavity.resonances(..., method="beyn")`
+  tiles a range with ellipses and keeps the shared polishing and
+  spurious-root test; it reproduces the stored limaçon resonances to
+  1e-14 at about half the cost of the AAA fits at kR = 10, and a fraction
+  of it at kR = 20. Notebook 60: Beyn's method on a delay equation with
+  exact eigenvalues, the dielectric disk (degenerate pairs and a spurious
+  real root that no eigensolver removes) and the limaçon.
 - Documentation: the README, the docs landing page and the package
   description now present the package as a whole, not only as a
   time-dependent Schrödinger solver: an overview of what goes beyond time

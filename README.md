@@ -450,7 +450,12 @@ k = cavity.resonances((10, 10.5), 0.13, "even", shift=(0.03, 0.10))  # zeros of 
 intensity = cavity.far_field(k[0], np.linspace(-np.pi, np.pi, 361), "even")
 ```
 
-Notebooks 55, 56, 58 and 59 use them.
+For BEM-style nonlinear eigenvalue problems in general, `so.nep.general_nep(A, contour)`
+finds all eigenvalues and eigenvectors of an analytic matrix function
+`A(z)` inside a contour by Beyn's contour integral method, from linear
+solves alone; `DielectricCavity.resonances(..., method="beyn")` uses it.
+
+Notebooks 55, 56, 58, 59 and 60 use them.
 
 ## Molecules and chemistry
 
@@ -665,6 +670,7 @@ and the animation cells take a while.
 | `57_superfluid_flow_obstacle.ipynb` | an obstacle dragged through a uniform 2d condensate: Landau's criterion from the Bogoliubov dispersion, no drag below about 0.35 c, vortex pairs and drag above, and why the flow at the obstacle's flanks breaks superfluidity first | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/57_superfluid_flow_obstacle.ipynb) |
 | `58_ehrenfest_time.ipynb` | the Ehrenfest time in the quantum standard map: Husimi functions following the classical filaments and then breaking up, the out-of-time-order correlator against its classical limit, t_E growing like ln(1/ħ)/λ, and the algebraic contrast of regular motion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/58_ehrenfest_time.ipynb) |
 | `59_dielectric_limacon_bem.ipynb` | light in a dielectric limaçon from the boundary element method: Kress quadrature and symmetry folding, a check against the disk, modes with directional emission and their ray-model far field, and the fractal Weyl law against the Fresnel-weighted multifractal repeller | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/59_dielectric_limacon_bem.ipynb) |
+| `60_nonlinear_eigenvalue_problems.ipynb` | nonlinear eigenvalue problems by Beyn's contour integral method: Keldysh's theorem, a delay equation with exact eigenvalues, degenerate pairs and a spurious real root of the dielectric disk, and the limaçon resonances against AAA | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/60_nonlinear_eigenvalue_problems.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
@@ -716,6 +722,9 @@ of the documentation shows all of them, grouped by topic.
 - `so_schroedinger.cavities`: dielectric microcavities by the boundary
   element method (resonances, modes, far fields) and ray dynamics with
   Fresnel's laws
+- `so_schroedinger.nep`: nonlinear eigenvalue problems $A(\lambda)x = 0$
+  by Beyn's contour integral method (`general_nep`), for BEM matrices and
+  any other analytic matrix function
 - `so_schroedinger.maps`: the classical and quantum standard map on a torus,
   Lyapunov exponents, Husimi functions and out-of-time-order correlators
 - `so_schroedinger.scattering`: S-matrices from wavepacket cross-correlations,

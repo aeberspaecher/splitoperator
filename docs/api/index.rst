@@ -75,6 +75,7 @@ periodic orbits and trace formulas, and quantum maps.
    so_schroedinger.traces
    so_schroedinger.maps
    so_schroedinger.cavities
+   so_schroedinger.nep
 
 Plotting and interaction
 ------------------------
