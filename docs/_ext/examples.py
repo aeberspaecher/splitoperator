@@ -46,8 +46,9 @@ GROUPS = [
         "Chaos, periodic orbits and resonances",
         "Beyond the grid: the resonances of three disks from the wave-matching determinant and the fractal "
         "Weyl law, periodic orbits in spectra through Gutzwiller's trace formula, the Ehrenfest time in the "
-        "quantum standard map, and light in a dielectric microcavity from the boundary element method.",
-        ["55", "56", "58", "59"],
+        "quantum standard map, light in a dielectric microcavity from the boundary element method, and "
+        "nonlinear eigenvalue problems by contour integrals.",
+        ["55", "56", "58", "59", "60"],
     ),
     (
         "Interacting particles",

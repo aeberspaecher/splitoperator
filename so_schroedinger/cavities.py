@@ -55,6 +55,7 @@ import numpy as np
 from scipy.special import hankel1, jv
 
 from .disks import analytic_zeros, rational_poles
+from .nep import Ellipse, general_nep
 
 __all__ = [
     "Curve",
@@ -583,7 +584,9 @@ class DielectricCavity:
         sign, logabs = np.linalg.slogdet(self.matrix(complex(k), parity, n_points))
         return logabs + np.log(sign)
 
-    def resonances(self, k_range, depth, parity=None, method="aaa", step=None, shift=0.0, width=None, n_points=None):
+    def resonances(
+        self, k_range, depth, parity=None, method="aaa", step=None, shift=0.0, width=None, n_points=None, n_nodes=None
+    ):
         r"""Resonances with ``k_range[0] <= Re k < k_range[1]`` and
         ``-depth < Im k < 0``, as zeros of the BEM determinant.
 
@@ -594,7 +597,12 @@ class DielectricCavity:
         0.01); ``method="contour"`` counts zeros by
         the argument principle in boxes
         (:func:`~so_schroedinger.disks.analytic_zeros`; default ``step`` a
-        fifth of the mean level spacing at ``k_range[1]``).
+        fifth of the mean level spacing at ``k_range[1]``);
+        ``method="beyn"`` finds the eigenvalues of the BEM matrix inside
+        ellipses around boxes of ``width`` (default 0.5) by Beyn's contour
+        integral method (:func:`~so_schroedinger.nep.general_nep`, with
+        ``n_nodes`` quadrature nodes, default 48), from solves with the
+        matrix alone, without its determinant.
 
         The number of boundary points is fixed for the whole range, by its
         upper end (the determinant jumps where the discretization changes),
@@ -614,14 +622,34 @@ class DielectricCavity:
             # the box reaches just above the axis, past the spurious real zeros
             zeros = analytic_zeros(f, k_range, (-depth, 0.01), width=1.0 if width is None else width, step=step)
             raw = [(z, 0.0) for z in zeros]
+        elif method == "beyn":
+            raw = self._beyn_candidates(k_range, depth, parity, n_points, width, n_nodes)
         elif method == "aaa":
             if step is None:
                 step = min(0.01, 1 / (4 * self.weyl_density(k_range[1], parity)))
             width = max(80 * step, 2 * depth) if width is None else width
             raw = _aaa_candidates(f, k_range, depth, width, step, np.atleast_1d(shift))
         else:
-            raise ValueError("method must be 'aaa' or 'contour'")
+            raise ValueError("method must be 'aaa', 'contour' or 'beyn'")
         return self._clean(raw, k_range, depth, parity, n_points)
+
+    def _beyn_candidates(self, k_range, depth, parity, n_points, width, n_nodes):
+        """Unpolished eigenvalues of the BEM matrix from Beyn's method on
+        ellipses around rectangles of ``width`` that tile the range."""
+
+        width = 0.5 if width is None else float(width)
+        n_nodes = 48 if n_nodes is None else int(n_nodes)
+        edges = np.linspace(k_range[0], k_range[1], max(1, int(np.ceil((k_range[1] - k_range[0]) / width))) + 1)
+        found = []
+        for x0, x1 in zip(edges[:-1], edges[1:], strict=True):
+            contour = Ellipse.around((x0, x1), (-depth, 0.0))
+            res = general_nep(
+                lambda k: self.matrix(k, parity, n_points), contour, n_nodes=n_nodes, polish=False, max_residual=1e-3
+            )
+            for z in res.values:
+                if x0 <= z.real < x1 and -depth < z.imag < 0.005:
+                    found.append((z, 0.0))
+        return found
 
     def _clean(self, raw, k_range, depth, parity, n_points):
         """Polish to convergence, merge duplicates, drop the spurious real
