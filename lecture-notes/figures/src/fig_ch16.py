@@ -24,7 +24,15 @@ a.set_xlim(-3.2, 4.8)
 a.set_ylim(-4.2, 4.2)
 a.set_xticks([])
 a.set_yticks([])
-a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), fontsize=7, handlelength=1.0, ncol=5, columnspacing=0.6, handletextpad=0.3)
+a.legend(
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.02),
+    fontsize=7,
+    handlelength=1.0,
+    ncol=5,
+    columnspacing=0.6,
+    handletextpad=0.3,
+)
 bs.label(a, "a", x=-0.05, y=1.08)
 
 n = 900
@@ -85,7 +93,7 @@ a.legend(loc="lower right", fontsize=7, ncol=1, handletextpad=0.2, columnspacing
 bs.label(a, "a", x=-0.2)
 
 k_grid = np.geomspace(10, k_sc_max, 300)
-for C, color in zip((0.25, 0.35), (bs.ORANGE, bs.BLUE)):
+for C, color in zip((0.25, 0.35), (bs.ORANGE, bs.BLUE), strict=True):
     n_sc = np.array([np.sum((sc.real < kk) & (sc.imag > -C)) for kk in k_grid])
     k_ex = k_grid[k_grid <= stored.real.max()]
     n_ex = np.array([np.sum((stored.real < kk) & (stored.imag > -C)) for kk in k_ex])

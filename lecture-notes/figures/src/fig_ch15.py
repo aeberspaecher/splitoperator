@@ -63,9 +63,14 @@ for m in range(int(k_max) + 1):
 circle = np.sort(circle)
 lengths = np.arange(0.5, 11.5, 0.002)
 fig, (a, b) = plt.subplots(2, 1, figsize=(bs.FULL, 3.6), gridspec_kw=dict(hspace=0.45))
-for kw, color in zip([(40.0, 100.0), (140.0, 200.0)], (bs.BLUE, bs.ORANGE)):
-    a.plot(lengths, np.abs(length_spectrum(circle, lengths, kw)), color=color, lw=0.7,
-           label=rf"${kw[0]:.0f} < k < {kw[1]:.0f}$")
+for kw, color in zip([(40.0, 100.0), (140.0, 200.0)], (bs.BLUE, bs.ORANGE), strict=True):
+    a.plot(
+        lengths,
+        np.abs(length_spectrum(circle, lengths, kw)),
+        color=color,
+        lw=0.7,
+        label=rf"${kw[0]:.0f} < k < {kw[1]:.0f}$",
+    )
 for w, v in [(2, 1), (3, 1), (5, 2), (7, 2)]:
     L = 2 * w * np.sin(np.pi * v / w)
     a.annotate(f"$({w},{v})$", (L, 228), ha="center", fontsize=7)

@@ -49,8 +49,15 @@ X, Y = np.meshgrid(x, x)
 rr, ph = np.hypot(X, Y), np.arctan2(Y, X)
 rad = np.where(rr < 1, jv(m, n_disk * k * rr) / jv(m, n_disk * k), hankel1(m, k * rr) / hankel1(m, k))
 psi = rad * np.cos(m * ph)
-b.imshow(np.log10(np.abs(psi) ** 2 + 1e-12), extent=(x[0], x[-1], x[0], x[-1]), origin="lower", cmap="inferno",
-         vmin=-3.5, vmax=0.3, rasterized=True)
+b.imshow(
+    np.log10(np.abs(psi) ** 2 + 1e-12),
+    extent=(x[0], x[-1], x[0], x[-1]),
+    origin="lower",
+    cmap="inferno",
+    vmin=-3.5,
+    vmax=0.3,
+    rasterized=True,
+)
 b.add_patch(plt.Circle((0, 0), 1, fill=False, color="w", lw=0.6))
 b.add_patch(plt.Circle((0, 0), r_out, fill=False, color="w", lw=0.5, ls="--"))
 b.set_xticks([])
@@ -77,22 +84,30 @@ fig = plt.figure(figsize=(bs.FULL, 3.9))
 gs = fig.add_gridspec(2, 3, height_ratios=[1, 0.8], hspace=0.38, wspace=0.12)
 k_all = np.concatenate([stored["even"], stored["odd"]])
 ax = fig.add_subplot(gs[0, 0])
-ax.scatter(k_all.real, k_all.imag, s=0.4, c=np.log10(-k_all.real / (2 * k_all.imag)), cmap="viridis",
-           rasterized=True, lw=0)
-for kk, mk in zip(picks, "os"):
+ax.scatter(
+    k_all.real, k_all.imag, s=0.4, c=np.log10(-k_all.real / (2 * k_all.imag)), cmap="viridis", rasterized=True, lw=0
+)
+for kk, mk in zip(picks, "os", strict=True):
     ax.plot(kk.real, kk.imag, mk, mfc="none", mec=bs.ORANGE, ms=5, mew=0.9)
 ax.set_xlabel(r"$\mathrm{Re}\,kR$")
 ax.set_ylabel(r"$\mathrm{Im}\,kR$")
 ax.set_xlim(3, 25)
 bs.label(ax, "a", x=-0.36)
 far = []
-for col, (kk, lab) in enumerate(zip(picks, "bc")):
+for col, (kk, lab) in enumerate(zip(picks, "bc", strict=True)):
     data = cav.boundary_data(kk, "even")
     field = cav.field(kk, X, Y, "even", data=data)
     far.append(cav.far_field(kk, theta, "even", data=data))
     axm = fig.add_subplot(gs[0, col + 1])
-    axm.imshow(np.log10(np.abs(field) ** 2 / np.abs(field).max() ** 2 + 1e-9), extent=(x[0], x[-1], y[0], y[-1]),
-               origin="lower", cmap="inferno", vmin=-5, vmax=0, rasterized=True)
+    axm.imshow(
+        np.log10(np.abs(field) ** 2 / np.abs(field).max() ** 2 + 1e-9),
+        extent=(x[0], x[-1], y[0], y[-1]),
+        origin="lower",
+        cmap="inferno",
+        vmin=-5,
+        vmax=0,
+        rasterized=True,
+    )
     axm.plot(*rim, "w", lw=0.5)
     axm.set_xticks([])
     axm.set_yticks([])
@@ -101,7 +116,7 @@ for col, (kk, lab) in enumerate(zip(picks, "bc")):
     print(f"mode kR = {kk:.5f}")
 axf = fig.add_subplot(gs[1, :])
 axf.fill_between(np.degrees(th_ray), i_ray / i_ray.max(), color="0.8", lw=0, label="rays (Fresnel)")
-for f, kk, color in zip(far, picks, (bs.BLUE, bs.ORANGE)):
+for f, kk, color in zip(far, picks, (bs.BLUE, bs.ORANGE), strict=True):
     axf.plot(np.degrees(theta), f / f.max(), color=color, lw=0.9, label=rf"mode $kR = {kk.real:.2f}$")
 axf.set_xlim(-180, 180)
 axf.set_xticks(np.arange(-180, 181, 60))
