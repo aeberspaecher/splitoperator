@@ -24,10 +24,11 @@ LITE = "lite/lab/index.html?path="
 GROUPS = [
     (
         "First steps",
-        "Free motion, tunneling, bound states and molecular wave packets, with the tools used throughout: phase "
-        "space pictures, Bohmian trajectories, semiclassical wave packets and WKB, absorbing boundaries, and how the "
-        "split operator compares with other propagators, basis sets and approximations.",
-        ["01", "02", "03", "45", "06", "11", "36", "48", "50", "54", "12", "43", "51"],
+        "Free motion, tunneling, bound states and molecular wave packets, a wave that becomes a picture, with the "
+        "tools used throughout: phase space pictures, Bohmian trajectories, semiclassical wave packets and WKB, "
+        "absorbing boundaries, and how the split operator compares with other propagators, basis sets and "
+        "approximations.",
+        ["01", "02", "03", "45", "06", "63", "11", "36", "48", "50", "54", "12", "43", "51"],
     ),
     (
         "One dimension",
@@ -46,9 +47,9 @@ GROUPS = [
         "Chaos, periodic orbits and resonances",
         "Beyond the grid: the resonances of three disks from the wave-matching determinant and the fractal "
         "Weyl law, periodic orbits in spectra through Gutzwiller's trace formula, the Ehrenfest time in the "
-        "quantum standard map, light in a dielectric microcavity from the boundary element method, and "
-        "nonlinear eigenvalue problems by contour integrals.",
-        ["55", "56", "58", "59", "60"],
+        "quantum standard map, light in a dielectric microcavity from the boundary element method and in a movie "
+        "with its rays, and nonlinear eigenvalue problems by contour integrals.",
+        ["55", "56", "58", "59", "62", "60"],
     ),
     (
         "Interacting particles",
