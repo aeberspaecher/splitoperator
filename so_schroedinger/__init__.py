@@ -15,6 +15,7 @@ from . import (
     bec,
     billiards,
     bohm,
+    brownian,
     cavities,
     control,
     dipolar,

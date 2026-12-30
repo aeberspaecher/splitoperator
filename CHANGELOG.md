@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- `so.brownian`: quantum Brownian motion. `CaldeiraLeggett` propagates the
+  Caldeira–Leggett master equation (friction $\gamma$ and a heat bath at
+  $k_BT$) for the Wigner function by a symmetric split step: free motion as
+  a phase after a Fourier transform in $x$, the quantum force
+  $V(x + r/2) - V(x - r/2)$ in the mixed representation, and friction with
+  noise as an exactly solved Ornstein–Uhlenbeck step. Time-dependent
+  potentials, pure states, density matrices and Wigner functions as start
+  states, the minimal Lindblad correction (`lindblad=True`), the classical
+  Kramers equation (`classical=True`), and purity, negativity and moments.
+  `animate_wigner` animates Wigner functions with marginals, or several side
+  by side; `thermal_wigner` gives the thermal oscillator state. Notebook 61:
+  a cat state that decoheres in bursts long before it thermalizes, and a
+  driven double well whose chaos a weak bath makes classical, with embedded
+  animations.
 - `so.embed_animation(anim)`: shows any Matplotlib animation in a notebook
   as an embedded H.264 video that loops by itself (muted, with controls,
   sized for phones), or as the JavaScript player where ffmpeg is missing.

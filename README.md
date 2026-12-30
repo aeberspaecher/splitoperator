@@ -318,6 +318,21 @@ clicks = so.jumps.trajectory(grid, monitor, dt, n_steps, rng=1, callback=obs)
 rho = so.jumps.master_equation(grid, so.jumps.Localization(rate=0.3, width=0.5), rho0, dt, n_steps)
 ```
 
+`so.brownian` adds friction and temperature: the Caldeira–Leggett master
+equation of a particle in a heat bath, propagated as a Wigner function by a
+split step of free motion, the quantum force and an exactly solved
+Ornstein–Uhlenbeck step, with the classical Kramers equation for comparison
+and an animation of phase space:
+
+```python
+from so_schroedinger.brownian import CaldeiraLeggett, animate_wigner
+
+bath = CaldeiraLeggett((-12, 12), 256, 8.0, 256, potential=lambda x: x**2 / 2, gamma=0.05, temperature=1.0)
+bath.set_wavefunction(lambda x: np.exp(-((x - 4) ** 2) / 2) + np.exp(-((x + 4) ** 2) / 2))  # a cat state
+times, frames = bath.evolve(dt=0.02, n_steps=3000, every=25)
+anim = animate_wigner(bath.x, bath.p, frames, times)  # fringes vanish first, then the cat thermalizes
+```
+
 ## Three dimensions and GPUs
 
 `so.Grid3d` works like the 2d grid, with `r = (X, Y, Z)`, and
@@ -676,6 +691,7 @@ and the animation cells take a while.
 | `58_ehrenfest_time.ipynb` | the Ehrenfest time in the quantum standard map: Husimi functions following the classical filaments and then breaking up, the out-of-time-order correlator against its classical limit, t_E growing like ln(1/ħ)/λ, and the algebraic contrast of regular motion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/58_ehrenfest_time.ipynb) |
 | `59_dielectric_limacon_bem.ipynb` | light in a dielectric limaçon from the boundary element method: Kress quadrature and symmetry folding, a check against the disk, modes with directional emission and their ray-model far field, and the fractal Weyl law against the Fresnel-weighted multifractal repeller | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/59_dielectric_limacon_bem.ipynb) |
 | `60_nonlinear_eigenvalue_problems.ipynb` | nonlinear eigenvalue problems by Beyn's contour integral method: Keldysh's theorem, a delay equation with exact eigenvalues, degenerate pairs and a spurious real root of the dielectric disk, and the limaçon resonances against AAA | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/60_nonlinear_eigenvalue_problems.ipynb) |
+| `61_quantum_brownian_motion.ipynb` | quantum friction in phase space: the Caldeira–Leggett equation as a Wigner-function split step, checked against the damped oscillator; animations of a cat state that loses its fringes in bursts long before it thermalizes, and of a chaotic driven double well whose Wigner function a weak bath keeps classical | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/61_quantum_brownian_motion.ipynb) |
 | `62_limacon_light_leaking.ipynb` | a movie of light leaking from the limaçon: one colour of light by energy filtering, rays started from the boundary Husimi function and split by Fresnel's laws in time, wave and rays side by side in real and phase space, far fields that agree and lifetimes that do not | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/62_limacon_light_leaking.ipynb) |
 | `63_wave_becomes_picture.ipynb` | a featureless blob in a harmonic trap that turns into the Schrödinger equation and a portrait: a quarter period as a Fourier transform, the Gerchberg–Saxton algorithm run with the propagator, optical vortices and MRAF, and a lens in free space | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/63_wave_becomes_picture.ipynb) |
 
@@ -711,6 +727,9 @@ of the documentation shows all of them, grouped by topic.
   potentials
 - `so_schroedinger.jumps`: quantum jump trajectories and the Lindblad master
   equation for measurement and decoherence
+- `so_schroedinger.brownian`: quantum Brownian motion, the Caldeira–Leggett
+  equation for the Wigner function (friction, thermal noise, decoherence),
+  and phase space animations
 - `so_schroedinger.floquet`: quasienergies and Floquet states
 - `so_schroedinger.control`: optimal control of pulses by gradient ascent
 - `so_schroedinger.dipolar`: dipolar interactions in condensates

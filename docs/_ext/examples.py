@@ -67,8 +67,9 @@ GROUPS = [
     ),
     (
         "Open systems, three dimensions and play",
-        "Measurement and decoherence, 3D grids and GPUs, and an interactive sandbox.",
-        ["25", "26", "27"],
+        "Measurement and decoherence, friction and temperature in phase space, 3D grids and GPUs, and an "
+        "interactive sandbox.",
+        ["25", "61", "26", "27"],
     ),
 ]
 
