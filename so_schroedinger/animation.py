@@ -1,17 +1,81 @@
 """Animations of time-propagated wavepackets.
 
 The functions here return :class:`matplotlib.animation.FuncAnimation`
-objects. In a Jupyter notebook, display them with
-``IPython.display.HTML(anim.to_jshtml())``; save them to a file with
-``anim.save("movie.mp4")`` (needs ffmpeg) or ``anim.save("movie.gif")``.
+objects. In a Jupyter notebook, display them with :func:`embed_animation`,
+which embeds a small looping video (or a JavaScript player where ffmpeg is
+missing); save them to a file with ``anim.save("movie.mp4")`` (needs ffmpeg)
+or ``anim.save("movie.gif")``.
 """
+
+import base64
+import tempfile
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import animation as _mpl_animation
 from matplotlib.animation import FuncAnimation
 from matplotlib.colors import hsv_to_rgb
 
-__all__ = ["animate1d", "animate2d", "complex_to_rgb"]
+__all__ = ["animate1d", "animate2d", "complex_to_rgb", "embed_animation"]
+
+
+def embed_animation(anim, fmt=None, dpi=144, loop=True, crf=28):
+    r"""Show a Matplotlib animation in a notebook, as an embedded video.
+
+    The default embeds an H.264 video that plays and loops by itself, muted,
+    with controls to pause and scrub. It is typically 20 to 100 times
+    smaller than the JavaScript player of ``anim.to_jshtml()``, which stores
+    every frame as a PNG image, so notebooks stay small and their pages in
+    the documentation load quickly, also on phones. Without ffmpeg (as in
+    JupyterLite) the JavaScript player is used instead.
+
+    Parameters
+    ----------
+    anim : matplotlib.animation.Animation
+        E.g. from :func:`animate1d`, :func:`animate2d` or a
+        :class:`~matplotlib.animation.FuncAnimation` of your own.
+    fmt : {"video", "jshtml"}, optional
+        Force the format. Default: "video" if Matplotlib finds ffmpeg,
+        "jshtml" otherwise.
+    dpi : float, optional
+        Resolution of the video frames. The video is shown at the size of
+        the figure at 72 dpi, so the default 144 gives sharp frames on high
+        resolution screens.
+    loop : bool, optional
+        Loop the video.
+    crf : int, optional
+        H.264 quality (constant rate factor): lower is better and larger,
+        18 is nearly lossless, 28 is plenty for smooth fields.
+
+    Returns
+    -------
+    IPython.display.HTML
+    """
+
+    from IPython.display import HTML
+
+    if fmt is None:
+        fmt = "video" if _mpl_animation.writers.is_available("ffmpeg") else "jshtml"
+    if fmt == "jshtml":
+        return HTML(anim.to_jshtml())
+    if fmt != "video":
+        raise ValueError(f"fmt must be 'video' or 'jshtml', not {fmt!r}")
+
+    fps = 1000.0 / getattr(anim, "_interval", 40)
+    writer = _mpl_animation.FFMpegWriter(fps=fps, codec="h264", extra_args=["-crf", str(crf), "-preset", "slow"])
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "animation.mp4"
+        anim.save(path, writer=writer, dpi=dpi)
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+    width = int(round(anim._fig.get_figwidth() * 72))
+    attributes = "controls autoplay muted playsinline" + (" loop" if loop else "")
+    return HTML(
+        f'<video {attributes} width="{width}" style="max-width: 100%; height: auto">\n'
+        f'  <source type="video/mp4" src="data:video/mp4;base64,{data}">\n'
+        "  Your browser does not play embedded H.264 videos.\n"
+        "</video>"
+    )
 
 
 def animate1d(
