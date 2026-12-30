@@ -54,6 +54,7 @@ Physics modules
    so_schroedinger.control
    so_schroedinger.multicomponent
    so_schroedinger.jumps
+   so_schroedinger.brownian
    so_schroedinger.floquet
    so_schroedinger.scattering
    so_schroedinger.spectroscopy
