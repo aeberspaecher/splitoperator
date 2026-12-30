@@ -1,0 +1,164 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{16}{Chaotic scattering and resonances}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item Resonances: what an open system has instead of levels
+    \item Three disks: the repeller, escape rate and fractal dimension
+    \item Periodic orbits and cycle expansions
+    \item Exact resonances by wave matching; semiclassical ones from a zeta function
+    \item The gap and the fractal Weyl law
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 16. Lab: notebooks \nb{55}, \nb{56}, \nb{58}.}
+\end{frame}
+
+\begin{frame}{Where we are}
+  Lecture 15: levels of a closed system from periodic orbits.
+  \medskip
+
+  Today: open the billiard.
+  \begin{itemize}
+    \item almost every particle leaves, but a fractal set of orbits stays forever
+    \item almost every wave leaves too: no levels, only \alert{resonances}
+    \item how many long-lived resonances are there? A fractional power of $k$, set by the fractal
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resonances}
+  \begin{itemize}
+    \item purely outgoing solutions, $\psi \sim \ee^{\ii kr}$: only at complex $k_n$, $\Im k_n < 0$
+    \item not normalizable: they grow as $\ee^{\abs{\Im k_n}r}$, the wave that left long ago
+    \item in time ($\hbar = m = 1$, $E = k^2/2$):
+      \[ \abs{\ee^{-\ii E_nt}}^2 = \ee^{-\Gamma_nt},\qquad \Gamma_n = -2\Re k_n\Im k_n \]
+    \item poles of the S-matrix; lecture 4 met them as transmission peaks
+    \item complex scaling or absorbers make them eigenvalues \parencite{Moiseyev2011}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three disks}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item radius $a$, triangle of side $R$; here $R/a = 6$ \parencite{Eckhardt1987,GaspardRice1989}
+        \item almost every ray escapes after a few bounces
+        \item one orbit for every infinite sequence of disks with no repeats: the \alert{repeller}
+        \item Poincaré section: strips inside strips, a Cantor set
+        \item survival $P(L) \sim \ee^{-\gamma_0L}$; partial dimension $d_H$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{tikzpicture}[scale=0.55]
+        \foreach \a in {90,210,330} \fill[tourrule] (\a:2.3) circle (0.6);
+        \draw[tourblue,thick] (90:1.7) -- (210:1.7) -- (330:1.7) -- cycle;
+        \draw[tourorange,thick] (210:1.7) -- (330:1.7);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\figframe{The repeller}{ch16_repeller}{Short periodic orbits and the Poincaré section: the rays that stay longer lie in ever thinner strips.}
+
+\begin{frame}{Periodic orbits and cycle expansions}
+  \begin{itemize}
+    \item fundamental domain (a sixth of the plane): each orbit a binary word, 0 = back, 1 = on
+    \item stability $\Lambda_p$ from flight and reflection matrices
+    \item dynamical zeta function:
+      \[ \frac{1}{\zeta(s, \beta)} = \prod_p\left(1 - \frac{\ee^{sL_p}}{\abs{\Lambda_p}^\beta}\right) \]
+    \item $\beta = 1$: zero at $s = \gamma_0$; zero through $s = 0$ at $\beta = d_H$ (Bowen)
+    \item expand in bounces: $t_{01} \approx t_0t_1$, long orbits shadowed by short ones \parencite{CvitanovicEckhardt1989}
+    \item four bounces: $\gamma_0 = 0.4103$, $d_H = 0.2895$ \parencite{LuSridharZworski2003}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exact resonances by wave matching}
+  \begin{itemize}
+    \item outgoing waves from each disk, $\sum_l c_l^jH_l^{(1)}(kr_j)\ee^{\ii l\theta_j}$
+    \item Graf's theorem + $\psi = 0$ on each disk: $M(k)\,c = 0$ \parencite{Wirzba1999}
+      \[ M_{ml}^{jj'} = \delta_{jj'}\delta_{ml} + (1 - \delta_{jj'})\frac{J_m(ka)}{H_m^{(1)}(ka)}H_{l - m}^{(1)}(kR)\,\ee^{\ii(l - m)\phi_{jj'}} \]
+    \item truncate at $\abs l \lesssim ka$; split by symmetry (A1: a sixth)
+    \item resonances = complex zeros of $\det M(k)$
+    \item find them: argument principle, AAA rational fits \parencite{Nakatsukasa2018}, or Beyn (lecture 17)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Semiclassical resonances}
+  Same orbits, quantum weights: the Gutzwiller--Voros zeta function
+  \[ Z(k) = \prod_p(1 - t_p),\qquad t_p = (-1)^{n_p}\frac{\ee^{\ii kL_p}}{\abs{\Lambda_p}^{1/2}} \]
+  \begin{itemize}
+    \item $(-1)^{n_p}$: a Dirichlet phase $\ee^{-\ii\pi}$ per bounce
+    \item its zeros sit on the exact resonances; error $\propto 1/k$
+    \item classical decay line: $\Im k = -\gamma_0/2$
+    \item no resonance above the \alert{pressure} $P(\frac12) = -0.12$: a \alert{gap} since $d_H < \frac12$ \parencite{Ikawa1988,NonnenmacherZworski2009}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why can waves live longer than particles?}
+  \begin{enumerate}
+    \item classical ensemble: weight $1/\abs\Lambda$ per orbit, decay $\gamma_0$
+    \item a wave: amplitude $1/\abs\Lambda^{1/2}$, probability its square, but amplitudes of different orbits \alert{interfere}
+    \item constructive interference along trapped orbits holds the wave longer: resonances above $-\gamma_0/2$
+    \item but never forever: the gap $P(\frac12)$ bounds the lifetime
+  \end{enumerate}
+  \medskip
+  A packet at $k_0 = 25$: steps up to the Ehrenfest time, then decay at $\Gamma \approx 6.5$ instead of the classical $\gamma_0k_0 \approx 10.3$.
+\end{frame}
+
+\begin{frame}{The fractal Weyl law}
+  \begin{itemize}
+    \item closed billiard: $N(k) \sim k^2$, one state per Planck cell of the energy shell
+    \item open system, long-lived resonances only ($\Im k > -C$): they live on the repeller
+    \item Sjöstrand: $N_C(k) \sim k^{(D + 1)/2}$, $D = 1 + 2d_H$ the repeller's dimension \parencite{Sjostrand1990}
+      \[ N_C(k) \sim k^{1 + d_H} = k^{1.29} \]
+    \item three disks \parencite{LuSridharZworski2003}; four spheres in 3d \parencite{Eberspaecher2010}
+  \end{itemize}
+\end{frame}
+
+\figframe{Resonances and the fractal Weyl law}{ch16_resonances}{Exact and semiclassical resonances agree; their number grows as $k^{1 + d_H}$ over almost three decades.}
+
+\begin{frame}{Check yourself}
+  \begin{enumerate}\small
+    \item A resonance has $k = 20 - 0.1\ii$. What is its decay rate $\Gamma$ ($\hbar = m = 1$)?
+      \pause\\ \alert{$\Gamma = -2\Re k\Im k = 4$.}\pause
+    \item Why do two disks have $d_H = 0$?
+      \pause\\ \alert{Only one trapped orbit: a point in the section.}\pause
+    \item Would a repeller with $d_H > \frac12$ have a gap?
+      \pause\\ \alert{No: then $P(\frac12) > 0$ and the bound is empty.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}\small
+    \item Open systems have resonances, complex $k_n$ whose imaginary parts are decay rates.
+    \item Three disks trap orbits only on a fractal repeller, described completely by periodic orbits.
+    \item Cycle expansions give the escape rate and the dimension from a few short orbits.
+    \item Exact resonances: zeros of a wave-matching determinant. Semiclassical ones: zeros of the Gutzwiller--Voros zeta function.
+    \item Interference keeps waves longer than particles, but a gap bounds it.
+    \item Long-lived resonances count the repeller: $N \sim k^{1 + d_H}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}\small
+      \item Notebook 55: repeller, cycle expansions, exact and semiclassical resonances, a leaking packet, the fractal Weyl law
+      \item Notebook 56: length spectra and harmonic inversion for the same disks
+      \item Notebook 58: the Ehrenfest time and the out-of-time-order correlator
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Gaspard1998}
+    \item \fullcite{ChaosBook}
+    \item \fullcite{Wirzba1999}
+    \item \fullcite{Zworski2017}
+    \item \fullcite{LuSridharZworski2003}
+  \end{itemize}
+\end{frame}
+\end{document}

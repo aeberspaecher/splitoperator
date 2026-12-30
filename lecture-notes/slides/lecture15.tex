@@ -1,0 +1,188 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{15}{Semiclassical quantization}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item WKB: wavefunctions from the classical momentum
+    \item Turning points, connection formulas and the Maslov index
+    \item Bohr--Sommerfeld and EBK quantization; Weyl's law
+    \item Gutzwiller's trace formula and length spectra
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 15. Lab: notebooks \nb{54}, \nb{56}, \nb{50}.}
+\end{frame}
+
+\begin{frame}{Where we are}
+  Lectures 1--14: how a wave \alert{moves}.
+  \medskip
+
+  Part V: what it \alert{settles into}: levels, resonances, modes of a cavity.
+  \begin{itemize}
+    \item a spectrum is the Fourier transform of something in time (lecture 3)
+    \item a level is a wave that returns to itself in phase after a round trip
+    \item for small $\hbar$, the round trips are those of classical orbits
+  \end{itemize}
+  \medskip
+  Today: turn that sentence into formulas, in one dimension and beyond.
+\end{frame}
+
+\begin{frame}{The WKB approximation}
+  \begin{itemize}
+    \item $\psi = \ee^{\ii S/\hbar}$, expand $S = S_0 + \hbar S_1 + \dots$
+    \item $S_0' = \pm p(x)$, $p = \sqrt{2m(E - V)}$: Hamilton--Jacobi
+    \item $S_1 = \frac{\ii}{2}\ln p$: the amplitude keeps the current constant
+  \end{itemize}
+  \[
+    \psi(x) \approx \frac{C_\pm}{\sqrt{p(x)}}\exp\left(\pm\frac{\ii}{\hbar}\int^x p\,\dd x'\right)
+  \]
+  \begin{itemize}
+    \item valid where the wavelength changes slowly: $\abs{\dd\lambda/\dd x} \ll 1$
+    \item forbidden region: $\abs p^{-1/2}\ee^{\pm\int\abs p\,\dd x/\hbar}$
+    \item fails at turning points, $p \to 0$ \parencite{Wentzel1926,Kramers1926,Brillouin1926}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Turning points cost a quarter cycle}
+  Near a smooth turning point $V \approx E + F(x - b)$: the exact solution is an Airy function (the bouncer, lecture 5).
+  \[
+    \frac{2}{\sqrt{p}}\cos\left(\frac1\hbar\int_x^b p\,\dd x' - \frac\pi4\right)
+    \;\longleftrightarrow\;
+    \frac{1}{\sqrt{\abs p}}\exp\left(-\frac1\hbar\int_b^x\abs p\,\dd x'\right)
+  \]
+  \begin{itemize}
+    \item reflection at a smooth turning point: phase loss $\pi/2$
+    \item at a hard wall ($\psi = 0$): phase loss $\pi$
+    \item Langer's uniform approximation: the stretched Airy function itself, accurate through $b$ \parencite{Langer1937}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bohr--Sommerfeld and the Maslov index}
+  The wave built from the left must agree with the one built from the right:
+  \[
+    \oint p\,\dd x = 2\pi\hbar\left(n + \frac{\mu}{4}\right)
+  \]
+  \begin{itemize}
+    \item $\mu$ = phase losses per round trip in units of $\pi/2$ \parencite{MaslovFedoriuk}
+    \item smooth well: $\mu = 2$, the familiar $n + \frac12$
+    \item bouncer (floor + slope): $\mu = 3$; box: $\mu = 4$
+    \item exact for the harmonic, Morse and box potentials
+    \item each state takes one Planck cell $2\pi\hbar$ of phase space
+  \end{itemize}
+\end{frame}
+
+\figframe{Bohr--Sommerfeld and uniform WKB}{ch15_wkb}{Errors fall with $n$ only with the right Maslov index. The uniform state stays accurate through the turning point.}
+
+\begin{frame}{Tunneling with the same integrals}
+  \begin{itemize}
+    \item tunneling integral $\theta = \frac1\hbar\int\abs p\,\dd x$ between the turning points
+    \item barrier: $T \approx \ee^{-2\theta}$ (Gamow), $T = 1/(1 + \ee^{2\theta})$ (Kemble; exact for a parabola)
+    \item double well (lecture 3): $\Delta \approx \frac{\omega}{\pi}\ee^{-\theta}$, attempt frequency times tunneling amplitude
+    \item lowest doublets: a correction factor of order one \parencite{Garg2000}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Where does the $\frac12$ come from in time?}
+  \begin{enumerate}
+    \item the Van Vleck propagator carries $\ee^{-\ii\nu\pi/2}$, with $\nu$ the number of foci passed
+    \item a Gaussian in a harmonic trap: its \alert{Gouy phase} drops by $\pi/2$ at each focus, in position or in momentum
+    \item where the foci lie depends on the packet; their number per period does not: two
+    \item $\pi$ per period: $\ee^{-\ii\pi} = \ee^{-\ii\omega T/2}$, the zero-point phase of $E_0 = \hbar\omega/2$
+  \end{enumerate}
+  \medskip
+  The Maslov index of a stationary state counts foci per period of its orbit.
+\end{frame}
+
+\begin{frame}{More dimensions: tori and Weyl's law}
+  \begin{itemize}
+    \item integrable systems: orbits on tori; EBK rule for each loop \parencite{Einstein1917,Keller1958}
+      \[ \oint_{\gamma_j}\vec p\cdot\dd\vec q = 2\pi\hbar\left(n_j + \frac{\mu_j}{4}\right) \]
+    \item circle billiard: tori of fixed $m$, caustic at $r_\mathrm c = m/k$; radial loop $\mu = 3$
+    \item chaotic systems: no tori, no quantum numbers (Einstein, 1917!)
+    \item always valid: one state per Planck cell, Weyl's law \parencite{Weyl1912}
+      \[ N(k) \approx \frac{A}{4\pi}k^2 - \frac{P}{4\pi}k \]
+    \item blind to the dynamics: the chaos is in the fluctuations
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gutzwiller's trace formula}
+  $d(E) = \frac{1}{2\pi\hbar}\int\tr\ee^{-\ii\Ham t/\hbar}\ee^{\ii Et/\hbar}\dd t$, with the Van Vleck propagator and stationary phase \parencite{Gutzwiller1971}:
+  \[
+    d(E) = \bar d(E) + \frac{1}{\pi\hbar}\Re\sum_p\sum_{r\ge1}
+    \frac{T_p\,\ee^{\ii rS_p/\hbar - \ii r\mu_p\pi/2}}{\abs{\det(M_p^r - 1)}^{1/2}}
+  \]
+  \begin{itemize}
+    \item $t \to 0$: Weyl's smooth term; finite $t$: \alert{periodic orbits}
+    \item action $S_p$ = frequency, stability $M_p$ = amplitude, Maslov index = phase
+    \item billiards: $S_p = \hbar kL_p$; unstable orbits: amplitude $\approx L_p/\abs{\Lambda_p}^{1/2}$, independent of $k$
+    \item integrable: families on tori, terms $\propto\sqrt{kL_p}$ (Berry--Tabor) \parencite{BerryTabor1977}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Length spectra: orbits from levels}
+  \[ S(L) = \sum_n w(k_n)\,\ee^{-\ii k_nL} \]
+  \begin{itemize}
+    \item Fourier transform of the spectrum in $k$, with a smooth window
+    \item peaks at the lengths of periodic orbits: the stationary twin of a packet's recurrences
+    \item circle: polygons and stars, $L_{w,v} = 2w\sin(\pi v/w)$, peaks growing like $\sqrt k$
+    \item three disks (lecture 16): isolated orbits, peaks fixed in height, predicted to a percent
+  \end{itemize}
+\end{frame}
+
+\figframe{Length spectra}{ch15_length_spectra}{Circle: families on tori, growing with $k$. Three disks: isolated orbits, heights from the trace formula.}
+
+\begin{frame}{Levels from orbits}
+  \begin{itemize}
+    \item the orbit sum does not converge on the real axis: exponentially many long orbits
+    \item a Fourier transform up to $L_\mathrm{max}$ resolves only $2\pi/L_\mathrm{max}$: needs orbits beyond the Heisenberg length
+    \item \alert{cycle expansion}: long orbits as combinations of short ones (lecture 16)
+    \item \alert{harmonic inversion}: fit damped exponentials, like filter diagonalization in lecture 3 \parencite{MainMandelshtamTaylor1997}
+    \item both reach the semiclassical accuracy, an error of order $\hbar$ in units of the spacing
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Check yourself}
+  \begin{enumerate}\small
+    \item A well has a hard wall on the left and a smooth slope on the right. What is $\mu$?
+      \pause\\ \alert{3: two for the wall, one for the turning point.}\pause
+    \item Why does a coherent state in a harmonic trap still have $E_0 = \hbar\omega/2$ although it never focuses?
+      \pause\\ \alert{Its phase falls uniformly; the total per period is still $\pi$, two units of $\mu$.}\pause
+    \item The length spectrum of a billiard has peaks that grow as you raise the window in $k$. Integrable or chaotic?
+      \pause\\ \alert{Integrable: families of orbits on tori, Berry--Tabor.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}\small
+    \item WKB builds waves from the classical momentum; turning points cost $\pi/2$, walls $\pi$.
+    \item Bohr--Sommerfeld with the Maslov index: $\oint p\,\dd x = 2\pi\hbar(n + \mu/4)$; the right $\mu$ matters at every $n$.
+    \item The same tunneling integral gives transmissions and splittings.
+    \item The Maslov phase is the Gouy phase of a packet: $\pi/2$ per focus.
+    \item Integrable systems quantize tori (EBK); all systems obey Weyl's law.
+    \item The trace formula writes the density of states as a sum over periodic orbits; length spectra read the orbits back from the levels.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}\small
+      \item Notebook 54: Bohr--Sommerfeld for four wells, uniform WKB, tunneling, the Gouy phase
+      \item Notebook 56: length spectra of the circle and three disks; harmonic inversion
+      \item Notebook 50: thawed Gaussians and Herman--Kluk, the time-dependent side
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{BrackBhaduri}
+    \item \fullcite{HellerBook}
+    \item \fullcite{Gutzwiller1990}
+    \item \fullcite{ChaosBook}
+    \item \fullcite{Main1999}
+  \end{itemize}
+\end{frame}
+\end{document}
