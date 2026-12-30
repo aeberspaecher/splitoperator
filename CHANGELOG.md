@@ -24,6 +24,7 @@
   50 to 400 kB, the notebooks folder from 114 MB to 62 MB (with the new
   animations below), and their pages in the documentation load that much
   faster (notebook 1: 6.1 MB to 0.3 MB).
+  Notebooks 62 and 63 use it as well (9.8 MB to 1.8 MB, 12.2 MB to 3.1 MB).
   New animations in six notebooks: the Wigner function against the
   classical ensemble in the quartic oscillator (11), a Bloch oscillation in
   position and momentum (15), the Airy packet that accelerates without a
