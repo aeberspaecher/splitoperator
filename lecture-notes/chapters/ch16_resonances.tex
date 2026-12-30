@@ -1,0 +1,285 @@
+\chapter{Chaotic scattering and resonances}\label{ch:resonances}
+
+A closed billiard has levels; an open one has none. A particle that
+enters the space between three hard disks bounces a few times and
+leaves, and so does almost every wave. What the open system has instead
+are \emph{resonances}: complex energies at which an outgoing wave exists
+without an incoming one, the poles of the scattering matrix that
+\cref{sec:resonances} met in one dimension. A wavepacket decays through
+them, and their imaginary parts are its decay rates. This lecture
+follows three disks in the plane, the simplest open chaotic system,
+from the classical side, where the orbits that never leave form a
+fractal, to the quantum side, where the resonances are found exactly by
+wave matching and semiclassically from periodic orbits. Their number
+obeys a law that sounds paradoxical: the count of long-lived states
+grows with a fractional power of the wavenumber, set by the fractal
+dimension of the classical trapped set.
+
+\section{Resonances}\label{sec:complex_resonances}
+
+A resonance is a solution of the stationary Schrödinger equation that is
+purely outgoing far away. For a particle of energy $E = k^2/2$ (with
+$\hbar = m = 1$), outgoing means $\psi \sim \ee^{\ii kr}$ in every
+direction, and such a solution exists only at isolated complex $k_n$ in
+the lower half plane. It is not normalizable: with $\Im k_n < 0$ it
+grows exponentially with $r$, the part of the wave that left long ago.
+In time it decays,
+\begin{equation}
+  \abs{\ee^{-\ii E_nt}}^2 = \ee^{2\Im E_n\,t} = \ee^{-\Gamma_nt} ,
+  \qquad \Gamma_n = -2\Re k_n\Im k_n ,
+  \label{eq:resonance_decay}
+\end{equation}
+so that $\Im k_n$ is a decay rate per unit length travelled. The
+resonances are the poles of the S-matrix continued to complex $k$, and
+the poles of the transmission of \cref{sec:resonances}; complex scaling
+and absorbing potentials (\cref{sec:absorbers}) make them eigenvalues of
+a non-Hermitian operator \parencite{Moiseyev2011}. In the time domain a
+packet that enters a trapping region leaves it as a sum of terms
+$\ee^{-\ii E_nt}$, and the longest-lived resonances near its energy
+dominate at late times.
+
+\section{Three disks}\label{sec:three_disks}
+
+Three hard disks of radius $a$ at the corners of an equilateral triangle
+of side $R$ are a billiard turned inside out
+\parencite{Eckhardt1987,GaspardRice1989}. A ray that enters the triangle
+is reflected from disk to disk until it escapes through one of the gaps.
+For $R/a = 6$, the case studied in this lecture, almost every ray leaves
+after a few bounces. Not all do. For every infinite sequence of disks,
+such as $1, 2, 3, 1, 2, 3, \dots$ or $1, 2, 1, 3, 2, \dots$, with no disk
+repeated twice in a row, there is exactly one orbit that visits them in
+that order forever, and every periodic sequence gives a periodic orbit
+(\cref{fig:repeller}a). The set of all these orbits is the
+\emph{repeller}, a set of measure zero in phase space.
+
+On a Poincaré section, the position $s$ of a bounce on one disk and the
+sine of the outgoing angle to the normal, the rays that bounce at least
+once more form two strips; those that bounce twice, four narrower
+strips inside them; and so on (\cref{fig:repeller}b). In the limit they
+form a Cantor set, the cross section of the repeller. Each additional
+bounce thins the strips by the stability eigenvalue $\Lambda$ of the
+orbits inside them, and the fraction of an ensemble that remains decays
+exponentially in the path length,
+\begin{equation}
+  P(L) \sim \ee^{-\gamma_0L} ,
+  \label{eq:escape_rate}
+\end{equation}
+with the \emph{escape rate} $\gamma_0$. The repeller is a fractal: its
+cross section along the unstable direction has a Hausdorff dimension
+$d_H$ between zero and one, the \emph{partial dimension}, and the full
+repeller in the three-dimensional energy shell has dimension $1 +
+2d_H$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch16_repeller}
+  \caption{The three-disk repeller ($R/a = 6$). (a) The five shortest
+    periodic orbits, labelled by their codes in the fundamental domain:
+    0 bounces between two disks, 1 runs around the triangle. (b) Poincaré
+    section on the side of one disk that faces the others, coloured by
+    the number of further bounces before the ray escapes. The rays that
+    stay longer lie in ever thinner strips: a Cantor set.}
+  \label{fig:repeller}
+\end{figure}
+
+\section{Periodic orbits and cycle expansions}\label{sec:cycle_expansion}
+
+Periodic orbits describe the repeller completely. By the symmetry of the
+triangle, every orbit can be folded into a fundamental domain, a sixth
+of the plane, where it becomes a binary word: 0 for a bounce back to the
+disk the ray came from, 1 for a flight on to the third disk. The orbit
+for each word is the shortest closed path that touches the disks in that
+order, and its stability eigenvalue $\Lambda_p$ follows from multiplying
+the matrices of the free flights and the reflections.
+
+Escape rate and dimension are zeros of \emph{dynamical zeta functions},
+products over the prime periodic orbits $p$,
+\begin{equation}
+  \frac{1}{\zeta(s, \beta)} = \prod_p\left(1 - \frac{\ee^{sL_p}}{\abs{\Lambda_p}^\beta}\right) .
+  \label{eq:dynamical_zeta}
+\end{equation}
+At $\beta = 1$ the zero $s = \gamma_0$ is the escape rate, and the value
+$\beta = d_H$ at which the zero passes through $s = 0$ is the partial
+dimension, Bowen's formula. The product converges fast when it is
+expanded in the number of bounces: long orbits are shadowed by
+combinations of short ones, $t_{01} \approx t_0t_1$ for the weights $t_p
+= \ee^{sL_p}/\abs{\Lambda_p}^\beta$, and the terms of the expansion
+contain only the small differences. This is the \emph{cycle expansion}
+\parencite{CvitanovicEckhardt1989,ChaosBook}. With orbits of up to four
+bounces it gives $\gamma_0 = 0.4103$ and $d_H = 0.2895$ to seven digits
+\parencite{LuSridharZworski2003}. The repeller is thin, $d_H < \frac12$,
+which will matter for the quantum gap.
+
+\section{Exact resonances by wave matching}\label{sec:kkr}
+
+Quantum mechanically, the wave scattered by disk $j$ is a sum of
+outgoing partial waves around its centre, $\sum_l c_l^j H_l^{(1)}(kr_j)
+\ee^{\ii l\theta_j}$. Graf's addition theorem rewrites the waves from
+the other disks as regular Bessel waves around disk $j$, and the
+condition $\psi = 0$ on each disk, partial wave by partial wave, is a
+linear system $M(k)\,c = 0$ with
+\begin{equation}
+  M_{ml}^{jj'}(k) = \delta_{jj'}\delta_{ml} + (1 - \delta_{jj'})
+  \frac{J_m(ka)}{H_m^{(1)}(ka)}\,H_{l - m}^{(1)}(kR)\,\ee^{\ii(l - m)\phi_{jj'}} ,
+  \label{eq:kkr}
+\end{equation}
+the Korringa--Kohn--Rostoker method of solid-state physics for a finite
+cluster \parencite{GaspardRice1989,Wirzba1999}. Partial waves with $\abs
+l > ka$ hardly scatter, so the matrix is truncated at $l_\mathrm{max}
+\approx ka$ plus a few, and the truncation error falls exponentially.
+The resonances are the complex zeros of $\det M(k)$. The symmetry group
+of the triangle splits the matrix into blocks for its irreducible
+representations; in the fully symmetric one, A1, the block is a sixth of
+the full matrix.
+
+Finding all zeros of an analytic function in a region of the complex
+plane is a numerical problem of its own. The argument principle counts
+them: the winding number of $\det M$ around a contour is the number of
+zeros inside, and contour integrals of $z\,(\ln\det M)'$ locate them.
+Rational approximations of $1/\det M$ on lines in the complex plane (the
+AAA algorithm) find the same zeros as poles, from far fewer evaluations
+\parencite{Nakatsukasa2018}. \Cref{sec:beyn} treats the general problem,
+of which these are special cases: $A(k)\,x = 0$ for a matrix that depends
+nonlinearly on its eigenvalue.
+
+\section{Semiclassical resonances and the gap}\label{sec:resonance_gap}
+
+The semiclassical counterpart of $\det M$ is the
+\emph{Gutzwiller--Voros zeta function}, built from the same periodic
+orbits as \eqref{eq:dynamical_zeta} but with the weights of the trace
+formula \eqref{eq:gutzwiller}:
+\begin{equation}
+  Z(k) = \prod_p\left(1 - t_p\right) , \qquad
+  t_p = (-1)^{n_p}\frac{\ee^{\ii kL_p}}{\abs{\Lambda_p}^{1/2}} ,
+  \label{eq:gv_zeta}
+\end{equation}
+where $n_p$ is the number of bounces of the orbit in the fundamental
+domain, each contributing a Dirichlet phase $\ee^{-\ii\pi}$. Its zeros,
+from a cycle expansion, lie on top of the exact resonances
+(\cref{fig:resonances}a), with an error that falls as $1/k$, the next
+order in $\hbar$.
+
+Two lines organize the picture. A classical ensemble decays at the rate
+$\gamma_0$ per unit length, and a resonance decays at $2\abs{\Im k}$,
+so the classical decay corresponds to $\Im k = -\gamma_0/2$; the
+resonances crowd around this line at large $k$. But none comes closer
+to the real axis than the \emph{topological pressure} $P(\frac12)$, the
+zero of \eqref{eq:dynamical_zeta} with the quantum weights
+$\abs{\Lambda_p}^{-1/2}$ in place of the classical $\abs{\Lambda_p}^{-1}$
+\parencite{Ikawa1988,GaspardRice1989}. For a thin repeller, $d_H <
+\frac12$, the pressure is negative, here $P(\frac12) = -0.12$: there is
+a \emph{gap} free of resonances below the real axis, and every wave
+leaves at least at that rate \parencite{NonnenmacherZworski2009}. The
+gap lies above $-\gamma_0/2$: interference along the trapped orbits can
+hold a wave longer than the classical particles, but never forever.
+
+A wavepacket started in the triangle shows both effects. The
+split-operator method with an absorbing boundary follows it as it leaks
+out. At first, the probability that remains near the disks follows the
+classical ensemble of the same Wigner function, in steps, one for each
+flight between disks; this lasts until about the Ehrenfest time of
+\cref{sec:ehrenfest_time}, when the packet has been stretched over the
+repeller. Then it decays exponentially, but more slowly than the
+classical ensemble: for a packet with $k_0 = 25$, at a rate close to
+that of the longest-lived resonances near $k_0$, $\Gamma \approx 6.5$,
+instead of the classical $\gamma_0k_0 \approx 10.3$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch16_resonances}
+  \caption{Resonances of three disks ($R/a = 6$, A1 symmetry).
+    (a) Exact resonances from wave matching \eqref{eq:kkr} and zeros of
+    the semiclassical zeta function \eqref{eq:gv_zeta}, with the
+    classical decay line $-\gamma_0/2$ and the gap $P(\frac12)$.
+    (b) Counting functions: the number $N(k)$ of resonances with $\Re k
+    < k$ in two strips below the real axis, semiclassical (thin lines, up
+    to $k = 6000$) and exact (thick, up to $k = 800$). They grow as
+    $k^{1 + d_H}$, not as $k^2$ like the levels of a closed billiard.}
+  \label{fig:resonances}
+\end{figure}
+
+\section{The fractal Weyl law}\label{sec:fractal_weyl}
+
+How many resonances are there? A closed billiard has $N(k) \sim k^2$
+levels below $k$ by Weyl's law \eqref{eq:weyl}, one per Planck cell of
+its three-dimensional energy shell. All resonances of the open system
+together grow even faster, but most of them lie deep in the complex
+plane and decay before they can be seen. The long-lived ones, in a strip
+$\Im k > -C$ below the axis, need a trapped set to live on, and the
+trapped set is the repeller. Counting the Planck cells of size $1/k$
+needed to cover it gives \emph{Sjöstrand's fractal Weyl law}
+\parencite{Sjostrand1990},
+\begin{equation}
+  N_C(k) \sim k^{1 + d_H} ,
+  \label{eq:fractal_weyl}
+\end{equation}
+with the exponent $(D + 1)/2$ set by the dimension $D = 1 + 2d_H$ of the
+repeller in the energy shell; the closed system, whose trapped set is
+the whole shell, $D = 3$, has the $k^2$ of Weyl's law.
+\textcite{LuSridharZworski2003} verified it for three disks with
+semiclassical zeros, and \textcite{Eberspaecher2010} for four spheres in
+three dimensions. \Cref{fig:resonances}b shows it over
+almost three decades: in each strip the counts grow as $k^{1.28}$ to
+$k^{1.29}$, against $1 + d_H = 1.2895$. Fits over a shorter range
+scatter, because the strings of resonances in \cref{fig:resonances}a
+move in and out of the strip as $k$ grows.
+
+The fractal Weyl law has been tested in microwave experiments with
+disks between metal plates and in numerical studies of open maps, and it
+reappears, modified, for light in dielectric cavities
+(\cref{sec:multifractal}), where partial reflection fills in the holes of
+the repeller.
+
+\begin{computebox}
+  \Notebook{55} draws the repeller, computes $\gamma_0$ and $d_H$ from
+  cycle expansions, finds the exact resonances by wave matching and the
+  semiclassical ones from the zeta function, follows a packet as it leaks
+  out of the triangle, and counts resonances up to $k = 6000$ for the
+  fractal Weyl law of \cref{fig:resonances}. \Notebook{56} turns the
+  same periodic orbits into length spectra and quantizes them by harmonic
+  inversion (\cref{sec:trace_formula}), and \notebook{58} measures the
+  Ehrenfest time of a chaotic map with the out-of-time-order correlator.
+  Try moving the disks apart to $R/a = 10$: does the gap grow or shrink
+  in units of $\gamma_0/2$, and why?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{Gaspard1998} treats chaotic scattering and escape rates,
+\textcite{ChaosBook} cycle expansions and the three-disk problem in
+detail, and \textcite{Wirzba1999} the exact quantization by wave
+matching. \textcite{Zworski2017} reviews the mathematics of resonances,
+the fractal Weyl law and the gap, and \textcite{Moiseyev2011} the
+non-Hermitian methods that make resonances computable for general
+potentials.
+
+\begin{problems}
+\item \emph{Decay rates.} Show that a resonance at $k_n$ decays as
+  \eqref{eq:resonance_decay}, and that its wave grows as $\ee^{\abs{\Im
+  k_n}r}$ far away. Interpret the growth with the finite speed of the
+  outgoing wave.
+
+\item \emph{Escape from two disks.} For two disks of radius $a$ at
+  distance $R$, the only trapped orbit bounces between them. Compute its
+  stability eigenvalue per bounce from the flight and reflection
+  matrices, and find $\gamma_0$, $d_H$ and $P(\frac12)$ from
+  \eqref{eq:dynamical_zeta}.
+
+\item \emph{Cycle expansion.} With the two shortest orbits 0 and 1 of the
+  three disks, $L_0 = 4$, $\Lambda_0 = 9.90$ and $L_1 = 4.27$, $\Lambda_1
+  = 11.8$ (in the fundamental domain), estimate $\gamma_0$ from $1 - t_0
+  - t_1 = 0$ with $t_p = \ee^{sL_p}/\abs{\Lambda_p}$. How close is it to
+  $0.4103$, and which orbit would improve it?
+
+\item \emph{Counting cells.} The fractal Weyl law in $f$ degrees of
+  freedom reads $N \sim \hbar^{-(D + 1)/2}$ for a trapped set of
+  dimension $D$ in the energy shell, a manifold of dimension $2f - 1$.
+  Check that $D = 2f - 1$ gives Weyl's law, and that it reduces to
+  \eqref{eq:fractal_weyl} for three disks. Why does the energy direction
+  add one to $D$?
+
+\item \emph{The gap.} Show that $P(1) = -\gamma_0$ and $P(d_H) = 0$ for
+  the pressure $P(\beta)$, defined as minus the zero $s$ of
+  \eqref{eq:dynamical_zeta}, and that $P(\frac12) < 0$ if $d_H < \frac12$.
+  Why does a thick repeller have no gap?
+\end{problems}

@@ -1,0 +1,325 @@
+\chapter{Semiclassical quantization}\label{ch:semiclassical}
+
+The first fourteen chapters asked how a wave moves. This part asks what
+it settles into: the levels of a closed system, the resonances of an
+open one, the modes of a cavity for light. These are stationary
+questions, but they are answered here with the ideas of the earlier
+chapters. A spectrum is the Fourier transform of something that happens
+in time (\cref{ch:spectra}); a level is a wave that returns to itself in
+phase after one round trip; and in the semiclassical limit the round
+trips are those of classical orbits. This lecture develops that picture
+in two steps. In one dimension, the WKB approximation builds
+wavefunctions from the classical momentum, and the Bohr--Sommerfeld rule,
+with the Maslov index that the turning points contribute, quantizes the
+orbit. In more dimensions, Gutzwiller's trace formula writes the density
+of states as a sum over periodic orbits, and its Fourier transform, the
+length spectrum, lets one read the classical orbits off a list of
+quantum levels.
+
+\section{The WKB approximation}\label{sec:wkb}
+
+Write the solution of the stationary Schrödinger equation $-\frac{\hbar^2}{2m}\psi'' +
+V\psi = E\psi$ as $\psi = \ee^{\ii S(x)/\hbar}$ and expand $S = S_0 +
+\hbar S_1 + \dots$ in powers of $\hbar$. The leading order is the
+Hamilton--Jacobi equation $S_0'^2/2m + V = E$, so $S_0' = \pm p(x)$ with
+the local classical momentum $p(x) = \sqrt{2m(E - V(x))}$. The next order
+gives $S_1 = \frac{\ii}{2}\ln p$, and together
+\begin{equation}
+  \psi(x) \approx \frac{C_\pm}{\sqrt{p(x)}}\,
+  \exp\left(\pm\frac{\ii}{\hbar}\int^x p(x')\,\dd x'\right) ,
+  \label{eq:wkb}
+\end{equation}
+the approximation of Wentzel, Kramers and Brillouin
+\parencite{Wentzel1926,Kramers1926,Brillouin1926}. The phase is the
+classical action in units of $\hbar$, and the amplitude $p^{-1/2}$ keeps
+the probability current $\abs{\psi}^2 p/m$ constant: the particle spends
+more time where it is slow. The approximation holds where the local
+wavelength $\lambda = 2\pi\hbar/p$ changes little over one wavelength,
+$\abs{\dd\lambda/\dd x} \ll 1$. In a classically forbidden region,
+$E < V$, the momentum is imaginary and \eqref{eq:wkb} becomes a growing
+and a decaying exponential, $\abs p^{-1/2}\exp(\pm\int\abs p\,\dd
+x/\hbar)$, with $\abs p = \sqrt{2m(V - E)}$.
+
+The condition fails at a classical turning point, where $p \to 0$ and
+the amplitude diverges. Near a smooth turning point $b$ the potential is
+linear, $V \approx E + F(x - b)$, and the exact solution is an Airy
+function, the wave of the quantum bouncer of \cref{sec:bouncer}. Its
+asymptotic forms on both sides match the oscillating and the decaying
+WKB waves, and fix the \emph{connection formula}
+\begin{equation}
+  \frac{2}{\sqrt{p}}\cos\left(\frac1\hbar\int_x^b p\,\dd x' - \frac\pi4\right)
+  \quad\longleftrightarrow\quad
+  \frac{1}{\sqrt{\abs p}}\exp\left(-\frac1\hbar\int_b^x\abs p\,\dd x'\right) .
+  \label{eq:connection}
+\end{equation}
+The wave inside is reflected at the turning point with a phase loss of
+$\pi/2$; a hard wall, where $\psi = 0$, reflects with a loss of $\pi$.
+Langer's \emph{uniform approximation} replaces the primitive form by the
+Airy function itself, stretched to fit the local action, and is accurate
+through the turning point \parencite{Langer1937}. \Cref{fig:wkb}b shows
+the difference for a quartic oscillator: the primitive form diverges at
+$b$, the uniform one is indistinguishable from the exact eigenstate.
+
+\section{Bohr--Sommerfeld quantization and the Maslov index}\label{sec:bohr_sommerfeld}
+
+In a well between turning points $a$ and $b$, the WKB wave built from
+the left must agree with the one built from the right. Using
+\eqref{eq:connection} at both ends, this is possible only if the total
+phase of a round trip is a multiple of $2\pi$:
+\begin{equation}
+  \oint p\,\dd x = 2\int_a^b p\,\dd x = 2\pi\hbar\left(n + \frac{\mu}{4}\right) ,
+  \qquad n = 0, 1, 2, \dots
+  \label{eq:bohr_sommerfeld}
+\end{equation}
+This is the Bohr--Sommerfeld rule of the old quantum theory, corrected
+by the \emph{Maslov index} $\mu$, which counts the phase losses of a
+round trip in units of $\pi/2$: one for each smooth turning point, two
+for each hard wall \parencite{MaslovFedoriuk}. A smooth well has $\mu =
+2$ and the familiar $n + \frac12$; the bouncer, with a floor and a smooth
+turning point, has $\mu = 3$; a box has $\mu = 4$. The left side of
+\eqref{eq:bohr_sommerfeld} is the area enclosed by the classical orbit
+in phase space, so each state occupies one Planck cell $2\pi\hbar$ of
+phase space, the origin of Weyl's law below.
+
+For the harmonic oscillator, the Morse oscillator of \cref{sec:revivals}
+and the box, \eqref{eq:bohr_sommerfeld} is exact. For other wells its
+error falls with $n$, as the wavelength shrinks compared with the scale
+of the potential (\cref{fig:wkb}a). The Maslov index matters at every
+$n$: with $\mu = 2$ for the bouncer, as if the floor were soft, every
+level is off by a quarter of the local level spacing, an error that does
+not shrink compared with the spacing.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch15_wkb}
+  \caption{WKB in one dimension. (a) Relative error of the
+    Bohr--Sommerfeld levels \eqref{eq:bohr_sommerfeld} for the quartic
+    oscillator $V = x^4$ and for the quantum bouncer $V = x$ above a hard
+    floor, with the correct Maslov index $\mu = 3$ and with the wrong
+    $\mu = 2$, which leaves an error of a quarter level spacing. (b) The
+    level $n = 10$ of the quartic oscillator near its right turning point
+    (grey line): exact, Langer's uniform WKB state and the primitive WKB
+    form, which diverges there.}
+  \label{fig:wkb}
+\end{figure}
+
+The same integrals give the tunneling results that earlier chapters
+quoted. Under a barrier the WKB wave loses the factor $\ee^{-\theta}$ in
+amplitude, with the \emph{tunneling integral} $\theta =
+\int\abs p\,\dd x/\hbar$ between the turning points; the transmission
+\eqref{eq:wkb_transmission} is $\ee^{-2\theta}$, and with the connection
+formulas carried through, $T = 1/(1 + \ee^{2\theta})$, which is exact for
+a parabolic barrier. The splitting of a double-well doublet,
+\eqref{eq:wkb_splitting}, is the attempt frequency $\omega/\pi$ times
+the tunneling amplitude $\ee^{-\theta}$; for the lowest doublets a
+factor of order one corrects it \parencite{Garg2000}.
+
+\subsection{The Maslov phase in time}
+
+Where does the $\frac12$ in $n + \frac12$ come from in a time-dependent
+picture? The Van Vleck propagator \eqref{eq:van_vleck} carries a phase
+$-\nu\pi/2$, where $\nu$ counts the foci that the family of trajectories
+has passed. A Gaussian packet in a harmonic oscillator shows it as its
+\emph{Gouy phase}, known from focused laser beams: whenever the packet
+is narrow, in position or in momentum, the family of trajectories that
+makes it up passes through a focus, and the phase of the packet relative
+to the classical action drops by $\pi/2$. A coherent state never
+focuses and loses its phase uniformly. Every packet, however, loses
+$\pi$ per period, and $\ee^{-\ii\pi} = \ee^{-\ii\omega T/2}$ is the
+zero-point phase of $E_0 = \hbar\omega/2$. The Maslov index of a
+stationary state is the count of foci per period of the orbit it lives
+on.
+
+\section{Tori, EBK quantization and Weyl's law}\label{sec:ebk}
+
+In more dimensions, \eqref{eq:bohr_sommerfeld} generalizes to
+integrable systems. Their trajectories lie on invariant tori in phase
+space, labelled by $f$ conserved actions, and the \emph{EBK rule} of
+Einstein, Brillouin and Keller quantizes each independent loop
+$\gamma_j$ on the torus,
+\begin{equation}
+  \oint_{\gamma_j}\vec p\cdot\dd\vec q = 2\pi\hbar\left(n_j + \frac{\mu_j}{4}\right) ,
+  \qquad j = 1, \dots, f ,
+  \label{eq:ebk}
+\end{equation}
+where $\mu_j$ counts the caustics that the loop crosses
+\parencite{Einstein1917,Keller1958}. A circular billiard is the
+standard example. Its eigenfunctions $J_m(kr)\cos m\varphi$ live on tori
+of rays with angular momentum $m$, which never come closer to the centre
+than the caustic circle $r_\mathrm c = m/k$: the radial loop touches the
+caustic once and the wall once, $\mu = 1 + 2 = 3$, and the angular loop
+none. Einstein noted in 1917 that the rule fails when the tori do not
+exist, as in the chaotic billiards of \cref{sec:billiards}; for those, no
+quantization of individual orbits is possible, and the trace formula
+below takes its place.
+
+What survives in every system is the counting. Each state takes a
+Planck cell of phase space, so the number of levels below $E$ is
+asymptotically the phase-space volume of the energy shell divided by
+$(2\pi\hbar)^f$. For a billiard of area $A$ and perimeter $P$ with
+Dirichlet walls, in terms of the wavenumber $k = \sqrt{2mE}/\hbar$,
+\begin{equation}
+  N(k) \approx \frac{A}{4\pi}k^2 - \frac{P}{4\pi}k + \dots ,
+  \label{eq:weyl}
+\end{equation}
+which is \emph{Weyl's law} \parencite{Weyl1912}, with the perimeter
+correction from the wall. The mean density of states $\bar d(k) =
+\dd N/\dd k$ grows linearly with $k$ in two dimensions. Weyl's law is
+blind to the dynamics: integrable and chaotic billiards of the same area
+have the same mean density. The dynamics sits in the fluctuations.
+
+\section{The trace formula}\label{sec:trace_formula}
+
+The density of states $d(E) = \sum_n\delta(E - E_n)$ is the trace of
+the operator $\delta(E - \Ham)$, and with \eqref{eq:spectrum} the
+Fourier transform of the trace of the propagator:
+\begin{equation}
+  d(E) = \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}
+  \tr\ee^{-\ii\Ham t/\hbar}\,\ee^{\ii Et/\hbar}\,\dd t .
+  \label{eq:trace_dos}
+\end{equation}
+Gutzwiller inserted the Van Vleck propagator \eqref{eq:van_vleck} for
+the trace and evaluated both the trace and the time integral by
+stationary phase \parencite{Gutzwiller1971}. The short paths with
+$t \to 0$ give the smooth Weyl term $\bar d(E)$; the stationary points at
+finite times are the classical \emph{periodic orbits}, paths that return
+to their start with their initial momentum. For a chaotic system, whose
+periodic orbits $p$ are isolated and unstable, the result is
+\begin{equation}
+  d(E) = \bar d(E) + \frac{1}{\pi\hbar}\Re\sum_p\sum_{r = 1}^\infty
+  \frac{T_p}{\abs{\det(M_p^r - 1)}^{1/2}}
+  \exp\left(\ii r\frac{S_p}{\hbar} - \ii r\frac{\mu_p\pi}{2}\right) ,
+  \label{eq:gutzwiller}
+\end{equation}
+\emph{Gutzwiller's trace formula}. Each primitive orbit $p$ and its
+repetitions $r$ contribute an oscillation in $E$ with the action $S_p =
+\oint\vec p\cdot\dd\vec q$ as its ``frequency'', the period $T_p$, the
+Maslov index $\mu_p$, and an amplitude set by its stability: the
+monodromy matrix $M_p$ maps a small deviation from the orbit after one
+period, and an unstable orbit, with eigenvalues $\Lambda_p$ and
+$1/\Lambda_p$, has $\abs{\det(M_p - 1)}^{1/2} \approx
+\abs{\Lambda_p}^{1/2}$. For a billiard, $S_p = \hbar kL_p$ with the
+length $L_p$ of the orbit, and each bounce off a Dirichlet wall adds two
+to $\mu_p$.
+
+In an integrable system the periodic orbits are not isolated but come
+in families that fill resonant tori, and the stationary phase over a
+family gives the \emph{Berry--Tabor formula} instead, with terms that grow
+as $\sqrt{kL_p}$ instead of staying constant \parencite{BerryTabor1977}.
+The difference explains why spectra of chaotic systems look random on
+the scale of the mean spacing and those of integrable systems do not.
+
+\subsection{Length spectra}
+
+The trace formula can be read backwards. In a billiard, $d(k)$ is a sum
+of oscillations $\ee^{\ii kL_p}$, so its Fourier transform with respect
+to $k$, the \emph{length spectrum}
+\begin{equation}
+  S(L) = \sum_n w(k_n)\,\ee^{-\ii k_nL} ,
+  \label{eq:length_spectrum}
+\end{equation}
+with a smooth window $w(k)$ on an interval $[k_0, k_1]$, has peaks at the
+lengths of the periodic orbits. It is the stationary counterpart of the
+recurrences of a wavepacket, and turns a list of numbers into a picture
+of classical mechanics. \Cref{fig:length_spectra}a shows it for the
+circle: the peaks sit at the lengths $L_{w,v} = 2w\sin(\pi v/w)$ of the
+polygons and stars with $w$ bounces and winding number $v$, and they
+grow with $k$ as Berry and Tabor predict. For the three disks of
+\cref{ch:resonances}, a chaotic system whose periodic orbits are all
+isolated, the peaks do not grow, and \eqref{eq:gutzwiller} predicts
+their heights, orbit by orbit, to a percent
+(\cref{fig:length_spectra}b).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch15_length_spectra}
+  \caption{Length spectra. (a) The circular billiard of radius one,
+    from the 10\,000 levels below $k = 200$, in two windows of $k$:
+    peaks at the polygon and star orbits $(w, v)$ and their repetitions,
+    higher in the upper window by about $\sqrt{k_1/k_0}$, as the
+    Berry--Tabor formula predicts for families of orbits. (b) Three disks
+    of radius one at distance six (\cref{ch:resonances}), from the
+    exact resonances with $\Re k < 800$ in the fully symmetric sector,
+    and the trace formula \eqref{eq:gutzwiller} with the periodic orbits
+    labelled by their symbolic codes. The peaks of isolated unstable
+    orbits do not grow with $k$.}
+  \label{fig:length_spectra}
+\end{figure}
+
+\subsection{Quantizing with periodic orbits}
+
+The other direction, from orbits to levels, is harder. The sum
+\eqref{eq:gutzwiller} does not converge on the real axis: the number of
+periodic orbits grows exponentially with their length, faster than
+their amplitudes fall. A Fourier transform of a periodic-orbit signal
+truncated at the length $L_\mathrm{max}$ resolves levels only to
+$2\pi/L_\mathrm{max}$, so it needs orbits longer than the Heisenberg
+length $2\pi\bar d$, and there are exponentially many of them. Two
+resummations avoid this. The \emph{cycle expansion} of the Gutzwiller--Voros
+zeta function, whose zeros are the semiclassical levels, organizes long
+orbits as combinations of short ones (\cref{sec:cycle_expansion}).
+\emph{Harmonic inversion} fits the truncated signal by a sum of damped
+exponentials instead of Fourier-transforming it, the filter
+diagonalization of \cref{sec:autocorrelation} applied to the variable
+$L$, and needs orbits only about twice as long as the Heisenberg length
+\parencite{MainMandelshtamTaylor1997,Main1999}. Both give levels to the
+semiclassical accuracy, an error of order $\hbar$ in units of the mean
+spacing, which neither resummation can remove.
+
+\begin{computebox}
+  \Notebook{54} quantizes the Morse and quartic oscillators, the bouncer
+  and the box with Bohr--Sommerfeld and the right Maslov index, builds
+  uniform WKB states, compares the tunneling formulas with exact
+  transmissions and splittings, and follows the Gouy phase of three
+  packets in a harmonic trap. \Notebook{56} computes the length spectra
+  of \cref{fig:length_spectra} and quantizes the three disks by harmonic
+  inversion of a periodic-orbit signal. \Notebook{50} builds thawed
+  Gaussians and the Herman--Kluk propagator, the time-dependent side of
+  the same semiclassics. Try quantizing $V = \abs x$ with
+  \eqref{eq:bohr_sommerfeld}: how fast does the error fall with $n$
+  compared with the quartic oscillator, and why?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{BrackBhaduri} is a thorough introduction to semiclassical
+physics, from WKB to the trace formula, and \textcite{HellerBook} develops
+it from the time-dependent side. \textcite{Gutzwiller1990} is the
+classic monograph on chaos and the trace formula, \textcite{ChaosBook}
+a free textbook on periodic orbit theory and cycle expansions, and
+\textcite{Main1999} reviews harmonic inversion. \textcite{Stockmann1999}
+describes the microwave experiments that tested much of this theory.
+
+\begin{problems}
+\item \emph{Power-law wells.} Show from \eqref{eq:bohr_sommerfeld} that
+  the levels of $V = \abs x^\nu$ scale as $E_n \propto (n +
+  \frac12)^{2\nu/(\nu + 2)}$. Check the limits $\nu = 2$ and $\nu \to
+  \infty$.
+
+\item \emph{The bouncer.} Quantize $V = Fx$ above a hard floor at $x = 0$
+  with $\mu = 3$ and compare with the exact levels $E_n = -a_n(\hbar^2
+  F^2/2m)^{1/3}$, with the zeros $a_n$ of the Airy function, for $n = 0$
+  and $n = 5$.
+
+\item \emph{The Gouy phase.} A Gaussian packet of width $\sigma \ll
+  (\hbar/m\omega)^{1/2}$ starts at rest in a harmonic trap. At which
+  times does it focus, and how many foci per period does it pass? Why is
+  the count the same for a packet with $\sigma \gg (\hbar/m\omega)^{1/2}$?
+
+\item \emph{EBK for the circle.} Quantize the circular billiard with
+  \eqref{eq:ebk}, using the actions of the radial and angular motion, and
+  compare the resulting $k_{m,n}$ with the zeros of $J_m$ for $m = 0$ and
+  $m = 10$. Where is the approximation worst?
+
+\item \emph{Weyl's law.} Count the levels of a square billiard of side
+  $\pi$, $E = (n_x^2 + n_y^2)/2$ with $n_x, n_y \ge 1$, below $k = 50$ and
+  compare with \eqref{eq:weyl}. Why does the perimeter term have a minus
+  sign?
+
+\item \emph{Two disks.} Two hard disks of radius $a$ at a centre distance
+  $R$ have a single periodic orbit, bouncing between them, of length
+  $L = 2(R - 2a)$ and stability $\Lambda = \left(R/a - 1 + \sqrt{(R/a)(R/a
+  - 2)}\right)^2$. Its Gutzwiller--Voros zeta function $1 - t$ with $t =
+  \ee^{\ii kL}/\sqrt\Lambda$ has zeros at complex $k$. Find them, and
+  interpret the imaginary part as a decay rate.
+\end{problems}

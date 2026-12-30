@@ -1,8 +1,12 @@
 # Quantum Mechanics in Motion
 
-Lecture notes and slides for the 14-week course on time-dependent quantum
-mechanics described in [`docs/course.md`](../docs/course.md), aimed at
-advanced undergraduates and beginning graduate students. Each chapter follows one week of the course,
+Lecture notes and slides for the 14-week course on quantum dynamics
+described in [`docs/course.md`](../docs/course.md), aimed at
+advanced undergraduates and beginning graduate students. Chapters 1 to 14
+follow the weeks of the course; part V (chapters 15 to 17) goes beyond it,
+to semiclassical quantization, chaotic scattering and resonances, and
+light in dielectric cavities, with the Helmholtz equation as a
+Schrödinger equation. Each chapter
 points to the notebooks of its lab, and ends with further reading and
 problems. The current builds are [`qm-in-motion.pdf`](qm-in-motion.pdf)
 (the notes) and [`slides/pdf/`](slides/pdf/) (one Beamer deck per lecture).

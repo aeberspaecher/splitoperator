@@ -1,0 +1,408 @@
+\chapter{Light: the Helmholtz equation as a Schrödinger equation}\label{ch:light}
+
+Much of what this course has shown for matter waves was first seen, or
+is best seen, with light. \Cref{sec:paraxial} met one bridge between the
+two: a light beam that varies slowly along its axis obeys the
+time-dependent Schrödinger equation with the axis as time. This lecture
+builds the other bridge, between the stationary equations. A
+monochromatic electromagnetic field in a dielectric obeys the
+\emph{Helmholtz equation}, and the Helmholtz equation is a stationary
+Schrödinger equation with a potential that depends on the energy. The
+dictionary is exact for the right geometry and polarization, and it is
+why microwave cavities could test the predictions of quantum chaos,
+why total internal reflection is tunneling, and why a whispering gallery
+mode is a quasi-bound state behind a centrifugal barrier. Where the
+dictionary fails, it fails instructively: the eigenvalue problem of an
+open cavity is nonlinear, the interfaces are sharp, and light has a
+polarization. The lecture ends with the dielectric limaçon, a microlaser
+whose chaotic ray dynamics makes it shine in one direction, computed
+with boundary integral equations.
+
+\section{From Maxwell to Helmholtz}\label{sec:helmholtz}
+
+In a linear, isotropic, non-magnetic dielectric with refractive index
+$n(\vec r)$ and no free charges, Maxwell's equations for fields with the
+time dependence $\ee^{-\ii\omega t}$ combine to
+\begin{equation}
+  \nabla\times\nabla\times\vec E = n^2(\vec r)\,k^2\,\vec E ,
+  \qquad k = \frac{\omega}{c} ,
+  \label{eq:curlcurl}
+\end{equation}
+with the vacuum wavenumber $k$ \parencite{Jackson}. With $\nabla\times\nabla\times =
+\nabla(\nabla\cdot) - \nabla^2$, and $\nabla\cdot(n^2\vec E) = 0$, the
+divergence term is $-\nabla(\vec E\cdot\nabla\ln n^2)$, which vanishes
+where $n$ is constant and is small where $n$ changes slowly on the scale of
+a wavelength. Then each Cartesian component obeys
+\begin{equation}
+  \left(\nabla^2 + n^2(\vec r)\,k^2\right)\psi = 0 ,
+  \label{eq:helmholtz}
+\end{equation}
+the Helmholtz equation.
+
+For a planar geometry that does not depend on $z$, such as a long
+dielectric rod, a flat microwave resonator or, approximately, a thin
+microdisk with an effective index, the fields separate into two
+polarizations, and \eqref{eq:helmholtz} becomes exact in two dimensions.
+For \emph{TM} polarization, with $\vec E = E_z\uvec z$, $\psi = E_z$ obeys
+\eqref{eq:helmholtz} everywhere, and $\psi$ and its normal derivative
+are continuous at an interface. For \emph{TE} polarization, with $\vec H
+= H_z\uvec z$, the field $\psi = H_z$ obeys
+\begin{equation}
+  \nabla\cdot\left(\frac{1}{n^2}\nabla\psi\right) + k^2\psi = 0 ,
+  \label{eq:te}
+\end{equation}
+which reduces to \eqref{eq:helmholtz} where $n$ is constant, but at an
+interface $\psi$ and $n^{-2}\partial_\nu\psi$ are continuous.
+
+\section{The dictionary}\label{sec:dictionary}
+
+Multiply \eqref{eq:helmholtz} by $-1$ and add $k^2\psi$ on both sides:
+\begin{equation}
+  -\nabla^2\psi + k^2\left(1 - n^2(\vec r)\right)\psi = k^2\psi .
+  \label{eq:helmholtz_schroedinger}
+\end{equation}
+This is the stationary Schrödinger equation $-\frac{\hbar^2}{2m}\nabla^2\psi
++ V\psi = E\psi$ in units with $\hbar^2/2m = 1$, with the energy $E = k^2$
+and the effective potential
+\begin{equation}
+  V_\mathrm{eff}(\vec r) = k^2\left(1 - n^2(\vec r)\right) .
+  \label{eq:v_eff}
+\end{equation}
+Equivalently, in the units $\hbar = m = 1$ of this course, a region of
+index $n$ in vacuum is a well of depth $(n^2 - 1)E$ for a particle of
+energy $E = k^2/2$. A higher index attracts light, as in the paraxial
+equation \eqref{eq:paraxial}. A dielectric cavity is a potential well, a
+fibre is a two-dimensional well that guides, and a periodic dielectric,
+a photonic crystal, is a crystal potential with bands and gaps for light
+\parencite{Joannopoulos2008}.
+
+The dictionary has three twists.
+
+\emph{The potential depends on the energy.} $V_\mathrm{eff}$ is
+proportional to $k^2$: a cavity looks deeper to blue light than to red,
+and at every frequency the energy lies above the potential outside, $E =
+k^2 > 0 = V_\mathrm{eff}$. Light in a finite dielectric body in vacuum is
+therefore never truly bound. It is held by reflection, or by the
+barriers of \cref{sec:wgm}, and leaks out; its modes are resonances
+(\cref{sec:complex_resonances}) at complex $k$, with the quality factor
+$Q = -\Re k/2\Im k$. Because $V_\mathrm{eff}$ depends on $k$, the
+problem of finding them is not a linear eigenvalue problem $\Ham\psi =
+E\psi$ but a nonlinear one, a point that becomes concrete in
+\cref{sec:beyn}. A split-operator calculation, which propagates the
+Schrödinger equation with a fixed potential, therefore describes light
+correctly at one energy only: \notebook{13} uses the well depth $(n^2
+- 1)E_0$ for $E_0 = k^2/2$ and selects that energy by filtering
+(\cref{sec:filtering}).
+
+\emph{Metals and microwave billiards.} Where the index is constant, as
+inside a flat metallic resonator whose height is less than half a
+wavelength, only the TM mode with $E_z$ independent of $z$ exists. It
+obeys the two-dimensional Helmholtz equation with $\psi = 0$ on the
+metal walls: exactly the Schrödinger equation of a quantum billiard with
+Dirichlet walls. This is why microwave resonators shaped like stadiums
+and Sinai billiards became the laboratory of quantum chaos: their
+resonance frequencies are the billiard levels, whose statistics follow
+random-matrix theory, and their field patterns show the scars of
+\cref{sec:billiards} \parencite{StockmannStein1990,Sridhar1991,Stockmann1999}.
+
+\emph{Polarization.} TE polarization, \eqref{eq:te}, has no exact
+counterpart in the single-particle Schrödinger equation with a scalar
+potential. Its interface condition is that of a particle with a
+position-dependent mass, $m \propto n^2$, the BenDaniel--Duke condition
+for electrons in semiconductor heterostructures. In three dimensions, the
+vector character of \eqref{eq:curlcurl} couples the polarizations at
+every interface, and the scalar picture is an approximation.
+
+\paragraph{Time.} The wave equation for light is of second order in
+time, with the dispersion $\omega = ck/n$, linear in $k$; the
+Schrödinger equation is of first order, with $E = k^2/2$. A pulse of
+light in vacuum therefore does not spread, a matter wavepacket does.
+The two meet in the envelope: a narrow-band pulse or a beam with a slowly
+varying envelope obeys the Schrödinger equation in a moving frame or
+along its axis (\cref{sec:paraxial}), with the group-velocity dispersion
+or the wavenumber as the mass. The time-dependent and the stationary
+bridge are two limits of the same Maxwell equations.
+
+\section{Total internal reflection is tunneling}\label{sec:tir}
+
+A plane wave in a medium of index $n$ that meets a flat interface to
+vacuum at the angle of incidence $\chi$ has the tangential wavenumber
+$nk\sin\chi$, which is conserved. Outside, the normal component is
+$k_\perp = k\sqrt{1 - n^2\sin^2\chi}$, real for $\sin\chi < 1/n$, where
+part of the wave is transmitted, and imaginary beyond the critical
+angle $\sin\chi_\mathrm c = 1/n$, where the field outside decays as
+$\ee^{-\kappa x}$ with $\kappa = k\sqrt{n^2\sin^2\chi - 1}$. In the
+language of \eqref{eq:helmholtz_schroedinger}, the motion along the
+interface carries the kinetic energy $n^2k^2\sin^2\chi$, and the normal
+motion has the energy $k^2 - n^2k^2\sin^2\chi$, negative outside the
+dielectric for $\sin\chi > 1/n$: the vacuum is a classically forbidden
+region, and the evanescent wave is the decaying tail of a wavefunction
+under a barrier. Below the critical angle, the reflection coefficient is
+given by \emph{Fresnel's formulas},
+\begin{equation}
+  R_\mathrm{TM} = \abs{\frac{n\cos\chi - \cos\chi_\mathrm t}{n\cos\chi + \cos\chi_\mathrm t}}^2 ,
+  \qquad
+  R_\mathrm{TE} = \abs{\frac{\cos\chi - n\cos\chi_\mathrm t}{\cos\chi + n\cos\chi_\mathrm t}}^2 ,
+  \label{eq:fresnel}
+\end{equation}
+with the refraction angle $\sin\chi_\mathrm t = n\sin\chi$; they are the
+reflection coefficients of a potential step of \cref{sec:barriers},
+with the different interface conditions of TM and TE. $R_\mathrm{TE}$
+vanishes at Brewster's angle, which has no counterpart for a scalar
+particle.
+
+Bring a second dielectric within a wavelength of the first, and the
+evanescent wave reaches it and couples into a propagating wave: this
+is \emph{frustrated total internal reflection}, tunneling through the
+vacuum gap, with the transmission falling as $\ee^{-2\kappa d}$ in the
+gap width $d$. It is used in beam splitters and in the prism couplers
+that feed light into microcavities. The lateral shift of a totally
+reflected beam, the Goos--Hänchen shift of \cref{sec:tunneling_time},
+is the time delay of a particle reflected from a barrier, measured in
+space.
+
+\section{Whispering galleries}\label{sec:wgm}
+
+In a dielectric disk of radius $R$, the angular momentum is conserved,
+and the TM modes are $\psi = R_m(r)\,\ee^{\ii m\varphi}$ with the radial
+equation
+\begin{equation}
+  -\frac{1}{r}\frac{\dd}{\dd r}\left(r\frac{\dd R_m}{\dd r}\right)
+  + \left[k^2(1 - n^2(r)) + \frac{m^2}{r^2}\right]R_m = k^2R_m ,
+  \label{eq:wgm_radial}
+\end{equation}
+a radial Schrödinger equation with a well inside the disk and a
+centrifugal barrier $m^2/r^2$ outside (\cref{fig:whispering}a). For $m <
+k$ the barrier is lower than $E = k^2$ and light escapes; for $nk > m >
+k$, a wave that hugs the rim inside, at the angle $\sin\chi = m/nkR$
+beyond the critical angle, has to tunnel through the barrier between
+$r = R$ and the outer turning point $r = m/k$. This is a
+\emph{whispering gallery mode}, named after the gallery of St Paul's
+Cathedral, where Rayleigh explained why a whisper creeps along the
+curved wall. Its lifetime is a tunneling time, and with the tunneling
+integral $\theta = \int_R^{m/k}\sqrt{m^2/r^2 - k^2}\,\dd r$ of
+\cref{sec:bohr_sommerfeld},
+\begin{equation}
+  Q \sim \ee^{2\theta} ,
+  \label{eq:wgm_q}
+\end{equation}
+which grows exponentially with $m$ at fixed $m/nkR$. The exact
+resonances solve the matching condition $n J_m'(nkR)H_m^{(1)}(kR) =
+J_m(nkR)H_m^{(1)\prime}(kR)$ for TM. Silica microspheres and microtoroids
+reach $Q \sim 10^8$ to $10^{10}$, and semiconductor microdisks carry
+whispering gallery lasers \parencite{McCall1992,Vahala2003}. The ray
+picture is the same as for the circular billiard of \cref{sec:ebk}: rays
+on a torus with a caustic at $r = m/nk$, totally reflected at every hit,
+leak only through the barrier the ray picture does not see.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ch17_whispering_gallery}
+  \caption{A whispering gallery mode of a dielectric disk ($n = 2$, TM,
+    $m = 12$, $kR = 7.671 - 0.00096\ii$, $Q \approx 4000$) as a quasi-bound
+    state. (a) The effective potential of \eqref{eq:wgm_radial} in units
+    of the energy $k^2$ (black), with the barrier between the rim and the
+    outer turning point $r = m/k$ (shaded), and the radial density
+    $r\abs{R_m}^2$ (blue, logarithmic scale), which tunnels through the
+    barrier and leaves as an outgoing wave. (b) The mode
+    $\abs{R_m(r)\cos m\varphi}^2$ on a logarithmic scale, with the rim
+    (solid) and the outer turning point (dashed).}
+  \label{fig:whispering}
+\end{figure}
+
+\section{Deformed cavities and directional emission}\label{sec:limacon}
+
+A circular microdisk laser emits evenly in all directions, which makes
+it hard to use. Deforming the disk breaks the conservation of angular
+momentum and, for a generic deformation, makes the ray dynamics partly or
+fully chaotic. \textcite{NoeckelStone1997} showed that the emission of
+such cavities follows the ray dynamics: a ray diffuses in the angle of
+incidence $\sin\chi$ from bounce to bounce until it enters the leaky
+region $\abs{\sin\chi} < 1/n$, where it loses part of its intensity by
+\eqref{eq:fresnel} at each hit. Pascal's limaçon, $\rho(\varphi) = R(1 +
+\eps\cos\varphi)$, with $\eps = 0.43$ and the index $n = 3.3$ of GaAs,
+combines the two properties a laser needs: long-lived modes with $Q$ up
+to $10^5$ and more, and emission almost entirely into one direction
+\parencite{WiersigHentschel2008}.
+
+The reason is a property of the chaotic ray dynamics, not of a single
+mode. Light that has survived many reflections sits near the unstable
+manifold of the chaotic repeller, the set of rays that never enter the
+leaky region (\cref{sec:three_disks}). This manifold crosses into the
+leaky region at a few places on the rim and at particular angles, and
+light refracts out there, into the same directions for every long-lived
+mode. A ray simulation with Fresnel's laws therefore predicts the far
+field of the waves (\cref{fig:limacon}d): a main beam along the symmetry
+axis and side lobes near $\pm140^\circ$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{ch17_limacon}
+  \caption{The dielectric limaçon ($\eps = 0.43$, $n = 3.3$, TM, modes
+    even under reflection). (a) Resonances with $kR < 25$ from the
+    boundary element method, coloured by $\log_{10}Q$, from leaky
+    (dark) to long-lived (yellow); the two modes shown are circled. (b) A
+    long-lived whispering gallery mode and (c) a leaky mode, intensity on
+    a logarithmic scale over five decades, with the rim in white. (d)
+    Their far-field intensities and that of rays followed with Fresnel's
+    laws from the tenth bounce on (grey): all emit mainly along
+    $\theta = 0$ and near $\pm140^\circ$.}
+  \label{fig:limacon}
+\end{figure}
+
+\section{Boundary integral equations}\label{sec:bem}
+
+For a cavity with a piecewise constant index, the field inside and
+outside is fixed by its values on the boundary. With the outgoing Green
+function of the Helmholtz equation in two dimensions, $G_k(\vec r, \vec
+r') = \frac{\ii}{4}H_0^{(1)}(k\abs{\vec r - \vec r'})$, Green's second
+identity expresses the field anywhere through the boundary values $u =
+\psi$ and $\varphi = \partial_\nu\psi$ on the rim $\Gamma$. Letting the
+point approach the rim from inside (with $G_{nk}$) and from outside (with
+$G_k$) gives two integral equations for the two unknown functions,
+\begin{equation}
+  (I - K_k)\,u + S_k\,\varphi = 0 , \qquad
+  (I + K_{nk})\,u - S_{nk}\,\varphi = 0 ,
+  \label{eq:bem}
+\end{equation}
+with the single-layer and double-layer operators $S_k\varphi(\vec r) =
+2\oint_\Gamma G_k\,\varphi\,\dd s'$ and $K_ku(\vec r) = 2\oint_\Gamma
+\partial_{\nu'}G_k\,u\,\dd s'$ \parencite{Wiersig2003}. Only the
+boundary is discretized: a two-dimensional problem becomes a
+one-dimensional one, and the outgoing radiation condition is built into
+the Green function, with no absorbing layer needed. The kernels have a
+logarithmic singularity, which Kress's quadrature handles exactly on a
+smooth closed curve; the error then falls exponentially with the number
+of boundary points, and about five points per wavelength give eight
+digits \parencite{Kress2014}. The discretized system $A(k)\,(u, \varphi)
+= 0$ has solutions only where $\det A(k) = 0$: at the resonances.
+
+The boundary element method has a trap that no amount of resolution
+removes. The exterior equation fails to determine the boundary data when
+$k$ happens to be a Dirichlet eigenvalue of the \emph{interior} with the
+vacuum wavenumber, and \eqref{eq:bem} inherits a spurious real root
+there. It is a perfectly good zero of $\det A$; the test is physical: a
+true resonance moves when the index changes, a spurious root does not.
+
+\section{Nonlinear eigenvalue problems}\label{sec:beyn}
+
+The boundary element matrix depends on $k$ through Hankel functions, the
+wave-matching matrix \eqref{eq:kkr} of the three disks likewise. Both
+are instances of the \emph{nonlinear eigenvalue problem}
+\begin{equation}
+  A(\lambda)\,x = 0 , \qquad x \ne 0 ,
+  \label{eq:nep}
+\end{equation}
+which also covers the quadratic problems of damped vibrations,
+$(\lambda^2M + \lambda C + K)\,x = 0$, and the delay equations of control
+theory, with entries $\ee^{-\lambda\tau}$ \parencite{GuttelTisseur2017}.
+The zeros of $\det A(\lambda)$ solve it, but the determinant of a large
+matrix is badly scaled, it hides the eigenvectors, and a degenerate
+eigenvalue, such as the $\cos m\varphi$ and $\sin m\varphi$ pair of a
+disk, becomes a double zero.
+
+\emph{Beyn's method} asks instead which eigenvalues lie inside a given
+contour $\Gamma$ in the complex plane \parencite{Beyn2012}. Near a simple
+eigenvalue $\lambda_j$, $A(z)^{-1} \approx v_jw_j^\dagger/(z - \lambda_j)$
+with right and left null vectors $v_j$ and $w_j$, Keldysh's theorem, the
+nonlinear counterpart of the spectral decomposition of a resolvent.
+Contour integrals against a random block of vectors $V$ therefore filter
+out the eigenvalues inside:
+\begin{equation}
+  A_p = \frac{1}{2\pi\ii}\oint_\Gamma z^p A(z)^{-1}V\,\dd z
+  = \sum_{\lambda_j\ \text{inside}}\lambda_j^p\,v_j\,(w_j^\dagger V) .
+  \label{eq:beyn}
+\end{equation}
+A singular value decomposition $A_0 = U\Sigma W^\dagger$ gives their
+number $r$ as its rank, and the eigenvalues of the small $r\times r$
+matrix $U^\dagger A_1W\Sigma^{-1}$ are the $\lambda_j$; $U$ times its
+eigenvectors are the $v_j$. The method needs only linear solves with
+$A(z)$ at a few dozen nodes of the trapezoidal rule, which converges
+geometrically on a circle or an ellipse, and it returns degenerate
+eigenvalues with all their eigenvectors. The filter it uses is
+the same idea as the energy filter of \cref{sec:filtering}, with a
+contour in the complex plane in place of a window in time.
+
+\section{Partial reflection and the fractal Weyl law}\label{sec:multifractal}
+
+Does the fractal Weyl law \eqref{eq:fractal_weyl} hold for an open
+cavity? For the limaçon, the rays that never enter the leaky region form
+a fractal repeller on the surface of section, of dimension $d \approx
+1.84$ instead of 2, and the long-lived resonances would grow as
+$k^{(d + 2)/2} \approx k^{1.92}$. They do not: the resonances in any
+strip below the real axis are a fixed fraction of all, and grow as
+$k^2$. The reason is partial reflection. A ray in the leaky region is
+not lost but weakened, by the factor $R(\chi)$ of \eqref{eq:fresnel} at
+every hit, and the set of surviving intensity is no longer a fractal
+with holes but a \emph{multifractal} measure that fills the whole
+section, with dimensions between about 1.93 and 2 for $n = 3.3$
+\parencite{WiersigMain2008}. At a lower index the leaky region is wider,
+the reflection weaker, and the deviation from Weyl's law larger.
+
+\paragraph{Light in time.} The modes of \cref{fig:limacon} are
+stationary, but the light that a microlaser emits is a wave in motion.
+A wavepacket of one colour, launched along the rim with the split-operator
+method and the potential \eqref{eq:v_eff}, circulates, leaks out where
+the unstable manifold meets the leaky region, and leaves in beams; a
+cloud of rays, split at every hit into a reflected and a refracted part,
+sprays out in the same directions. The ray picture gets the directions
+and the early decay right and misses the interference that sets the
+lifetimes of individual modes.
+
+\begin{computebox}
+  \Notebook{13} treats the limaçon as a Schrödinger well of depth $(n^2
+  - 1)E_0$, finds its modes by filtering and computes their far field.
+  \Notebook{59} solves the same cavity exactly with the boundary element
+  method: convergence against the disk, resonances, modes and far fields
+  as in \cref{fig:limacon}, and the fractal Weyl law with the
+  Fresnel-weighted repeller. \Notebook{60} develops Beyn's method on a
+  delay equation with known eigenvalues, meets the spurious root of the
+  disk, and reproduces the limaçon's resonances. \Notebook{62} watches
+  the light leak out of the limaçon in time, waves and rays side by side,
+  and \notebook{37} propagates paraxial beams. Try the TE polarization of
+  the disk resonance in \notebook{59}: why does it leak faster?
+\end{computebox}
+
+\section*{Further reading}
+
+\textcite{Jackson} derives the Helmholtz equation and Fresnel's formulas,
+\textcite{SalehTeich} treats guided waves and resonators.
+\textcite{Stockmann1999} tells the story of microwave billiards and
+quantum chaos. \textcite{CaoWiersig2015} review dielectric microcavities
+and their wave and ray dynamics, \textcite{Vahala2003} optical
+microcavities in general, and \textcite{Joannopoulos2008} photonic
+crystals. \textcite{GuttelTisseur2017} review nonlinear eigenvalue
+problems and their numerical methods.
+
+\begin{problems}
+\item \emph{The dictionary.} A slab waveguide has index $n_1$ for $\abs x <
+  d/2$ and $n_2 < n_1$ outside. Write the equation for TM modes $\psi(x)
+  \ee^{\ii\beta z}$ as a Schrödinger equation in $x$, identify the
+  potential and the energy, and find the condition for a guided mode.
+  How many guided modes are there for large $kd$?
+
+\item \emph{Microwave billiards.} Show that in a flat metallic resonator
+  of height $h < \pi/k$ only TM modes with $E_z$ independent of $z$
+  exist, and that $E_z$ obeys the Schrödinger equation of a billiard with
+  Dirichlet walls. What plays the role of $\hbar$?
+
+\item \emph{Frustrated total internal reflection.} Two half-spaces of
+  index $n$ are separated by a vacuum gap of width $d$. Compute the
+  transmission of a TM plane wave beyond the critical angle as a function
+  of $d$, using the barrier transmission of \cref{sec:barriers}.
+
+\item \emph{Whispering gallery $Q$.} Evaluate the tunneling integral of
+  \eqref{eq:wgm_q} for $m = 12$, $n = 2$ and $kR = 7.67$ and compare
+  $\ee^{2\theta}$ with the $Q \approx 4000$ of \cref{fig:whispering}.
+  Why is only the order of magnitude meaningful?
+
+\item \emph{Brewster's angle.} Show from \eqref{eq:fresnel} that
+  $R_\mathrm{TE}$ vanishes at $\tan\chi = 1/n$ inside the dielectric.
+  Why does a scalar potential step have no such angle?
+
+\item \emph{Beyn's method by hand.} For the scalar problem $a(\lambda) =
+  \lambda^2 - 1$ and the circle of radius $\frac12$ around
+  $\lambda = 1$, compute $A_0$ and $A_1$ of \eqref{eq:beyn} with $V = 1$ and
+  recover the eigenvalue. What goes wrong if the contour encloses both
+  $\lambda = \pm1$ and $V$ is a single vector?
+\end{problems}
