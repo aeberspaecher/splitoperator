@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- `so.embed_animation(anim)`: shows any Matplotlib animation in a notebook
+  as an embedded H.264 video that loops by itself (muted, with controls,
+  sized for phones), or as the JavaScript player where ffmpeg is missing.
+  The eight notebooks with animations use it, with two to four times as
+  many frames as before: their animations shrink from 3 to 9 MB each to
+  50 to 400 kB, the notebooks folder from 114 MB to 62 MB (with the new
+  animations below), and their pages in the documentation load that much
+  faster (notebook 1: 6.1 MB to 0.3 MB).
+  New animations in six notebooks: the Wigner function against the
+  classical ensemble in the quartic oscillator (11), a Bloch oscillation in
+  position and momentum (15), the Airy packet that accelerates without a
+  force (16), the snake instability of a dark soliton breaking into
+  vortices (22), conical diffraction on the honeycomb lattice (47) and
+  vortex shedding behind an obstacle in a superfluid (57).
 - `so.cavities.fresnel_rays`: rays in a dielectric cavity followed in
   time, split at every hit by Fresnel's laws (the time-resolved version
   of `ray_far_field`). It returns a `RaySplitting` with the rays inside

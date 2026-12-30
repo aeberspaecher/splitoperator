@@ -579,12 +579,15 @@ so.plotting.plot_phase_space(*so.wigner(grid))  # W(x, p) or Q(x, p)
 ## Animations
 
 ```python
-from IPython.display import HTML
-
 anim = so.animate1d(grid, so.SplitOperator(), dt=0.02, n_frames=150, steps_per_frame=10)
-HTML(anim.to_jshtml())  # in a Jupyter notebook
+so.embed_animation(anim)  # in a Jupyter notebook
 anim.save("barrier.gif")  # or .mp4 (needs ffmpeg)
 ```
+
+`so.embed_animation` works for any Matplotlib animation. It embeds a looping
+H.264 video, typically 20 to 100 times smaller than the JavaScript player of
+`anim.to_jshtml()`, which stores every frame as an image; without ffmpeg (as
+in JupyterLite) it falls back to that player.
 
 The propagation is done before the animation is drawn, so an animation can be
 rendered or saved several times. See `examples/animate_barrier.py` for a
