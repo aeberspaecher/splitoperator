@@ -1,0 +1,211 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{slides/slides_preamble}
+\lecturetitle{17}{Light: the Helmholtz equation as a Schrödinger equation}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\begin{frame}{This lecture}
+  \begin{itemize}
+    \item From Maxwell to Helmholtz; TM and TE
+    \item The dictionary: light in a dielectric as a particle in a potential
+    \item Total internal reflection is tunneling; whispering galleries
+    \item The limaçon: directional emission from chaotic rays
+    \item Boundary elements, nonlinear eigenvalue problems, the multifractal Weyl law
+  \end{itemize}
+  \vfill
+  {\small Notes: Chapter 17. Lab: notebooks \nb{13}, \nb{59}, \nb{60}, \nb{62}, \nb{37}.}
+\end{frame}
+
+\begin{frame}{Where we are}
+  Lecture 5: a slowly varying beam obeys the \alert{time-dependent} Schrödinger equation, with $z$ as time.
+  \medskip
+
+  Today: the \alert{stationary} bridge.
+  \begin{itemize}
+    \item monochromatic light obeys the Helmholtz equation
+    \item which is a stationary Schrödinger equation with an energy-dependent potential
+    \item so microwave cavities test quantum chaos, and a microdisk laser is a resonance problem
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{From Maxwell to Helmholtz}
+  \begin{itemize}
+    \item fields $\propto\ee^{-\ii\omega t}$ in a dielectric of index $n(\vec r)$ \parencite{Jackson}:
+      \[ \nabla\times\nabla\times\vec E = n^2k^2\vec E,\qquad k = \omega/c \]
+    \item $\nabla\cdot(n^2\vec E) = 0$: the divergence term $\propto\nabla\ln n^2$ vanishes where $n$ is constant
+    \item each component: $(\nabla^2 + n^2k^2)\psi = 0$
+    \item planar geometry, exact in 2d:
+      \begin{itemize}
+        \item TM, $\psi = E_z$: $\psi$ and $\partial_\nu\psi$ continuous
+        \item TE, $\psi = H_z$: $\nabla\cdot(n^{-2}\nabla\psi) + k^2\psi = 0$; $\psi$ and $n^{-2}\partial_\nu\psi$ continuous
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The dictionary}
+  Rearrange $(\nabla^2 + n^2k^2)\psi = 0$:
+  \[
+    -\nabla^2\psi + \underbrace{k^2\left(1 - n^2(\vec r)\right)}_{V_\mathrm{eff}}\psi = \underbrace{k^2}_{E}\psi
+    \qquad\left(\tfrac{\hbar^2}{2m} = 1\right)
+  \]
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{tabular}{@{}ll@{}}
+        light & particle \\\hline
+        $k^2$ & energy $E$ \\
+        higher index & deeper well \\
+        dielectric disk & 2d well \\
+        fibre & guiding well \\
+        photonic crystal & crystal potential \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      In units $\hbar = m = 1$: a region of index $n$ is a well of depth $(n^2 - 1)E$ for $E = k^2/2$.
+      \medskip
+
+      Higher index attracts light, as in the paraxial equation.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Three twists}
+  \begin{enumerate}
+    \item \alert{The potential depends on the energy}: $V_\mathrm{eff} \propto k^2$. Outside, $E > 0 = V$ always: light is never truly bound. Modes are resonances, $Q = -\Re k/2\Im k$; finding them is a \alert{nonlinear} eigenproblem. A split-operator run is right at one energy only (notebook 13 filters it).
+    \item \alert{Microwave billiards}: a flat metal cavity, height $< \lambda/2$: only TM with $\psi = 0$ on the walls, exactly a quantum billiard \parencite{StockmannStein1990,Sridhar1991}
+    \item \alert{Polarization}: TE is a particle with a position-dependent mass $m \propto n^2$ (BenDaniel--Duke); in 3d the vector field couples polarizations
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{What about time?}
+  \begin{itemize}
+    \item light: second order in time, $\omega = ck/n$, linear: pulses in vacuum do not spread
+    \item matter: first order, $E = k^2/2$: packets spread
+    \item they meet in the \alert{envelope}: a narrow-band pulse or a slowly varying beam obeys a Schrödinger equation
+      \begin{itemize}
+        \item along the beam: $z$ as time, $k$ as mass (lecture 5)
+        \item in a moving frame: group-velocity dispersion as mass
+      \end{itemize}
+    \item time-dependent and stationary bridges: two limits of the same Maxwell equations
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Total internal reflection is tunneling}
+  \begin{itemize}
+    \item tangential wavenumber $nk\sin\chi$ conserved at the interface
+    \item outside: $k_\perp = k\sqrt{1 - n^2\sin^2\chi}$, imaginary beyond $\sin\chi_\mathrm c = 1/n$
+    \item Schrödinger language: the normal motion has negative energy outside --- a forbidden region; the evanescent wave is a tail under a barrier
+    \item below $\chi_\mathrm c$: Fresnel, the step potential of lecture 4 with TM/TE interface conditions
+      \[ R_\mathrm{TM} = \abs{\frac{n\cos\chi - \cos\chi_\mathrm t}{n\cos\chi + \cos\chi_\mathrm t}}^2 \]
+    \item \alert{frustrated} TIR: a second dielectric within $\lambda$: tunneling through the gap, $T \propto \ee^{-2\kappa d}$
+    \item Goos--Hänchen shift = reflection delay, measured in space
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Whispering galleries}
+  Disk of radius $R$, TM modes $R_m(r)\ee^{\ii m\varphi}$:
+  \[
+    -\frac1r\frac{\dd}{\dd r}\left(r\frac{\dd R_m}{\dd r}\right) + \left[k^2(1 - n^2(r)) + \frac{m^2}{r^2}\right]R_m = k^2R_m
+  \]
+  \begin{itemize}
+    \item a well inside, a centrifugal barrier outside
+    \item $k < m < nk$: the ray is totally reflected; the wave tunnels from $r = R$ to $r = m/k$
+    \item $Q \sim \ee^{2\theta}$, $\theta = \int_R^{m/k}\sqrt{m^2/r^2 - k^2}\,\dd r$: exponential in $m$
+    \item microspheres, toroids $Q \sim 10^8$--$10^{10}$; microdisk lasers \parencite{McCall1992,Vahala2003}
+  \end{itemize}
+\end{frame}
+
+\figframe{A whispering gallery mode is a quasi-bound state}{ch17_whispering_gallery}{The wave tunnels through the centrifugal barrier and leaves as an outgoing wave.}
+
+\begin{frame}{Deformed cavities and directional emission}
+  \begin{itemize}
+    \item circular disk lasers emit everywhere; deform to choose a direction
+    \item rays diffuse in $\sin\chi$ until they enter the leaky strip $\abs{\sin\chi} < 1/n$ \parencite{NoeckelStone1997}
+    \item limaçon $\rho = R(1 + \eps\cos\varphi)$, $\eps = 0.43$, $n = 3.3$: high $Q$ \emph{and} one beam \parencite{WiersigHentschel2008}
+    \item why: surviving light sits on the \alert{unstable manifold} of the repeller, which meets the leaky strip at a few places
+    \item same directions for all long-lived modes; rays with Fresnel predict the far field
+  \end{itemize}
+\end{frame}
+
+\figframe{The dielectric limaçon}{ch17_limacon}{Long-lived and leaky modes emit along $\theta = 0$ and near $\pm140^\circ$, as the rays do.}
+
+\begin{frame}{Boundary integral equations}
+  \begin{itemize}
+    \item outgoing Green function $G_k = \frac{\ii}{4}H_0^{(1)}(k\abs{\vec r - \vec r'})$
+    \item Green's identity: the field from its boundary values $u = \psi$, $\varphi = \partial_\nu\psi$ \parencite{Wiersig2003}
+      \[ (I - K_k)u + S_k\varphi = 0,\qquad (I + K_{nk})u - S_{nk}\varphi = 0 \]
+    \item only the rim is discretized; radiation condition built in, no absorber
+    \item Kress quadrature: exponential convergence, five points per wavelength $\to$ eight digits \parencite{Kress2014}
+    \item trap: \alert{spurious real roots} at interior Dirichlet eigenvalues; test: real resonances move with $n$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Nonlinear eigenvalue problems: Beyn's method}
+  $A(\lambda)\,x = 0$: BEM, wave matching, damped vibrations, delay equations \parencite{GuttelTisseur2017}
+  \begin{itemize}
+    \item Keldysh: $A(z)^{-1} \approx v_jw_j^\dagger/(z - \lambda_j)$ near an eigenvalue
+    \item contour integrals filter out the eigenvalues inside \parencite{Beyn2012}:
+      \[ A_p = \frac{1}{2\pi\ii}\oint_\Gamma z^pA(z)^{-1}V\,\dd z = \sum_{\text{inside}}\lambda_j^p\,v_j(w_j^\dagger V) \]
+    \item SVD of $A_0$: the number; eigenvalues of $U^\dagger A_1W\Sigma^{-1}$: the values
+    \item only linear solves at a few dozen nodes; degenerate pairs come out with both vectors
+    \item the energy filter of lecture 3, with a contour in place of a time window
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Partial reflection and the fractal Weyl law}
+  \begin{itemize}
+    \item limaçon: rays that never leak form a fractal, $d \approx 1.84$: predicts $N \sim k^{1.92}$
+    \item resonances say $N \sim k^2$: a fixed fraction in every strip
+    \item rays in the leaky strip are weakened, not lost: Fresnel weights make a \alert{multifractal}, dimensions 1.93--2 \parencite{WiersigMain2008}
+    \item lower index: wider leaky strip, larger deviation from Weyl
+  \end{itemize}
+  \medskip
+  In time (notebook 62): a packet of one colour circulates, leaks where the unstable manifold meets the leaky strip; rays spray out the same way, but miss the interference that sets each mode's lifetime.
+\end{frame}
+
+\begin{frame}{Check yourself}
+  \begin{enumerate}\small
+    \item Why can't a dielectric disk in vacuum have a truly bound mode?
+      \pause\\ \alert{$V_\mathrm{eff} = 0 < E = k^2$ outside: there is always an outgoing channel.}\pause
+    \item A microwave billiard with a stadium shape: what does it measure?
+      \pause\\ \alert{The levels and eigenstates of the quantum stadium: TM obeys the Dirichlet Schrödinger equation.}\pause
+    \item Why does $Q$ of a whispering gallery mode grow exponentially with $m$?
+      \pause\\ \alert{Its lifetime is a tunneling time through the centrifugal barrier, $\ee^{2\theta}$.}\pause
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}\small
+    \item Monochromatic light obeys $(\nabla^2 + n^2k^2)\psi = 0$: a Schrödinger equation with $E = k^2$ and $V_\mathrm{eff} = k^2(1 - n^2)$.
+    \item The potential depends on $k$, so cavity modes are resonances of a nonlinear eigenproblem.
+    \item Flat metal cavities are quantum billiards; TE behaves like a position-dependent mass.
+    \item Total internal reflection is tunneling; whispering gallery modes leak through a centrifugal barrier.
+    \item Chaotic rays make the limaçon emit in one direction; boundary elements and Beyn's method compute it exactly.
+    \item Partial reflection turns the fractal repeller into a multifractal, and Weyl's law returns.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lab}
+  \begin{computeblock}
+    \begin{itemize}\small
+      \item Notebook 13: the limaçon as a Schrödinger well, modes by filtering, far field
+      \item Notebook 59: boundary elements, resonances, modes, ray far field, the multifractal Weyl law
+      \item Notebook 60: Beyn's method, a spurious root, the limaçon again
+      \item Notebook 62: light leaking from the limaçon in time, waves and rays
+      \item Notebook 37: paraxial beams, the time-dependent bridge
+    \end{itemize}
+  \end{computeblock}
+\end{frame}
+
+\begin{frame}{Reading}
+  \begin{itemize}\scriptsize
+    \item \fullcite{Jackson}
+    \item \fullcite{Stockmann1999}
+    \item \fullcite{CaoWiersig2015}
+    \item \fullcite{Vahala2003}
+    \item \fullcite{GuttelTisseur2017}
+  \end{itemize}
+\end{frame}
+\end{document}

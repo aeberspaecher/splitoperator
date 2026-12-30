@@ -2,7 +2,7 @@
 
 *Quantum Mechanics in Motion* is the companion text of the
 [course](course.md): one chapter per week for the fourteen weeks of the
-course, and a fifth part beyond it (chapters 15 to 17, no slides yet) on
+course, and a fifth part beyond it (chapters 15 to 17) on
 semiclassical quantization, chaotic scattering and resonances, and light
 in dielectric cavities, starting from the correspondence between the
 Helmholtz and the Schrödinger equation. The notes are aimed at advanced
@@ -38,3 +38,6 @@ by one), a summary and the lab.
 | 12 | Open quantum systems | {download}`slides <../lecture-notes/slides/pdf/lecture12.pdf>` |
 | 13 | Two particles | {download}`slides <../lecture-notes/slides/pdf/lecture13.pdf>` |
 | 14 | Nonlinear waves: Bose–Einstein condensates | {download}`slides <../lecture-notes/slides/pdf/lecture14.pdf>` |
+| 15 | Semiclassical quantization | {download}`slides <../lecture-notes/slides/pdf/lecture15.pdf>` |
+| 16 | Chaotic scattering and resonances | {download}`slides <../lecture-notes/slides/pdf/lecture16.pdf>` |
+| 17 | Light: the Helmholtz equation as a Schrödinger equation | {download}`slides <../lecture-notes/slides/pdf/lecture17.pdf>` |
