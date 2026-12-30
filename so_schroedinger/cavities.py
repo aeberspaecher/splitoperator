@@ -46,6 +46,8 @@ Rays and Fresnel's laws
     the bounce map by these reflectivities, a multifractal whose
     dimensions predict the exponent of the fractal Weyl law (Wiersig and
     Main, Phys. Rev. E **77**, 036205 (2008)).
+    :func:`fresnel_rays` follows rays with this splitting in time, for
+    animations and decay curves.
 
 Lengths are in units of the curve's size parameter (for the limaçon
 $\rho = R(1 + \varepsilon\cos\varphi)$, of $R$), so $k$ means $kR$.
@@ -63,6 +65,8 @@ __all__ = [
     "fresnel_reflectivity",
     "fresnel_repeller",
     "ray_far_field",
+    "fresnel_rays",
+    "RaySplitting",
     "box_dimensions",
     "stored_resonances",
 ]
@@ -341,6 +345,198 @@ def ray_far_field(curve, index, n_rays=100_000, n_bounces=60, skip=10, n_bins=36
         intensity *= r
     centers = 0.5 * (edges[1:] + edges[:-1])
     return centers, hist / hist.max()
+
+
+class RaySplitting:
+    r"""Rays in a dielectric cavity followed in time, split at every hit by
+    Fresnel's laws: the result of :func:`fresnel_rays`.
+
+    Attributes
+    ----------
+    times : array, shape (n_frames,)
+        The frame times.
+    x, y : arrays, shape (n_frames, n_rays)
+        Positions of the rays inside the cavity at the frame times (NaN
+        once a ray has been dropped).
+    weight : array, shape (n_frames, n_rays)
+        Intensity each ray still carries inside (0 once dropped). The rays
+        start with weight ``1/n_rays`` each.
+    s, p : arrays, shape (n_frames, n_rays)
+        Birkhoff coordinates of each ray's last hit: arclength $s/L$ from
+        $t = 0$ in $[0, 1)$ and $p = \sin\chi$ (NaN before the first hit).
+    emission : array, shape (5, n_emitted)
+        The refracted rays, one column per hit with $|p| < 1/n$: time,
+        $x$, $y$, direction $\theta$ and intensity.
+    speeds : tuple of float
+        Ray speeds inside and outside.
+    """
+
+    def __init__(self, times, x, y, weight, s, p, emission, speeds):
+        self.times, self.x, self.y, self.weight, self.s, self.p = times, x, y, weight, s, p
+        self.emission = emission
+        self.speeds = speeds
+
+    @property
+    def inside(self):
+        """Total intensity inside at the frame times."""
+        return self.weight.sum(axis=1)
+
+    def emitted(self, t, max_age=np.inf):
+        """Positions and intensities of the refracted rays at time ``t``:
+        those that left at most ``max_age`` before. Returns ``x, y, w``."""
+        t_e, x, y, theta, w = self.emission
+        sel = (t_e <= t) & (t_e > t - max_age)
+        age = self.speeds[1] * (t - t_e[sel])
+        return x[sel] + age * np.cos(theta[sel]), y[sel] + age * np.sin(theta[sel]), w[sel]
+
+    def far_field(self, t_min=0.0, t_max=np.inf, n_bins=360):
+        r"""Histogram of the emission directions $\theta$ of the rays that
+        left between ``t_min`` and ``t_max``. Returns bin centers in
+        $(-\pi, \pi]$ and the emitted intensity per bin."""
+        t_e, _, _, theta, w = self.emission
+        sel = (t_e >= t_min) & (t_e < t_max)
+        edges = np.linspace(-np.pi, np.pi, n_bins + 1)
+        return 0.5 * (edges[1:] + edges[:-1]), np.histogram(theta[sel], edges, weights=w[sel])[0]
+
+
+def _first_hit(curve, x, y, theta, n_table=2048, iterations=50):
+    """Curve parameter t of the first wall hit of rays from inside points."""
+    d = np.stack([np.cos(theta), np.sin(theta)])
+    tt = 2 * np.pi * np.arange(n_table + 1) / n_table
+    b = curve(tt)[0]
+    rel = b[:, :, None] - np.stack([x, y])[:, None, :]  # (2, n_table + 1, n_rays)
+    g = d[0] * rel[1] - d[1] * rel[0]
+    ahead = d[0] * rel[0] + d[1] * rel[1] > 0
+    # the line crosses the curve where g changes sign; keep the crossing ahead (the curve runs
+    # counterclockwise, so g goes from negative to positive there)
+    cross = (g[:-1] <= 0) & (g[1:] > 0) & ahead[:-1]
+    i = np.argmax(cross, axis=0)
+    lo, hi = tt[i], tt[i + 1]
+
+    def g_of(t):
+        p = curve(t)[0]
+        return d[0] * (p[1] - y) - d[1] * (p[0] - x)
+
+    for _ in range(iterations):
+        mid = 0.5 * (lo + hi)
+        pos = g_of(mid) > 0
+        hi = np.where(pos, mid, hi)
+        lo = np.where(pos, lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def fresnel_rays(curve, index, x, y, theta, times, speeds=None, polarization="TM", min_weight=1e-6):
+    r"""Follow rays in a dielectric cavity in time, splitting them at every
+    hit by Fresnel's laws.
+
+    The rays start at the points ``(x, y)`` inside a convex ``curve``,
+    in the directions ``theta``, each with intensity ``1/n_rays``. At a
+    hit with $|p| = |\sin\chi| < 1/n$ the fraction $R(\chi)$
+    (:func:`fresnel_reflectivity`) is reflected and $1 - R$ leaves in the
+    direction given by Snell's law; at larger $|p|$ the ray is totally
+    reflected. This is the time-resolved version of
+    :func:`ray_far_field`: it gives the rays inside at the frame
+    ``times`` and every refracted ray with the time it left, which suits
+    animations and decay curves.
+
+    Parameters
+    ----------
+    curve : Curve
+        A convex curve.
+    index : float
+        Refractive index inside.
+    x, y, theta : arrays
+        Starting points (inside the curve) and directions.
+    times : array
+        Increasing frame times, from 0.
+    speeds : tuple of float, optional
+        Ray speeds inside and outside; defaults to light, ``(1/index, 1)``.
+        For the Schrödinger picture of a cavity (a well of depth
+        $(n^2 - 1)E$, see
+        :meth:`~so_schroedinger.potentials.LimaconPotential2d.dielectric`)
+        rays move with the group velocity $p$: ``(n*k, k)``, faster inside.
+    polarization : {"TM", "TE"}, optional
+    min_weight : float, optional
+        Rays are dropped once their intensity falls below ``min_weight``
+        times their initial one, and refracted rays weaker than that are
+        not kept.
+
+    Returns
+    -------
+    RaySplitting
+    """
+
+    v_in, v_out = (1 / index, 1.0) if speeds is None else (float(speeds[0]), float(speeds[1]))
+    x, y, theta = (np.asarray(a, dtype=float).ravel() for a in np.broadcast_arrays(x, y, theta))
+    times = np.asarray(times, dtype=float)
+    n_rays, n_frames = len(x), len(times)
+    L = curve.length()
+    t_table = np.linspace(0, 2 * np.pi, 4097)
+    s_table = curve.arclength(t_table) / L
+    w0 = 1.0 / n_rays
+    out = {key: np.full((n_frames, n_rays), np.nan) for key in ("x", "y", "s", "p")}
+    weight = np.zeros((n_frames, n_rays))
+    emission = []
+
+    def record(t_a, t_b, xa, ya, xb, yb, w, s, p):
+        # frames with t_a <= t_f < t_b see the ray on the segment from a to b
+        i0, i1 = np.searchsorted(times, t_a), np.searchsorted(times, t_b)
+        for j in range(int(np.max(i1 - i0, initial=0))):
+            rays = np.flatnonzero(i0 + j < i1)
+            f = i0[rays] + j
+            frac = (times[f] - t_a[rays]) / (t_b[rays] - t_a[rays])
+            out["x"][f, rays] = xa[rays] + frac * (xb[rays] - xa[rays])
+            out["y"][f, rays] = ya[rays] + frac * (yb[rays] - ya[rays])
+            out["s"][f, rays], out["p"][f, rays] = s[rays], p[rays]
+            weight[f, rays] = w[rays]
+
+    t_par = _first_hit(curve, x, y, theta)
+    xb = curve(t_par)[0]
+    t_now = np.zeros(n_rays)
+    t_hit = np.hypot(xb[0] - x, xb[1] - y) / v_in
+    w = np.full(n_rays, w0)
+    nan = np.full(n_rays, np.nan)
+    record(t_now, t_hit, x, y, xb[0], xb[1], w, nan, nan)
+    _, dx, _ = curve(t_par)
+    tau = dx / np.hypot(*dx)
+    p = np.cos(theta) * tau[0] + np.sin(theta) * tau[1]
+    alive = np.arange(n_rays)
+    t_now, xa = t_hit, xb
+    t_max = times[-1]
+    while len(alive):
+        # the hit at t_now, at the curve parameter t_par with p: split it
+        r = fresnel_reflectivity(p, index, polarization)
+        leak = (np.abs(p) < 1 / index) & (w * (1 - r) > min_weight * w0)
+        if leak.any():
+            _, dx, _ = curve(t_par[leak])
+            tau = dx / np.hypot(*dx)
+            nu = np.stack([tau[1], -tau[0]])
+            sin_t = index * p[leak]
+            d = np.sqrt(1 - sin_t**2) * nu + sin_t * tau
+            emission.append(
+                np.stack([t_now[leak], xa[0][leak], xa[1][leak], np.arctan2(d[1], d[0]), (w * (1 - r))[leak]])
+            )
+        w = w * r
+        keep = (t_now <= t_max) & (w > min_weight * w0)
+        alive, t_par, p, w, t_now, xa = alive[keep], t_par[keep], p[keep], w[keep], t_now[keep], xa[:, keep]
+        if not len(alive):
+            break
+        s = np.interp(t_par % (2 * np.pi), t_table, s_table) % 1.0
+        t_next, p_next = curve.bounce(t_par, p)
+        xb = curve(t_next)[0]
+        t_b = t_now + np.hypot(xb[0] - xa[0], xb[1] - xa[1]) / v_in
+        full = {key: np.full(n_rays, np.nan) for key in ("ta", "tb", "xa", "ya", "xb", "yb", "s", "p")}
+        wf = np.zeros(n_rays)
+        for key, val in zip(("ta", "tb", "xa", "ya", "xb", "yb", "s", "p"), (t_now, t_b, *xa, *xb, s, p), strict=True):
+            full[key][alive] = val
+        wf[alive] = w
+        full["ta"][np.isnan(full["ta"])] = np.inf
+        full["tb"][np.isnan(full["tb"])] = np.inf
+        record(full["ta"], full["tb"], full["xa"], full["ya"], full["xb"], full["yb"], wf, full["s"], full["p"])
+        t_par, p, t_now, xa = t_next, p_next, t_b, xb
+    emission = np.concatenate(emission, axis=1) if emission else np.zeros((5, 0))
+    weight[np.isnan(out["x"])] = 0.0
+    return RaySplitting(times, out["x"], out["y"], weight, out["s"], out["p"], emission, (v_in, v_out))
 
 
 def stored_resonances():

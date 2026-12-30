@@ -110,3 +110,42 @@ def test_box_dimensions_of_a_binomial_cascade():
         v = np.kron(v, [p, 1 - p])
     q, d, _ = box_dimensions(np.outer(v, v), qs=(0, 1, 2))
     assert np.allclose(d, [2, -2 * (p * np.log2(p) + (1 - p) * np.log2(1 - p)), -2 * np.log2(p**2 + (1 - p) ** 2)])
+
+
+def test_fresnel_rays_conserve_intensity_and_follow_snell():
+    curve = Curve.limacon(0.43)
+    rng = np.random.default_rng(0)
+    phi = rng.uniform(-np.pi, np.pi, 300)
+    x, y = 0.3 * np.cos(phi) + 0.3, 0.3 * np.sin(phi)
+    theta = rng.uniform(-np.pi, np.pi, 300)
+    times = np.linspace(0.0, 30.0, 61)
+    rays = cavities.fresnel_rays(curve, 2.0, x, y, theta, times, min_weight=1e-12)
+    assert rays.inside[0] == pytest.approx(1.0)
+    # what left plus what is inside is what started
+    for i in (10, 40, 60):
+        left = rays.emission[4][rays.emission[0] <= times[i]].sum()
+        assert left + rays.inside[i] == pytest.approx(1.0, abs=1e-9)
+    # rays inside stay inside, and refracted rays obey Snell's law
+    keep = rays.weight[30] > 0
+    assert np.all(curve.inside(rays.x[30][keep], rays.y[30][keep]))
+    assert np.all(np.abs(rays.p[30][keep & ~np.isnan(rays.p[30])]) <= 1)
+    _, hist = rays.far_field()
+    assert hist.sum() == pytest.approx(rays.emission[4].sum())
+    # refracted rays move on straight lines at the outside speed
+    t_end = times[-1]
+    x1, y1, _ = rays.emitted(t_end + 1.0, max_age=t_end + 2.0)
+    x0, y0, _ = rays.emitted(t_end, max_age=t_end + 1.0)
+    old = rays.emission[0][rays.emission[0] <= t_end + 1.0] <= t_end
+    assert np.allclose(np.hypot(x1[old] - x0, y1[old] - y0), 1.0)
+
+
+def test_fresnel_rays_on_the_circle():
+    # a whispering ray with p > 1/n never leaves; a ray through the center leaves (1 - R) at the first hit
+    rays = cavities.fresnel_rays(Curve.circle(), 3.0, [0.0], [0.8], [np.pi], np.linspace(0, 5, 11))
+    assert np.allclose(rays.inside, 1.0) and rays.emission.shape[1] == 0
+    assert np.allclose(np.hypot(rays.x, rays.y).min(), 0.8, atol=0.01)
+    rays = cavities.fresnel_rays(Curve.circle(), 3.0, [0.0], [0.0], [0.0], [0.0, 0.5], speeds=(1.0, 1.0))
+    R = ((3.0 - 1.0) / (3.0 + 1.0)) ** 2
+    t_e, xe, ye, th, w = rays.emission[:, :1]
+    assert t_e[0] == pytest.approx(1.0) and xe[0] == pytest.approx(1.0) and th[0] == pytest.approx(0.0, abs=1e-9)
+    assert w[0] == pytest.approx(1 - R)

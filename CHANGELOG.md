@@ -16,6 +16,26 @@
   force (16), the snake instability of a dark soliton breaking into
   vortices (22), conical diffraction on the honeycomb lattice (47) and
   vortex shedding behind an obstacle in a superfluid (57).
+- `so.cavities.fresnel_rays`: rays in a dielectric cavity followed in
+  time, split at every hit by Fresnel's laws (the time-resolved version
+  of `ray_far_field`). It returns a `RaySplitting` with the rays inside
+  at given frame times, with their Birkhoff coordinates, and every
+  refracted ray with the time it left; `emitted(t)`, `inside` and
+  `far_field(t_min, t_max)` give animations, decay curves and far fields.
+  Ray speeds are a parameter, so the rays can run on the clock of a
+  Schrödinger wave (group velocities `n k` and `k`).
+- Notebook 62, light leaking from the limaçon: a movie of one colour of
+  light (prepared by energy filtering, since a short Schrödinger pulse
+  spans energies from bound states to far above the design energy)
+  leaving the cavity, with rays started from the boundary Husimi function
+  on top and wave and rays side by side in boundary phase space; far
+  fields agree, lifetimes differ by about a factor two.
+- Notebook 63, a wave that becomes a picture: a blob in a harmonic trap
+  whose phase, found by the Gerchberg–Saxton algorithm run with the split
+  operator forward and backward, turns it into the Schrödinger equation
+  and back every half period; a grey-scale portrait with MRAF, optical
+  vortices, and a lens in free space.
+
 - `so.nep`: nonlinear eigenvalue problems $A(\lambda)x = 0$ for any
   analytic matrix function, by Beyn's contour integral method.
   `general_nep(A, contour)` returns all eigenvalues inside a circle or an

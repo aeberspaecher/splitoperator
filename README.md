@@ -454,8 +454,10 @@ For BEM-style nonlinear eigenvalue problems in general, `so.nep.general_nep(A, c
 finds all eigenvalues and eigenvectors of an analytic matrix function
 `A(z)` inside a contour by Beyn's contour integral method, from linear
 solves alone; `DielectricCavity.resonances(..., method="beyn")` uses it.
+`fresnel_rays` follows rays in time, split at every hit by Fresnel's laws,
+for animations and decay curves next to a wave.
 
-Notebooks 55, 56, 58, 59 and 60 use them.
+Notebooks 55, 56, 58, 59, 60 and 62 use them.
 
 ## Molecules and chemistry
 
@@ -674,6 +676,8 @@ and the animation cells take a while.
 | `58_ehrenfest_time.ipynb` | the Ehrenfest time in the quantum standard map: Husimi functions following the classical filaments and then breaking up, the out-of-time-order correlator against its classical limit, t_E growing like ln(1/ħ)/λ, and the algebraic contrast of regular motion | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/58_ehrenfest_time.ipynb) |
 | `59_dielectric_limacon_bem.ipynb` | light in a dielectric limaçon from the boundary element method: Kress quadrature and symmetry folding, a check against the disk, modes with directional emission and their ray-model far field, and the fractal Weyl law against the Fresnel-weighted multifractal repeller | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/59_dielectric_limacon_bem.ipynb) |
 | `60_nonlinear_eigenvalue_problems.ipynb` | nonlinear eigenvalue problems by Beyn's contour integral method: Keldysh's theorem, a delay equation with exact eigenvalues, degenerate pairs and a spurious real root of the dielectric disk, and the limaçon resonances against AAA | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/60_nonlinear_eigenvalue_problems.ipynb) |
+| `62_limacon_light_leaking.ipynb` | a movie of light leaking from the limaçon: one colour of light by energy filtering, rays started from the boundary Husimi function and split by Fresnel's laws in time, wave and rays side by side in real and phase space, far fields that agree and lifetimes that do not | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/62_limacon_light_leaking.ipynb) |
+| `63_wave_becomes_picture.ipynb` | a featureless blob in a harmonic trap that turns into the Schrödinger equation and a portrait: a quarter period as a Fourier transform, the Gerchberg–Saxton algorithm run with the propagator, optical vortices and MRAF, and a lens in free space | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aeberspaecher/splitoperator/blob/main/notebooks/63_wave_becomes_picture.ipynb) |
 
 To run them locally, install the extras with `pip install ".[notebooks]"` and
 start `jupyter lab notebooks/`. The [examples page](https://aeberspaecher.github.io/splitoperator/examples.html)
