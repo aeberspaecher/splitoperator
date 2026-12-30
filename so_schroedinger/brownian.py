@@ -402,7 +402,7 @@ def animate_wigner(
     Returns
     -------
     matplotlib.animation.FuncAnimation
-        Display it in a notebook with ``IPython.display.HTML(anim.to_jshtml())``.
+        Display it in a notebook with ``so.embed_animation(anim)``.
     """
     import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation

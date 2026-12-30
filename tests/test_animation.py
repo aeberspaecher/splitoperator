@@ -61,3 +61,28 @@ def test_live_matches_recorded_2d():
     recorded, live = run(False), run(True)
     assert live.t == recorded.t
     assert np.allclose(live.psi, recorded.psi)
+
+
+def test_embed_animation_jshtml():
+    pytest.importorskip("IPython")
+    grid = make_grid(so.GaussBarrier1d(0.0, 1.0, 0.5))
+    anim = so.animate1d(grid, so.SplitOperator(), dt=0.01, n_frames=3)
+    html = so.embed_animation(anim, fmt="jshtml").data
+    assert "<img" in html or "animation" in html.lower()
+    with pytest.raises(ValueError):
+        so.embed_animation(anim, fmt="gif")
+
+
+def test_embed_animation_video_is_small_and_loops():
+    pytest.importorskip("IPython")
+    from matplotlib import animation
+
+    if not animation.writers.is_available("ffmpeg"):
+        pytest.skip("ffmpeg not available")
+    grid = make_grid(so.GaussBarrier1d(0.0, 1.0, 0.5))
+    anim = so.animate1d(grid, so.SplitOperator(), dt=0.01, n_frames=20, steps_per_frame=5)
+    html = so.embed_animation(anim).data
+    assert html.startswith("<video") and "loop" in html and "playsinline" in html
+    assert "data:video/mp4;base64," in html
+    assert len(html) < len(anim.to_jshtml()) / 5
+    assert "loop" not in so.embed_animation(anim, loop=False).data.split(">")[0]

@@ -40,7 +40,7 @@ from . import (
     units,
     wkb,
 )
-from .animation import animate1d, animate2d
+from .animation import animate1d, animate2d, embed_animation
 from .eigenstates import *
 from .grid import *
 from .phasespace import *
