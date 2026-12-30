@@ -202,6 +202,20 @@ particle could be, are untouched, while the oscillating fringes between
 them, which carry the coherence, fade, and what remains is a classical
 mixture.
 
+A heat bath does more than decohere. In the model of
+\textcite{CaldeiraLeggett1983}, a particle coupled to a large set of
+harmonic oscillators at temperature $T$ obeys, at high temperature, a
+master equation that adds friction $\gamma$, thermal noise and position
+decoherence; for the Wigner function it is the Kramers equation of
+classical Brownian motion with the quantum force of the Moyal equation.
+Its decoherence rate for a cat of separation $d$ is $\gamma k_BTd^2$
+(with $\hbar = m = 1$), far larger than the friction rate $\gamma$: the
+fringes vanish long before the two halves have slowed down. In a chaotic
+system, the same bath stops the Wigner function from developing the fine
+interference of \cref{sec:ehrenfest_time}, and the quantum dynamics
+looks like that of a classical ensemble, the mechanism Zurek and Paz
+proposed for the emergence of classical chaos \parencite{ZurekPaz1995}.
+
 \begin{figure}[tbp]
   \centering
   \includegraphics{ch12_cat_wigner}
@@ -224,6 +238,9 @@ mixture.
   the packet. Try counting the clicks of a
   single trajectory as the measurement rate grows: when does the particle
   stop tunneling, and how long does it then stay in one well?
+  \Notebook{61} solves the Caldeira--Leggett equation for the Wigner
+  function: a cat decoheres in bursts long before friction acts, and a
+  bath turns the dynamics of a chaotic double well classical.
 \end{computebox}
 
 \section*{Further reading}

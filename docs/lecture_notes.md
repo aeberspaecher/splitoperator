@@ -1,8 +1,12 @@
 # Lecture notes and slides
 
 *Quantum Mechanics in Motion* is the companion text of the
-[course](course.md): one chapter per week, aimed at advanced
-undergraduates and beginning graduate students, with pictures of wavefunctions in motion computed with
+[course](course.md): one chapter per week for the fourteen weeks of the
+course, and a fifth part beyond it (chapters 15 to 17, no slides yet) on
+semiclassical quantization, chaotic scattering and resonances, and light
+in dielectric cavities, starting from the correspondence between the
+Helmholtz and the Schrödinger equation. The notes are aimed at advanced
+undergraduates and beginning graduate students; every chapter has pictures computed with
 `so_schroedinger`, a "compute it yourself" box that points to the lab
 notebooks, further reading and problems.
 

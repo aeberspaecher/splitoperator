@@ -145,7 +145,12 @@ $\sqrt\hbar$ and a system size $L$, this happens at the
   \label{eq:ehrenfest_time}
 \end{equation}
 where $S$ is a typical action of the system \parencite{BermanZaslavsky1978}.
-The logarithm makes $t_\mathrm E$ surprisingly short. Zurek and Paz
+A sharp way to measure it is the \emph{out-of-time-order correlator}
+$C(t) = \frac12\|[\op W(t), \op V]\|^2$ of two operators, one evolved in
+time, which grows classically as $\hbar^2\ee^{2\lambda t}$ and saturates
+at $t_\mathrm E$ \parencite{LarkinOvchinnikov1969,Maldacena2016}; in
+regular motion it grows only as a power of $t$, and correspondence lasts
+for a power of $1/\hbar$. The logarithm makes $t_\mathrm E$ surprisingly short. Zurek and Paz
 estimated that the chaotic tumbling of Saturn's moon Hyperion would show
 quantum effects after about twenty years, were it not for decoherence by
 the solar wind and the sunlight it scatters \parencite{ZurekPaz1995}. The
@@ -173,7 +178,8 @@ Herman--Kluk propagator are practical implementations that avoid the
 root search for paths with fixed endpoints \parencite{HellerBook}.
 Gutzwiller's trace formula, the semiclassical density of states as a sum
 over periodic orbits, is the bridge from these ideas to the scars of
-\cref{ch:disorder_chaos}.
+\cref{ch:disorder_chaos}; \cref{ch:semiclassical} derives it, with the
+WKB approximation and the Maslov index on the way.
 
 \section{The wavefunction as a fluid}\label{sec:bohm}
 
@@ -262,7 +268,11 @@ the Talbot time.
   from classical trajectories only, and compares them with the exact
   wavefunction. \Notebook{54} quantizes orbits with Bohr--Sommerfeld
   and the Maslov index, builds uniform WKB states and tunneling
-  splittings, and follows the Maslov phase of a packet in time. Try a cat state in the harmonic
+  splittings, and follows the Maslov phase of a packet in time
+  (\cref{ch:semiclassical}). \Notebook{58} watches a packet in the
+  chaotic standard map stretch, fold and break up into interference at
+  the Ehrenfest time, which it measures with the out-of-time-order
+  correlator. Try a cat state in the harmonic
   oscillator: what happens to the fringes of its Wigner function after a
   quarter period?
 \end{computebox}

@@ -20,7 +20,10 @@ trace formula (56), the Ehrenfest time in the quantum standard map (58) and
 light in a dielectric microcavity from the boundary element method (59), and
 nonlinear eigenvalue problems by contour integrals (60).
 They suit a follow-up course on semiclassics and quantum chaos, or a
-project.
+project, and part V of the lecture notes treats them: semiclassical
+quantization (chapter 15), chaotic scattering and resonances (chapter 16),
+and light in dielectric cavities, with the Helmholtz equation as a
+Schrödinger equation (chapter 17).
 
 Every notebook follows the same teaching template: it starts with learning
 goals, prerequisites and the API it uses, explains its numerical choices,
@@ -30,7 +33,7 @@ students to predict the outcome before the key runs, with the answer
 folded.
 
 The [lecture notes and slides](lecture_notes.md) follow the same 14
-weeks: *Quantum Mechanics in Motion*
+weeks, plus a part beyond them on stationary waves: *Quantum Mechanics in Motion*
 ({download}`PDF <../lecture-notes/qm-in-motion.pdf>`), one chapter per
 week with references and problems, and a slide deck for each lecture.
 
